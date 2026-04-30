@@ -11,7 +11,7 @@ This website showcases the ones we sponsor and maintain, and provides their late
 
 ## OSS Projects from Bilberry Software Ltd
 
-|Logo|Project|
+|Logo|Project|Version|
 |---|---|
-|![kod logo](./kod/images/logo.png)|[Kod - Kubernetes Offline Deployment tool](./kod). Enables you to package Helm Charts and Helmfiles and their containers and deploy them to an air-gapped private container/OCI artifact registry and Kubernets cluster|
+|![kod logo](./kod/images/logo.png)|[Kod - Kubernetes Offline Deployment tool](./kod). Enables you to package Helm Charts and Helmfiles and their containers and deploy them to an air-gapped private container/OCI artifact registry and Kubernets cluster|v0.2.0|
 
