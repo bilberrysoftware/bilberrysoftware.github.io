@@ -24,4 +24,6 @@ jobs:
       # Fetch the latest kod website files
       # TODO fix double archiving issue
       - run: mkdir -p site/kod ; cd site/kod ; wget -O site.zip https://github.com/bilberrysoftware/kod/releases/latest/download/kod-docs-website.zip ;  unzip site.zip; tar xzf kod.tar.gz --strip-components=2 ; rm site.zip kod.tar.gz; ls -la
+      # Ensure the DNS record is preserved, so we don't have to edit it manually in GitHub each time
+      - run: cp CNAME site/CNAME
       - run: mkdocs gh-deploy --force --dirty -d site
