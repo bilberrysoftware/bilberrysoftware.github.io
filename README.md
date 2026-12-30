@@ -12,12 +12,20 @@ Source for <https://oss.bilberrysoftware.com>, built with [Zensical](https://zen
 
 Each Bilberry open-source project has its own Zensical documentation subsite,
 built from the project's repository and assembled beneath the site root at
-`/<project>/`. The workflow currently builds the Kod v0.3.0 documentation from
-the `v0.3.0` tag of `bilberrysoftware/kod` and copies it to `/kod/`.
+`/<project>/`. The workflow resolves the latest published release of each
+project, clones that tag, builds its documentation with Zensical and copies the
+output to the configured subsite path. Project entries live in the `PROJECTS`
+table in `.github/workflows/ci.yaml`; today it lists Kod at `/kod/`.
+Externally hosted projects such as MyrddinOS are linked from `docs/index.md`
+only and are not added to the `PROJECTS` table.
 
-To add a future project subsite, build its Zensical documentation and copy the
-output into `site/<project>/` during the assembly step, then link to it from
-`docs/index.md` and add a navigation entry if required.
+Version numbers in `docs/index.md` are placeholders (for example
+`@@KOD_RELEASE_TAG@@`) that the workflow replaces with the resolved release tag
+during the build, so no release version is hard-coded in the source.
+
+To add a future project subsite, add an entry to the `PROJECTS` table in the
+workflow with its repository, subsite path, version placeholder and tag source,
+then link to it from `docs/index.md` and add a navigation entry if required.
 
 ## Local build
 
@@ -27,16 +35,6 @@ python3 -m venv .venv
 pip install -r requirements.txt
 zensical build --clean --strict
 zensical serve
-```
-
-To preview the combined site including the Kod documentation:
-
-```sh
-git clone --depth 1 --branch v0.3.0 https://github.com/bilberrysoftware/kod.git kod-src
-(cd kod-src/docs && zensical build --clean --strict)
-mkdir -p site/kod
-cp -R kod-src/docs/site/. site/kod/
-cp CNAME site/CNAME
 ```
 
 The published output is written to `site/` and is not committed.

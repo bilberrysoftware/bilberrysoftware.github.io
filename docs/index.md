@@ -13,4 +13,5 @@ This website showcases the ones we sponsor and maintain, and provides their late
 
 | Logo | Project | Version |
 |---|---|---|
-| ![Kod logo](./kod/images/logo.png) | [Kod - Kubernetes Offline Deployment tool](./kod/): package Helm charts, Helmfiles and their container images, and deploy them to an air-gapped private container/OCI artefact registry and Kubernetes cluster | v0.3.0 |
+| ![Kod logo](./kod/images/logo.png) | [Kod - Kubernetes Offline Deployment tool](./kod/): package Helm charts, Helmfiles and their container images, and deploy them to an air-gapped private container/OCI artefact registry and Kubernetes cluster | @@KOD_RELEASE_TAG@@ |
+| ![MyrddinOS logo](./images/myrddinos-logo.svg) | [MyrddinOS (external website)](https://www.myrddinos.org/) - Debian-compatible desktop operating system focused on the UK and Celtic nations. [Source repository](https://github.com/myrddinos/myrddinos.github.io/) | Pre 1.0 |

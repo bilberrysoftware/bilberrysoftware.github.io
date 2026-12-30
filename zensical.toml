@@ -17,6 +17,8 @@ extra_css = ["stylesheets/extra.css"]
 
 [project.theme]
 language = "en"
+logo = "images/bilberry-logo.png"
+favicon = "images/bilberry-favicon.png"
 features = [
   "navigation.instant",
   "navigation.tracking",
@@ -33,9 +35,6 @@ features = [
   "search.highlight",
   "navigation.footer",
 ]
-
-[project.theme.icon]
-logo = "material/file-code"
 
 [[project.theme.palette]]
 media = "(prefers-color-scheme: light)"

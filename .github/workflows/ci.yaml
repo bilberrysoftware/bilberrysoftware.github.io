@@ -37,22 +37,69 @@ jobs:
       - name: Build the OSS website
         run: zensical build --clean --strict
 
-      - name: Fetch the Kod v0.3.0 documentation sources
-        run: git clone --depth 1 --branch v0.3.0 https://github.com/bilberrysoftware/kod.git kod-src
-
-      - name: Install Kod documentation dependencies
-        run: pip install -r kod-src/docs/requirements.txt
-
-      - name: Build the Kod documentation
-        working-directory: kod-src/docs
-        run: zensical build --clean --strict
-
-      - name: Assemble the combined website
+      - name: Build project documentation subsites
+        env:
+          # Project table: repository|subsite path|version placeholder|tag source
+          # Add future Bilberry OSS projects here; versions are resolved at build time.
+          PROJECTS: |
+            bilberrysoftware/kod|kod|@@KOD_RELEASE_TAG@@|latest-release
         run: |
-          mkdir -p site/kod
-          cp -R kod-src/docs/site/. site/kod/
+          set -euo pipefail
+          mkdir -p .build
+          versions_file=".build/versions.tsv"
+          : > "$versions_file"
+
+          while IFS='|' read -r repo subsite placeholder tag_source; do
+            [ -n "${repo:-}" ] || continue
+            case "$tag_source" in
+              latest-release)
+                release_json="$(curl -fsSL -H "Accept: application/vnd.github+json" \
+                  "https://api.github.com/repos/${repo}/releases/latest")" || {
+                  echo "::error::Could not fetch the latest release for ${repo}." >&2
+                  exit 1
+                }
+                tag="$(printf '%s' "$release_json" | python3 -c 'import json, sys; print((json.load(sys.stdin).get("tag_name") or "").strip())')"
+                if [ -z "$tag" ]; then
+                  echo "::error::No published release found for ${repo}." >&2
+                  exit 1
+                fi
+                ;;
+              *)
+                echo "::error::Unsupported tag source '${tag_source}' for ${repo}." >&2
+                exit 1
+                ;;
+            esac
+
+            echo "Building ${repo} ${tag} for /${subsite}/"
+            src_dir=".build/${subsite}-src"
+            rm -rf "$src_dir"
+            GIT_TERMINAL_PROMPT=0 git clone --depth 1 --branch "$tag" \
+              "https://github.com/${repo}.git" "$src_dir"
+            if [ ! -f "${src_dir}/docs/zensical.toml" ]; then
+              echo "::error::${repo} at ${tag} does not contain docs/zensical.toml." >&2
+              exit 1
+            fi
+            python3 -m pip install --quiet -r "${src_dir}/docs/requirements.txt"
+            (cd "${src_dir}/docs" && zensical build --clean --strict)
+            mkdir -p "site/${subsite}"
+            cp -R "${src_dir}/docs/site/." "site/${subsite}/"
+            printf '%s\t%s\n' "$placeholder" "$tag" >> "$versions_file"
+          done <<< "$PROJECTS"
+
+          while IFS=$'\t' read -r placeholder tag; do
+            [ -n "${placeholder:-}" ] || continue
+            mapfile -t files < <(grep -rlI --include='*.html' --include='*.json' \
+              "$placeholder" site || true)
+            if [ "${#files[@]}" -gt 0 ]; then
+              for file in "${files[@]}"; do
+                sed -i "s/${placeholder}/${tag}/g" "$file"
+              done
+            fi
+          done < "$versions_file"
+
           cp CNAME site/CNAME
           touch site/.nojekyll
+          rm -rf .build
 
       - name: Deploy to the gh-pages branch
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
