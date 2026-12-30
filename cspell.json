@@ -1,9 +1,9 @@
 {
     "version": "0.2",
-    "ignorePaths": [],
+    "ignorePaths": ["site", "docs/site", ".venv", "kod-src"],
     "dictionaryDefinitions": [],
     "dictionaries": ["en-gb"],
-    "words": [],
+    "words": ["Bilberry", "Helmfile", "Helmfiles", "Kod", "Kubernetes", "Zensical"],
     "ignoreWords": [],
     "import": []
 }
