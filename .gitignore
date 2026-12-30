@@ -1,1 +1,5 @@
-/docs/site
+/site/
+/docs/site/
+/.cache/
+/.venv/
+/kod-src/

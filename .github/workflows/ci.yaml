@@ -1,29 +1,67 @@
-name: ci 
+name: CI
+
 on:
   push:
     branches:
       - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
 permissions:
-  contents: write
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
 jobs:
-  deploy:
+  build:
+    name: Build and deploy website
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v4
+      - name: Check out the website repository
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
         with:
-          python-version: 3.x
-      - run: echo "cache_id=$(date --utc '+%V')" >> $GITHUB_ENV 
-      - uses: actions/cache@v4
+          python-version: "3.x"
+
+      - name: Install website dependencies
+        run: pip install -r requirements.txt
+
+      - name: Build the OSS website
+        run: zensical build --clean --strict
+
+      - name: Fetch the Kod v0.3.0 documentation sources
+        run: git clone --depth 1 --branch v0.3.0 https://github.com/bilberrysoftware/kod.git kod-src
+
+      - name: Install Kod documentation dependencies
+        run: pip install -r kod-src/docs/requirements.txt
+
+      - name: Build the Kod documentation
+        working-directory: kod-src/docs
+        run: zensical build --clean --strict
+
+      - name: Assemble the combined website
+        run: |
+          mkdir -p site/kod
+          cp -R kod-src/docs/site/. site/kod/
+          cp CNAME site/CNAME
+          touch site/.nojekyll
+
+      - name: Deploy to the gh-pages branch
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: peaceiris/actions-gh-pages@v4
         with:
-          key: mkdocs-material-${{ env.cache_id }}
-          path: .cache
-          restore-keys: |
-            mkdocs-material-
-      - run: pip install mkdocs-material 
-      # Fetch the latest kod website files
-      # TODO fix double archiving issue
-      - run: mkdir -p site/kod ; cd site/kod ; wget -O site.zip https://github.com/bilberrysoftware/kod/releases/latest/download/kod-docs-website.zip ;  unzip site.zip; tar xzf kod.tar.gz --strip-components=2 ; rm site.zip kod.tar.gz; ls -la
-      # Ensure the DNS record is preserved, so we don't have to edit it manually in GitHub each time
-      - run: cp CNAME site/CNAME
-      - run: mkdocs gh-deploy --force --dirty -d site
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./site
+          publish_branch: gh-pages
+          force_orphan: true
+          user_name: github-actions[bot]
+          user_email: 41898282+github-actions[bot]@users.noreply.github.com
+          commit_message: Deploy website

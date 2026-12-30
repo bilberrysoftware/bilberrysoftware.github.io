@@ -1,0 +1,97 @@
+[project]
+site_name = "Bilberry Software Open Source"
+site_url = "https://oss.bilberrysoftware.com/"
+site_description = "Documentation and project information for Bilberry Software's open-source software."
+site_author = "Bilberry Software Ltd"
+copyright = "Copyright &copy; 2023-2026 Bilberry Software Ltd"
+
+# Each Bilberry OSS project renders its own documentation subsite with Zensical.
+# The CI workflow builds those subsites from the project repositories and
+# assembles them beneath this site (for example /kod/). Add future projects in
+# the same way, with their own entry in this navigation if they need one.
+nav = [
+  { "Home" = "index.md" },
+]
+
+extra_css = ["stylesheets/extra.css"]
+
+[project.theme]
+language = "en"
+features = [
+  "navigation.instant",
+  "navigation.tracking",
+  "navigation.tabs",
+  "navigation.tabs.sticky",
+  "navigation.expand",
+  "navigation.indexes",
+  "navigation.sections",
+  "navigation.path",
+  "toc.integrate",
+  "toc.follow",
+  "navigation.top",
+  "search.suggest",
+  "search.highlight",
+  "navigation.footer",
+]
+
+[project.theme.icon]
+logo = "material/file-code"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: light)"
+scheme = "default"
+primary = "deep purple"
+toggle.icon = "lucide/sun"
+toggle.name = "Switch to dark mode"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: dark)"
+scheme = "slate"
+primary = "deep purple"
+toggle.icon = "lucide/moon"
+toggle.name = "Switch to light mode"
+
+[project.extra.consent]
+actions = ["accept", "reject"]
+title = "Cookie consent"
+description = "We use cookies to recognise your repeated visits and preferences, as well as to measure the effectiveness of our website and whether users find what they're searching for. With your consent, you're helping us to make our website better."
+
+[[project.extra.social]]
+icon = "fontawesome/brands/x-twitter"
+link = "https://twitter.com/bilberrysw"
+name = "Bilberry Software on X"
+
+[[project.extra.social]]
+icon = "fontawesome/solid/paper-plane"
+link = "mailto:info@bilberrysoftware.com"
+name = "Email Bilberry Software"
+
+[project.markdown_extensions]
+abbr = {}
+admonition = {}
+attr_list = {}
+def_list = {}
+footnotes = {}
+md_in_html = {}
+toc.permalink = true
+pymdownx.arithmatex.generic = true
+pymdownx.betterem = {}
+pymdownx.caret = {}
+pymdownx.details = {}
+pymdownx.emoji.emoji_generator = "zensical.extensions.emoji.to_svg"
+pymdownx.emoji.emoji_index = "zensical.extensions.emoji.twemoji"
+pymdownx.highlight.anchor_linenums = true
+pymdownx.highlight.line_spans = "__span"
+pymdownx.highlight.pygments_lang_class = true
+pymdownx.inlinehilite = {}
+pymdownx.keys = {}
+pymdownx.magiclink = {}
+pymdownx.mark = {}
+pymdownx.smartsymbols = {}
+pymdownx.superfences.custom_fences = [
+  { name = "mermaid", class = "mermaid", format = "pymdownx.superfences.fence_code_format" },
+]
+pymdownx.tabbed.alternate_style = true
+pymdownx.tabbed.combine_header_slug = true
+pymdownx.tasklist.custom_checkbox = true
+pymdownx.tilde = {}
