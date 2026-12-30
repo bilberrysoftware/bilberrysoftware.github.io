@@ -8,6 +8,8 @@ on:
     branches:
       - main
   workflow_dispatch:
+  repository_dispatch:
+    types: [kod-release]
 
 permissions:
   contents: read
@@ -102,7 +104,9 @@ jobs:
           rm -rf .build
 
       - name: Deploy to the gh-pages branch
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        if: >-
+          (github.event_name == 'push' && github.ref == 'refs/heads/main') ||
+          github.event_name == 'repository_dispatch'
         uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
