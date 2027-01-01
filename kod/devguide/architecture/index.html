@@ -1,0 +1,1726 @@
+
+
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Documentation for the Kubernetes Offline Deployment (kod) tool">
+      
+      
+      
+        <link rel="canonical" href="https://oss.bilberrysoftware.com/kod/devguide/architecture/">
+      
+      
+      
+      
+        <link rel="prev" href="../planning/">
+      
+      
+        <link rel="next" href="../kodapp/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../images/favicon.png">
+      <meta name="generator" content="zensical-0.1.5">
+    
+    
+      
+        <title>Architecture - The Kubernetes Offline Deployment (kod) tool documentation</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.5cb9f1ba.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/modern/palette.b60ce83d.min.css">
+      
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,500,500i,700,700i%7CJetBrains+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="deep-purple" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="The Kubernetes Offline Deployment (kod) tool documentation" class="md-header__button md-logo" aria-label="The Kubernetes Offline Deployment (kod) tool documentation" data-md-component="logo">
+      
+  <img src="../../images/logo.png" alt="The Kubernetes Offline Deployment (kod) tool documentation">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            The Kubernetes Offline Deployment (kod) tool documentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Architecture
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="deep-purple" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="deep-purple" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Search</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+        <a href="https://github.com/bilberrysoftware/kod" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    bilberrysoftware/kod
+  </div>
+</a>
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="The Kubernetes Offline Deployment (kod) tool documentation" class="md-nav__button md-logo" aria-label="The Kubernetes Offline Deployment (kod) tool documentation" data-md-component="logo">
+      
+  <img src="../../images/logo.png" alt="The Kubernetes Offline Deployment (kod) tool documentation">
+
+    </a>
+    The Kubernetes Offline Deployment (kod) tool documentation
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/bilberrysoftware/kod" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    bilberrysoftware/kod
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_1" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../.." class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Getting Started
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_1" id="__nav_1_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_1_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_1">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Getting Started
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../about/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  About
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../install/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Installation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../quickstart/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Quick Start
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../helmfile/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  helmfile Support
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tools/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Offline tools bundle
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../zot-package/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Offline Zot registry package
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../reference/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Reference
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Reference
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/examples/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Command Examples
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/validated/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Validated Charts
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/zot/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Zot Commands
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/completion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Shell completion
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/ci-mode/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Non-interactive CI mode
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/output-commands/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Output mutating commands only
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/supply-chain/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Supply-chain integrity and signing
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Developer's Guide
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Developer's Guide
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../planning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Feature planning
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Architecture
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Architecture
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#unix-philosophy-of-one-tool-for-one-job" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Unix philosophy of one tool for one job
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#we-build-around-helm" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        We build around Helm
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#we-dont-get-in-the-way-of-helm" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        We don't get in the way of Helm
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tool-architecture" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Tool architecture
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#oci-and-zot" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        OCI and Zot
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="OCI and Zot">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#if-you-need-an-online-container-registry-are-you-really-an-offline-deployment-tool" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        If you need an online container registry are you really an offline deployment tool?
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#why-should-i-care-about-the-kod-approach" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Why should I care about the kod approach?
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#isnt-supporting-container-image-overrides-in-helm-properties-waaaaay-harder-than-overriding-k8s-pod-image-pointers" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Isn't supporting container image overrides in helm properties waaaaay harder than overriding K8s pod image pointers?
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-about-the-situation-where-i-need-to-add-a-tweak-to-what-is-deployed-or-perform-some-earlier-action-in-k8s" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        What about the situation where I need to add a tweak to what is deployed, or perform some earlier action in K8s?
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="What about the situation where I need to add a tweak to what is deployed, or perform some earlier action in K8s?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#platform-layer-customisation" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Platform layer customisation
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#data-layer-operator-instantiation-helpers" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Data layer Operator instantiation helpers
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#in-summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        In summary
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#archive-handling" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Archive handling
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kodapp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Populate and deploy roles
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../validation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Command input validation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../testing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Testing and CI
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../release/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Release process
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#unix-philosophy-of-one-tool-for-one-job" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Unix philosophy of one tool for one job
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#we-build-around-helm" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        We build around Helm
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#we-dont-get-in-the-way-of-helm" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        We don't get in the way of Helm
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tool-architecture" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Tool architecture
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#oci-and-zot" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        OCI and Zot
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="OCI and Zot">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#if-you-need-an-online-container-registry-are-you-really-an-offline-deployment-tool" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        If you need an online container registry are you really an offline deployment tool?
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#why-should-i-care-about-the-kod-approach" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Why should I care about the kod approach?
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#isnt-supporting-container-image-overrides-in-helm-properties-waaaaay-harder-than-overriding-k8s-pod-image-pointers" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Isn't supporting container image overrides in helm properties waaaaay harder than overriding K8s pod image pointers?
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-about-the-situation-where-i-need-to-add-a-tweak-to-what-is-deployed-or-perform-some-earlier-action-in-k8s" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        What about the situation where I need to add a tweak to what is deployed, or perform some earlier action in K8s?
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="What about the situation where I need to add a tweak to what is deployed, or perform some earlier action in K8s?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#platform-layer-customisation" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Platform layer customisation
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#data-layer-operator-instantiation-helpers" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Data layer Operator instantiation helpers
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#in-summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        In summary
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#archive-handling" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Archive handling
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+  
+  
+
+
+<h1 id="kod-architecture">Kod architecture<a class="headerlink" href="#kod-architecture" title="Permanent link">&para;</a></h1>
+<p>This file describes guiding principles and the architectural decisions that fall out of them. This gives some
+indication of the future direction of travel, and the kinds of features we seek to add and will never have.</p>
+<p>kod packages Helm charts and the container images they reference for offline deployment, using other tools
+to get the job done. It also packages and deploys a single
+<a href="https://helmfile.readthedocs.io/en/latest/">helmfile</a> (ordering multiple Helm charts across namespaces).</p>
+<p>The supported description formats are <a href="https://helm.sh/">Helm</a>, the de-facto standard way to describe a
+K8s application, and local static Helmfiles that sequence one or more Helm charts.</p>
+<h2 id="unix-philosophy-of-one-tool-for-one-job">Unix philosophy of one tool for one job<a class="headerlink" href="#unix-philosophy-of-one-tool-for-one-job" title="Permanent link">&para;</a></h2>
+<p>We want kod to be the best and easiest way to package Helm charts and Helmfiles and get them installed on
+an air-gapped or edge environment. All functionality should make this the aim, and we do nothing beyond this.</p>
+<p>In particular, this means that we intend to:-</p>
+<ul>
+<li>Not have any 'runtime' components installed in a Kubernetes environment to support deployment or upgrades</li>
+<li>Make your CI/CD runs simpler, not change them to suit our tool</li>
+<li>I.e. if you today manually fetch helm charts and the required containers, you can simplify that by using kod, rather than change your whole packaging philosophy away from pure Helm and helmfiles</li>
+<li>We may provide a container image distribution of zot with tools to make CI steps easier, but I doubt we'll add specific support to specific CI/CD tools</li>
+<li>We will only wrap other tools, not try to borg them into our binary, with all the version and security issues that brings with it</li>
+<li>If something makes consuming kod difficult, then we may provide a command to ease that</li>
+<li>Like installing a container registry in an airgap, by providing a package-zot and deploy-zot command</li>
+<li>Like provide a way to package kod and the tools it wraps, by providing a package-tools and deploy-tools command</li>
+<li>But ONLY when they are direct pre-requisites to getting up and running<ul>
+<li>We won't support setting up every container registry, just an example one: zot</li>
+</ul>
+</li>
+</ul>
+<h2 id="we-build-around-helm">We build around Helm<a class="headerlink" href="#we-build-around-helm" title="Permanent link">&para;</a></h2>
+<p>Helm has become the de-facto standard for describing, packaging, and distributing a Kubernetes application.
+We intend to fully get behind this package standard, warts and all, to encourage the community to coalesce around
+a single application description format.</p>
+<p>Supporting helmfile is not a contradiction because helmfile itself wraps Helm rather than replacing how it
+works. Kod wrapping an individual Helm chart and a group of Helm charts via a single
+Helmfile addresses the limitations of using Helm on its own.</p>
+<p>Note also that this implies we don't support the following scenarios:-</p>
+<ul>
+<li>Packaging multiple independent Helm charts directly in the same kod package (use one Helmfile in a Helmfile package instead)</li>
+<li>helmfile already handles the myriad of multi-chart configuration, so why would kod re-implement this?</li>
+<li>Just create a helmfile and package this for offline use with kod</li>
+<li>Packaging multiple helmfiles in the same kod package </li>
+<li>You should generate a single kodpackage per helmfile for simplicity</li>
+<li>Having an Uber-Package format that tries to wrap multiple kod packages</li>
+<li>Other tools that do this tend to tie themselves in knots, and have poor install/uninstall repeatability</li>
+<li>They tend to also introduce massive complexity in mapping variables from those formats, to lower helm charts, and across them<ul>
+<li>This makes them restrictive in the amount of settings overrides you can have in lower level packages, removing the original Helm author's flexibility and options from the end user</li>
+</ul>
+</li>
+<li>We don't support directly using Kustomize or raw kubectl YAML files</li>
+<li>Seriously, helm is a much better way of handling this, and has the benefit of ensuring your app is <em>versioned</em> properly, allowing repeatable builds</li>
+</ul>
+<h2 id="we-dont-get-in-the-way-of-helm">We don't get in the way of Helm<a class="headerlink" href="#we-dont-get-in-the-way-of-helm" title="Permanent link">&para;</a></h2>
+<p>You should be able to package any Helm chart or Helmfile and still have access to all command options of those tools.</p>
+<p>kod will not restrict you from that flexibility. kod will provide options like <code>unpack</code> which unpacks a kod package so you
+can execute your helm or helmfile commands on them directly, and <code>kod deploy</code> logs the Helm or Helmfile command it executes, and <code>--no-install</code> prepares the values and registry copies
+so you can run Helm yourself with additional options if necessary.</p>
+<p>For chart packages, kod provides pass-through support for these flags on deploy:-</p>
+<ul>
+<li><code>-n MYNAMESPACE</code> to specify the installation K8s namespace</li>
+<li><code>-d MYDEPLOYMENTNAME</code> to specify the helm deployment name</li>
+<li><code>-f VALUES1.yaml -f VALUES2.yaml ...</code> to specify additional override helm values files</li>
+<li>Note that kod prepends its own to this list, to specify the new private registry location of the copied container images it has deployed for you</li>
+<li><code>--wait</code> to instruct Helm to wait for the installation to complete and become healthy before succeeding</li>
+</ul>
+<p>For Helmfile packages, release names and namespaces come from the Helmfile, so <code>-d</code> and explicit <code>-n</code> are rejected.
+<code>-f/--values</code> passes Helmfile state-values override files rather than chart values, and deploy runs <code>helmfile sync</code>
+against the package-local charts and values.</p>
+<p>If you need more options than this, you can do the following:-</p>
+<div class="language-shell highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>kod<span class="w"> </span>unpack<span class="w"> </span>-p<span class="w"> </span>/tmp/kod-mychart-myversion-linux-amd64.kodpkg
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>kod<span class="w"> </span>deploy<span class="w"> </span>--no-install<span class="w"> </span>-p<span class="w"> </span>/tmp/kod-mychart-myversion-linux-amd64.kodpkg<span class="w"> </span>-r<span class="w"> </span>https://myregistry:8080/<span class="w"> </span>-n<span class="w"> </span>mynamespace
+</span></code></pre></div>
+<p>The above two commands will:-</p>
+<ul>
+<li>Unpack the chart kod package to a temporary folder (This command is actually optional, as deploy will unpack it anyway)</li>
+<li>Install the container images in the local airgapped container registry</li>
+<li>Generate the /tmp/kod-mychart-myversion/charts/mychart-myversion-values.yaml file(s) that you should add to the helm commands</li>
+<li>These container the pointer to the local container registry container image URLs and tags</li>
+<li>Output the full list of helm upgrade --install commands with pointers to our own values files and options</li>
+</ul>
+<p>You can then add any additional options you wish and execute them yourself. This
+gives you access to all the helm command options without kod hiding or restricting what you can accomplish.</p>
+<p>The above approach is also a great way to plug in security inspections and automated tooling to inspect the packaged
+contents without having to instruct those tools in how to handle the kod CLI options or the kodpkg archive format.</p>
+<h2 id="tool-architecture">Tool architecture<a class="headerlink" href="#tool-architecture" title="Permanent link">&para;</a></h2>
+<p>We have chosen GoLang because it's awesome and interacts well with the rest of the K8s ecosystem which is also GoLang based.</p>
+<p>We try to follow conventions in other tools such as kubectl and helm where they make sense. In particular, if we need to support
+a helm flag (like <code>-f</code> to point to one or more custom values files) then we adopt the same command flag names and abbreviations.</p>
+<h2 id="oci-and-zot">OCI and Zot<a class="headerlink" href="#oci-and-zot" title="Permanent link">&para;</a></h2>
+<p>OCI chart URLs (<code>oci://</code>) and the optional <code>.kodoci</code> OCI wrapper for <code>.kodpkg</code> files are available now. Broader OCI registry/deployment-asset workflows remain planned.</p>
+<p>The OCI packaging format is moving beyond wrapping container images, and to describing generic deployable artifacts.
+The Zot registry is building built from the ground up to support the OCI format. We've been really happy
+watching how Zot has matured over the past 3 years and have used it in anger on a number of Edge and airgapped
+installation projects, achieving great results.</p>
+<p>kod aims to follow OCI standards wherever possible, and integrate their OCI features not just for container image
+distribution, but we also allow the fetching helm charts via OCI URLs in the package command, and will in future
+modify the deploy command to push the helm charts themselves and kodpkg or kodinfo files as artifacts too.
+That will effectively mean after the first deploy or populate command of a kodpackage, you should be able to
+execute kod against the OCI registry with no local files stored on disc at all.</p>
+<p>We use the external <code>oras</code> CLI (ORAS, minimum v1.5.0) for OCI artefact wrapper pack/unpack and future
+OCI registry references, and <code>skopeo</code> for dockerv2 container images. We will generally try to fetch via
+OCI first, if available. The optional <code>.kodoci</code> wrapper around <code>.kodpkg</code> uses an OCI image manifest with
+an empty config, a vendor <code>artifactType</code> and one layer containing the exact <code>.kodpkg</code> bytes; ORAS is
+invoked as an external process rather than linked into Kod.</p>
+<h3 id="if-you-need-an-online-container-registry-are-you-really-an-offline-deployment-tool">If you need an online container registry are you really an offline deployment tool?<a class="headerlink" href="#if-you-need-an-online-container-registry-are-you-really-an-offline-deployment-tool" title="Permanent link">&para;</a></h3>
+<p>Yes absolutely. The CIS benchmark for Kubernetes requires that all container images are validated against
+a container registry on start. This prevents modification on disc or injection of any malware.
+This means you always have a container registry accessible from a K8s cluster.
+Whether this is on-cluster or off-cluster doesn't matter - you always have one. </p>
+<p>Other offline deployment tools do deploy their own 'embedded' container registry, which is normally only for storing container 
+images and not helm charts as artifacts, usually using the <code>docker-registry</code> container image which does not
+support the OCI specification fully.</p>
+<p>Rather than try and boil the ocean by deploying our own, we instead allow you to tell us where your local one
+is, and we populate and use that for deployments. It could be running anywhere - on-cluster or off-cluster.
+We're not container registry developers though, and don't pretend we know how you should run one.</p>
+<p>If this registry happens to support OCI artifacts, we will even install the helm charts and kodinfo packages
+themselves as artifacts, allowing kod to then run fully against the registry with no local file storage.
+This provides additional security in that artifacts can be signed, preventing malicious modification on disc.</p>
+<p>We do plan, however, to allow you to package and deploy the zot container registry via the <code>package-zot</code>
+and <code>deploy-zot</code> commands. This is purely as a convenience and example. How you then operate that container
+registry is down to you. We deploy it off-cluster on a single Ubuntu VM as a systemd service. It may well
+be that this Ubuntu VM is also running Kubernetes, but running the registry outside of K8s has a number of 
+benefits, not least of which is not bypassing the aforementioned CIS benchmark checks on the container 
+registry's own container image.</p>
+<h2 id="why-should-i-care-about-the-kod-approach">Why should I care about the kod approach?<a class="headerlink" href="#why-should-i-care-about-the-kod-approach" title="Permanent link">&para;</a></h2>
+<p>A few reasons:-</p>
+<ul>
+<li>A smaller binary is a smaller surface area for security issues</li>
+<li>We don't wrap and hide the other tools' binaries - you can inspect them and their sha256 hash</li>
+<li>You're not limited by our version or flag support of these tools either, allowing you to adopt the latest and most secure versions immediately</li>
+<li>You don't have to rework security scans, build pipelines, how you handle helm config, just to use kod</li>
+<li>This reduces training time</li>
+<li>It reduces the likelihood of mistakes through learning yet another tool's different way of doing the same thing</li>
+<li>This increases security through avoiding mistakes or misinterpretations</li>
+<li>You don't have to break your K8s cluster or security posture just to support our tool</li>
+<li>No need to re-write every Pod description via a webhook to use an internal container registry, breaking hybrid helm support on that cluster</li>
+<li>No need to introduce permanent additional components into your cluster that you'd have to patch and keep updated, and which eat resources</li>
+<li>We don't introduce any services that are outside your cluster's mesh, that don't support mTLS, and don't implement best practice around container non-root, unprivileged pod policies</li>
+</ul>
+<h2 id="isnt-supporting-container-image-overrides-in-helm-properties-waaaaay-harder-than-overriding-k8s-pod-image-pointers">Isn't supporting container image overrides in helm properties waaaaay harder than overriding K8s pod image pointers?<a class="headerlink" href="#isnt-supporting-container-image-overrides-in-helm-properties-waaaaay-harder-than-overriding-k8s-pod-image-pointers" title="Permanent link">&para;</a></h2>
+<p>Yeah, it is a fair bit harder, but I wouldn't say way harder. Certainly MUCH less difficult than implementing a bunch of k8s
+apps and webhooks just to override the <code>image:</code> property on pods at deployment time, or in the alternative approach of
+scripting the use of a set of complex repackaging CLI tools and introducing yet another registry for apps.</p>
+<p>We also have heuristics to find container image references in helm charts' default values.yaml files, and where that
+doesn't work, you can provide a hint file per chart to tell kod where these properties live, and it'll handle the values file
+and container copying as normal - there's no big cliff edge where there are helm packages we can just not support.</p>
+<h2 id="what-about-the-situation-where-i-need-to-add-a-tweak-to-what-is-deployed-or-perform-some-earlier-action-in-k8s">What about the situation where I need to add a tweak to what is deployed, or perform some earlier action in K8s?<a class="headerlink" href="#what-about-the-situation-where-i-need-to-add-a-tweak-to-what-is-deployed-or-perform-some-earlier-action-in-k8s" title="Permanent link">&para;</a></h2>
+<p>There are times you find yourself deploy 1-2 quick YAML files to workaround helm chart limitations. These tend to
+grow to 10 YAML files.
+Most of the time you should separate out platform deployment concerns - configuring the K8s environment ready to 
+receive an application by installing tooling such as cert-manager, operators et al - and 
+app installation concerns - how many and how large a database I want, and what application(s) will consume them.</p>
+<p>This is easier said than done though. It's not really something kod can fix, as its down to Helm chart and
+Operator authors, but below are a couple of patterns that will work and that kod could help you package and use.</p>
+<h3 id="platform-layer-customisation">Platform layer customisation<a class="headerlink" href="#platform-layer-customisation" title="Permanent link">&para;</a></h3>
+<p>A Platform layer is a layer of K8s functionality added to an empty vanilla K8s cluster that provides
+required functionality pre-requisites to an application installation. Examples include cert-manager for cert generation, 
+Istio for ingress, or a variety of Data operators to allow for 'easy' instantiation of databases.</p>
+<p>You may need to 'instantiate' certain objects or K8s CRDs after a platform layer is installed, but before
+an application is deployed. This is where you may be tempted to just use a couple of small YAML files.</p>
+<p>Most of these issues stem from platform tooling using Helm as packaging themselves. E.g. You can install a
+cert-manager package, but then you may need to create <code>Issuer</code>s or <code>ClusterIssuer</code>s. You may perceive us at kod saying
+you need to create a wrapper Helm chart as complex overhead. In which case I'd say you should do the following:-</p>
+<ul>
+<li>Define your platform layer using Helmfile, E.g. installing a set of components including Helmfile, Istio etc. via Helm</li>
+<li>Define a single MyPlatformLayerConfiguration Helm chart, which configures ALL of these components. E.g. you may create multiple cert-mamnager <code>Issuer</code>s and refer to them in multiple Istio <code>Gateway</code> definitions</li>
+<li>Add this configuration helm file as the last ordered helm chart in your platform layer's helmfile. (or, more likely, as the first helm chart in the next layer in the stack)</li>
+</ul>
+<p>This means you produce only one 'runtime configuration' package per platform layer, which is reasonable as most of the
+config you generate will relate to one another, so a single Helm chart makes more sense than one config chart per helm chart,
+and will be much less work for you.</p>
+<p>You then simply create multiple layers and install them in order. Or indeed with the above, create a single
+helmfile that just ensures the platform components and config helm charts are just installed in the correct order
+using <code>--wait</code> option in helmfile config where appropriate.</p>
+<p>You can then simply use kod to wrap the helmfile, preserving all the configuration and command options that
+you want, but with the knowledge it'll all deploy to an air-gapped environment fine, and you don't have to do
+or maintain any weird kod-specific workarounds - you're just in Helm land the whole time.</p>
+<p>This way you end up with only 1-3 helmfiles and thus 1-3 helm packages, for one 'required' and, say, 2 'optional'
+platform layers.</p>
+<h3 id="data-layer-operator-instantiation-helpers">Data layer Operator instantiation helpers<a class="headerlink" href="#data-layer-operator-instantiation-helpers" title="Permanent link">&para;</a></h3>
+<p>Another area I've seen this is in the Operators Pattern. Operators are meant to simplify the instantiation
+of data layers on Kubernetes. Unfortunately, most of the time, they simply move complexity into the Operator
+layer and out of the helm layer. Have you ever tried using a Nifi, Kafka, Elasticsearch, or MongoDB operator?
+It's HELL. That YAML basically requires a K8s app developer to be an expert in how those data layers are architected
+in order to achieve any security, performance, or high availability.</p>
+<p>(Except the <a href="https://www.rabbitmq.com/kubernetes/operator/operator-overview. They are awesome.">RabbitMQ Operators</a></p>
+<p>What most people end up doing is creating another Helm chart - one per operator - to spit out the Operator CRD with working configuration.
+This of course defeats the entire purpose of the Operator pattern, and is in my opinion a SEVERE weakness in the K8s
+landscape. It's not the operator pattern's fault, but rather the operator writer forgetting who the primary user is - 
+an application developer that is NOT an expert in the data layer they wish to deploy.
+Some projects get this right (E.g. RabbitMQ), but most data layer operators are just painful to work with.</p>
+<p>At this point you may of course just as well use the Helm chart for the data layer you have the operator for,
+then use a set of well known values files to deploy working configuration as overlays. It would be better if
+Operators were all<br />
+<a href="https://sdk.operatorframework.io/docs/building-operators/helm/tutorial/">simple wrappers around Helm charts</a>, 
+and the operator CRDs provided just a high level consumer API rather
+than replicating a Helm values file low-level API and making the complexity arguably worse, exposing it all
+to a K8s app developer. This would make the Operator pattern more useful.</p>
+<p>The <code>package -f</code> option supports including your own values files in the package alongside the ones Kod generates
+that override image locations. This lets you specify, for example, a default working MongoDB configuration via its
+Helm chart while leaving deployers with simpler high-level overrides in Helm such as the number of MongoDB instances.</p>
+<h2 id="in-summary">In summary<a class="headerlink" href="#in-summary" title="Permanent link">&para;</a></h2>
+<p>All of the above solutions are possible because we use each tool for its appropriate job, and don't introduce
+complexity through kod-specific solutions, workarounds, or tweaks to Helm or helmfile.</p>
+<p>Does this mean you have some work to do? Maybe, but its limited to just creating a small Helm chart
+in some very specific, one off, circumstances. Once they're created you'll probably never have to touch them
+again. You'll also not have to learn any kod-specific tweaks or workarounds to what are, fundamentally,
+solutions to be achieved with Helm and helmfile.</p>
+<h2 id="archive-handling">Archive handling<a class="headerlink" href="#archive-handling" title="Permanent link">&para;</a></h2>
+<p>Kod uses external Unix <code>tar</code> (GNU tar or macOS bsdtar) with private staging
+directories for <code>.kodpkg</code>, <code>.kodapp</code>, chart <code>.tgz</code>/<code>.tar.gz</code> and tools/Zot
+archive creation, listing, validation and extraction. No third-party Go archive
+or compression modules are used; zip archives are not supported. Archive paths
+and entry names are passed as direct argument vectors, never interpolated into
+a shell string. Archives are validated for traversal, unsafe links, devices,
+duplicates and unsafe modes before extraction. GNU tar and bsdtar may produce
+different archive bytes; unpacked file SHA-256 values (sumfile/SBOM) and
+final-archive checksums/signatures are verified on the produced bytes.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026-2027 kod Project Contributors
+    </div>
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["navigation.instant","navigation.instant.prefetch","navigation.expand","navigation.path","navigation.indexes","navigation.sections","navigation.top","navigation.tracking","toc.follow","search.suggest","search.highlight"],"redirect":null,"search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.ef37db6d.min.js"></script>
+      
+      
+    
+  </body>
+</html>

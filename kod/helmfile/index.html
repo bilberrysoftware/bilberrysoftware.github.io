@@ -1,0 +1,1802 @@
+
+
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Documentation for the Kubernetes Offline Deployment (kod) tool">
+      
+      
+      
+        <link rel="canonical" href="https://oss.bilberrysoftware.com/kod/helmfile/">
+      
+      
+      
+      
+        <link rel="prev" href="../quickstart/">
+      
+      
+        <link rel="next" href="../tools/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../images/favicon.png">
+      <meta name="generator" content="zensical-0.1.5">
+    
+    
+      
+        <title>helmfile Support - The Kubernetes Offline Deployment (kod) tool documentation</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../assets/stylesheets/modern/main.5cb9f1ba.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../assets/stylesheets/modern/palette.b60ce83d.min.css">
+      
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,500,500i,700,700i%7CJetBrains+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="deep-purple" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="./.." title="The Kubernetes Offline Deployment (kod) tool documentation" class="md-header__button md-logo" aria-label="The Kubernetes Offline Deployment (kod) tool documentation" data-md-component="logo">
+      
+  <img src="../images/logo.png" alt="The Kubernetes Offline Deployment (kod) tool documentation">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            The Kubernetes Offline Deployment (kod) tool documentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              helmfile Support
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="deep-purple" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="deep-purple" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Search</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+        <a href="https://github.com/bilberrysoftware/kod" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    bilberrysoftware/kod
+  </div>
+</a>
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="./.." title="The Kubernetes Offline Deployment (kod) tool documentation" class="md-nav__button md-logo" aria-label="The Kubernetes Offline Deployment (kod) tool documentation" data-md-component="logo">
+      
+  <img src="../images/logo.png" alt="The Kubernetes Offline Deployment (kod) tool documentation">
+
+    </a>
+    The Kubernetes Offline Deployment (kod) tool documentation
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/bilberrysoftware/kod" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    bilberrysoftware/kod
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="./.." class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Getting Started
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_1" id="__nav_1_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_1_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_1">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Getting Started
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../about/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  About
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../install/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Installation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../quickstart/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Quick Start
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  helmfile Support
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  helmfile Support
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#prerequisites" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Prerequisites
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-a-helmfile-package-contains" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        What a Helmfile package contains
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#packaging-a-helmfile" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Packaging a Helmfile
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Packaging a Helmfile">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#helmfile-website-getting-started-example" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Helmfile website Getting Started example
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#populate-and-deploy-only-workflow" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Populate and deploy-only workflow
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#deploying-a-helmfile-package" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Deploying a Helmfile package
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Deploying a Helmfile package">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#release-ordering-and-multiple-namespaces" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Release ordering and multiple namespaces
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#overrides" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Overrides
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#namespace-configuration-and-teardown" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Namespace configuration and teardown
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#limitations" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Limitations
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#istio-and-kiali-example" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Istio and Kiali example
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#next-steps" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Next steps
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tools/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Offline tools bundle
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../zot-package/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Offline Zot registry package
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../reference/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Reference
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Reference
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/examples/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Command Examples
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/validated/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Validated Charts
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/zot/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Zot Commands
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/completion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Shell completion
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/ci-mode/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Non-interactive CI mode
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/output-commands/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Output mutating commands only
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/supply-chain/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Supply-chain integrity and signing
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../devguide/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Developer's Guide
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Developer's Guide
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../devguide/planning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Feature planning
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../devguide/architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Architecture
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../devguide/kodapp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Populate and deploy roles
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../devguide/validation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Command input validation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../devguide/testing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Testing and CI
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../devguide/release/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Release process
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#prerequisites" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Prerequisites
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-a-helmfile-package-contains" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        What a Helmfile package contains
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#packaging-a-helmfile" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Packaging a Helmfile
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Packaging a Helmfile">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#helmfile-website-getting-started-example" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Helmfile website Getting Started example
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#populate-and-deploy-only-workflow" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Populate and deploy-only workflow
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#deploying-a-helmfile-package" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Deploying a Helmfile package
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Deploying a Helmfile package">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#release-ordering-and-multiple-namespaces" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Release ordering and multiple namespaces
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#overrides" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Overrides
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#namespace-configuration-and-teardown" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Namespace configuration and teardown
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#limitations" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Limitations
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#istio-and-kiali-example" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Istio and Kiali example
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#next-steps" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Next steps
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+  
+  
+
+
+<h1 id="helmfile-support">Helmfile support<a class="headerlink" href="#helmfile-support" title="Permanent link">&para;</a></h1>
+<p>Kod packages and deploys a <strong>single local Helmfile</strong> offline. With
+<a href="https://helmfile.readthedocs.io/">helmfile</a> you define the order and default
+configuration of multiple Helm charts to install. Charts within a Helmfile can
+target different Kubernetes namespaces, and the same chart can be installed
+multiple times with different release names, namespaces and values.</p>
+<p>Kod preserves the original Helmfile, packages each unique chart and all required
+container images once, and runs <code>helmfile sync</code> at deploy time against
+package-local chart paths and release values, so the target environment needs no
+chart repository access. Optional namespace configuration and teardown are also
+supported.</p>
+<h2 id="prerequisites">Prerequisites<a class="headerlink" href="#prerequisites" title="Permanent link">&para;</a></h2>
+<ul>
+<li>The external <strong>Helmfile CLI</strong> must be on <code>PATH</code>. The tested minimum is
+  <strong>Helmfile 1.0.0</strong> (validated with 1.0.0 and 1.10.0). Kod checks the version
+  before packaging or deploying a Helmfile package and fails fast with an
+  installation hint if it is missing or too old. Kod never downloads Helmfile,
+  Helm plugins or charts during packaging or deployment. Follow the
+  <a href="https://helmfile.readthedocs.io/en/latest/#installation">Helmfile installation instructions</a>
+  and verify the installation with <code>helmfile --version</code>.</li>
+<li><a href="https://helm.sh/docs/intro/install/">Helm</a> is required for chart packaging and
+  Helmfile release execution.</li>
+<li><a href="https://github.com/containers/skopeo/blob/main/install.md">Skopeo</a> is required
+  for container image packaging and copying into the target registry.</li>
+<li><code>kubectl</code> with a working kubeconfig is required for deploy-time namespace setup,
+  namespace permission checks, pull-secret creation and <code>kod destroy</code>.</li>
+<li>The optional <code>.kodoci</code> OCI wrapper requires the external
+  <a href="https://oras.land/docs/installation">ORAS CLI</a> v1.5.0 or later on <code>PATH</code>; it is
+  not needed for <code>.kodpkg</code> or <code>.kodapp</code> workflows.</li>
+<li>Deploying a <code>.kodpkg</code> or <code>.kodoci</code> requires a target container registry and a
+  <code>skopeo login</code> to that registry. A populated <code>.kodapp</code> does not require registry
+  write credentials or <code>skopeo</code>.</li>
+</ul>
+<h2 id="what-a-helmfile-package-contains">What a Helmfile package contains<a class="headerlink" href="#what-a-helmfile-package-contains" title="Permanent link">&para;</a></h2>
+<p><code>kod package -c ./helmfile.yaml</code> accepts one local static YAML Helmfile with
+<code>repositories</code> and <code>releases</code> entries:</p>
+<ul>
+<li>Chart references can use a repository name declared in the Helmfile
+  <code>repositories</code> list, an <code>oci://</code> URL, or a local chart folder/archive path
+  relative to the Helmfile.</li>
+<li>Release names must be unique; each release requires a chart. Release order,
+  namespaces, <code>createNamespace</code>, inline values and local release values files are
+  preserved. <code>needs</code> and release conditions remain authoritative in the preserved
+  Helmfile.</li>
+<li>Dynamic Helmfile constructs such as <code>bases</code>, <code>environments</code>, <code>templates</code> and
+  top-level <code>hooks</code>, and <code>.gotmpl</code> Helmfiles, are not supported and are rejected
+  clearly.</li>
+<li>Each unique chart is packaged once, with bundled dependency subcharts available
+  to Helm and their container images packaged. Dependency subcharts are not added
+  to <code>helmfile.charts</code>, <code>helmfile.releases</code> or <code>deploy.list</code> unless they are
+  explicitly referenced as Helmfile releases.</li>
+<li><code>kod-package.yaml</code> records <code>helmfile.charts</code>, <code>helmfile.releases</code> and a nested
+  strict-ordered <code>deploy.list</code>. Each <code>deploy.list</code> entry contains <code>name</code>,
+  <code>namespace</code>, <code>chart</code> (packaged chart key) and <code>version</code>.</li>
+<li><code>-r/--registry</code> and <code>--chart-version</code> are not used with a Helmfile input;
+  repositories and chart versions belong in the Helmfile.</li>
+<li><code>-f/--values</code> on <code>package</code> and <code>deploy</code> is a <strong>Helmfile state-values override
+  file</strong>, not a per-chart Helm values file. See <a href="#overrides">Overrides</a>.</li>
+</ul>
+<p>Packages may not contain multiple independent Helmfiles, an uber-package of
+multiple <code>.kodpkg</code> archives, or remote repository access at deploy time. To
+package several independent Helmfiles, create one package per Helmfile. Chart
+dependencies are not deployed as separate Helmfile releases.</p>
+<h2 id="packaging-a-helmfile">Packaging a Helmfile<a class="headerlink" href="#packaging-a-helmfile" title="Permanent link">&para;</a></h2>
+<p>Pass the local Helmfile path to <code>kod package -c</code>:</p>
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>kod<span class="w"> </span>package<span class="w"> </span>-c<span class="w"> </span>./helmfile.yaml
+</span></code></pre></div>
+<p>Optional packaging flags include <code>--namespaces FILE</code> to embed a validated
+<a href="../reference/examples/#namespace-configuration"><code>kod-namespaces.yaml</code></a>, <code>--oci</code> to also
+create a <code>.kodoci</code> wrapper, <code>-f state-values.yaml</code> for Helmfile state values,
+<code>--os</code>/<code>--arch</code> for one target platform, and <code>--hide-registries</code> for registry
+name hiding.</p>
+<p>The package uses the existing <code>.kodpkg</code> archive with <code>format: kod-package</code>,
+<code>formatVersion: "1"</code> and top-level <code>arch</code>. It contains the preserved original
+Helmfile under <code>helmfile/</code>, materialised release values under
+<code>helmfile/values/</code>, packaged charts and generated hints under <code>charts/</code>, and
+container archives under <code>containers/</code>. If supplied, the original
+<code>kod-namespaces.yaml</code> bytes are stored at the package root.</p>
+<h3 id="helmfile-website-getting-started-example">Helmfile website Getting Started example<a class="headerlink" href="#helmfile-website-getting-started-example" title="Permanent link">&para;</a></h3>
+<p>The minimal Helmfile from the
+<a href="https://helmfile.readthedocs.io/en/latest/#getting-started">Helmfile Getting Started</a>
+example is:</p>
+<div class="language-yaml highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nt">repositories</span><span class="p">:</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">prometheus-community</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">    </span><span class="nt">url</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://prometheus-community.github.io/helm-charts</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="nt">releases</span><span class="p">:</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">my-prometheus</span>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="w">    </span><span class="nt">namespace</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">monitoring</span>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="w">    </span><span class="nt">createNamespace</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="w">    </span><span class="nt">chart</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">prometheus-community/prometheus</span>
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="w">    </span><span class="nt">version</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">29.4.0</span>
+</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="w">    </span><span class="nt">values</span><span class="p">:</span>
+</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">server</span><span class="p">:</span>
+</span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a><span class="w">          </span><span class="nt">persistentVolume</span><span class="p">:</span>
+</span><span id="__span-1-13"><a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a><span class="w">            </span><span class="nt">enabled</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+</span></code></pre></div>
+<p>Add a second release, another namespace or the same chart with a different
+release name and values file, then package and deploy again to update the
+installation.</p>
+<h2 id="populate-and-deploy-only-workflow">Populate and deploy-only workflow<a class="headerlink" href="#populate-and-deploy-only-workflow" title="Permanent link">&para;</a></h2>
+<p>For environments where the deployer should not have registry write credentials,
+populate the package into a <code>.kodapp</code>:</p>
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>kod<span class="w"> </span>populate<span class="w"> </span>-p<span class="w"> </span>/tmp/kod-my-helmfile-&lt;version&gt;-linux-amd64.kodpkg<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">  </span>-r<span class="w"> </span>https://registry.example.com:5000<span class="w"> </span>-o<span class="w"> </span>./my-helmfile.kodapp
+</span></code></pre></div>
+<p><code>kod populate</code> copies the packaged images to the target registry and writes a
+<code>.kodapp</code> archive containing the packaged charts, hints, preserved Helmfile
+assets, release values, per-chart image values, the optional namespace
+configuration file, <code>kod-package.yaml</code>, <code>kod-package-local.yaml</code> and
+<code>kod-app.yaml</code>. Deploy the resulting <code>.kodapp</code> without <code>-r</code> or registry write
+access:</p>
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>kod<span class="w"> </span>deploy<span class="w"> </span>-p<span class="w"> </span>./my-helmfile-linux-amd64.kodapp<span class="w"> </span>-s<span class="w"> </span>kod-zot-pull<span class="w"> </span>--create-secret
+</span></code></pre></div>
+<p><code>.kodoci</code> wrappers created with <code>kod package --oci</code> or <code>kod oci pack</code> contain the
+exact inner <code>.kodpkg</code> including its namespace configuration and can be passed
+directly to <code>kod deploy -p</code>.</p>
+<h2 id="deploying-a-helmfile-package">Deploying a Helmfile package<a class="headerlink" href="#deploying-a-helmfile-package" title="Permanent link">&para;</a></h2>
+<p>Deploy a Helmfile <code>.kodpkg</code>, <code>.kodoci</code> or <code>.kodapp</code> with <code>-p</code>:</p>
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>kod<span class="w"> </span>deploy<span class="w"> </span>-p<span class="w"> </span>/tmp/kod-my-helmfile-&lt;version&gt;-linux-amd64.kodpkg<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">  </span>-r<span class="w"> </span>https://registry.example.com:5000<span class="w"> </span>-s<span class="w"> </span>kod-zot-pull<span class="w"> </span>--create-secret<span class="w"> </span>--cleanup
+</span></code></pre></div>
+<p>Kod validates the package, applies any namespace configuration (unless
+<code>--no-install</code>), copies packaged images to the target registry, generates
+per-chart image override values, builds an offline Helmfile state by rewriting
+only chart and values paths in the preserved Helmfile, and runs <code>helmfile sync</code>
+with <code>--concurrency 1 --skip-deps --skip-refresh</code>. It never scans <code>charts/</code> for
+installable releases and never contacts a remote chart repository or downloads
+Helm plugins during deploy.</p>
+<ul>
+<li>Release names and namespaces come from the Helmfile. <strong><code>-d/--deployment</code> and
+  explicit <code>-n/--namespace</code> are rejected</strong> for Helmfile packages.</li>
+<li><code>-f/--values</code> files are passed as <code>helmfile sync --state-values-file</code> in
+  command-line order; see <a href="#overrides">Overrides</a>.</li>
+<li><code>-r</code>, <code>-j</code>, <code>-s</code>, <code>--create-secret</code>, <code>--no-digests</code>, <code>--no-install</code>,
+  <code>--cleanup</code>, <code>--os</code>/<code>--arch</code>, <code>--allow-latest-tag</code> and <code>--resolve-latest-tag</code> keep their existing
+  roles.</li>
+<li>The preserved Helmfile remains authoritative for release order, <code>needs</code>,
+  conditions, namespaces and release values.</li>
+</ul>
+<h3 id="release-ordering-and-multiple-namespaces">Release ordering and multiple namespaces<a class="headerlink" href="#release-ordering-and-multiple-namespaces" title="Permanent link">&para;</a></h3>
+<p>Releases run in the order defined by the Helmfile, with <code>needs</code> and conditions
+honoured by Helmfile itself. The strict-ordered <code>deploy.list</code> prevents dependency
+subcharts or packaged-only charts from being installed as independent releases.</p>
+<p>The same chart can be packaged once and released into multiple namespaces. For
+example, three gateway releases can share the <code>gateway</code> chart with different
+release names, namespaces, service types and selector labels:</p>
+<div class="language-yaml highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="nt">releases</span><span class="p">:</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">istio-egress-gateway</span>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="w">    </span><span class="nt">namespace</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">istio-egress-gateway-system</span>
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="w">    </span><span class="nt">createNamespace</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="w">    </span><span class="nt">chart</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">istio/gateway</span>
+</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="w">    </span><span class="nt">version</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1.32.2</span>
+</span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="w">    </span><span class="nt">values</span><span class="p">:</span>
+</span><span id="__span-5-8"><a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">./chartfiles/istio/egress-gateway-values.yaml</span>
+</span><span id="__span-5-9"><a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">istio-admin-ingress-gateway</span>
+</span><span id="__span-5-10"><a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a><span class="w">    </span><span class="nt">namespace</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">istio-admin-ingress-gateway-system</span>
+</span><span id="__span-5-11"><a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a><span class="w">    </span><span class="nt">createNamespace</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+</span><span id="__span-5-12"><a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a><span class="w">    </span><span class="nt">chart</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">istio/gateway</span>
+</span><span id="__span-5-13"><a id="__codelineno-5-13" name="__codelineno-5-13" href="#__codelineno-5-13"></a><span class="w">    </span><span class="nt">version</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1.32.2</span>
+</span><span id="__span-5-14"><a id="__codelineno-5-14" name="__codelineno-5-14" href="#__codelineno-5-14"></a><span class="w">    </span><span class="nt">values</span><span class="p">:</span>
+</span><span id="__span-5-15"><a id="__codelineno-5-15" name="__codelineno-5-15" href="#__codelineno-5-15"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">./chartfiles/istio/admin-ingress-gateway-values.yaml</span>
+</span></code></pre></div>
+<p>The <code>gateway</code> chart is packaged once; its generated image overrides apply to all
+three gateway releases, while each release keeps its own values file for service
+type and selector labels.</p>
+<h2 id="overrides">Overrides<a class="headerlink" href="#overrides" title="Permanent link">&para;</a></h2>
+<p>For Helmfile packages, <code>-f/--values</code> is a <strong>Helmfile state-values override file</strong>
+for both <code>kod package</code> and <code>kod deploy</code>. It is not an individual chart values
+file. Repeat the flag to pass multiple files in order; deploy passes them to
+Helmfile as <code>--state-values-file</code>. Use release <code>values</code> entries in the Helmfile for
+per-release chart configuration, and package-time values files for chart-specific
+image defaults or detection hints as you would for Helm charts.</p>
+<p>Chart images resolved and copied to the local registry are overridden through
+Kod-generated per-chart values files, which are applied after each release's
+preserved values so the local registry references win. <code>--no-digests</code> generates
+tag-only image references where required.</p>
+<h2 id="namespace-configuration-and-teardown">Namespace configuration and teardown<a class="headerlink" href="#namespace-configuration-and-teardown" title="Permanent link">&para;</a></h2>
+<p>Namespace generation, validation, optional <code>--namespaces</code> packaging, ownership
+labels and <code>kod destroy</code> cleanup are covered generally in
+<a href="../reference/examples/#namespace-configuration">Namespace configuration</a> and
+<a href="../reference/examples/#kod-destroy">kod destroy</a>.</p>
+<p>Helmfile-specific note: namespaces created only by Helmfile's
+<code>createNamespace: true</code> are not Kod-owned and remain after <code>kod destroy</code>; list
+them in <code>kod-namespaces.yaml</code> if you want Kod to create, own and remove them.</p>
+<h2 id="limitations">Limitations<a class="headerlink" href="#limitations" title="Permanent link">&para;</a></h2>
+<ul>
+<li>One local static Helmfile per package; multiple independent Helmfiles and
+  uber-packages are not supported.</li>
+<li>Helmfile 1.0.0 or later must be installed on <code>PATH</code>; Kod never downloads
+  Helmfile, Helm plugins or charts during deploy.</li>
+<li>Remote repository access is not used during deploy; chart references must be
+  resolvable and packaged during <code>kod package</code>.</li>
+<li>Bundled chart dependencies are packaged for Helm but are not independent
+  Helmfile releases.</li>
+<li>Chart image overrides are generated once per unique chart and apply to all
+  releases of that chart; per-release configuration belongs in release values.</li>
+<li>Ingress <code>LoadBalancer</code> services may remain pending an external IP on clusters
+  without a load-balancer controller such as MetalLB; this affects service
+  exposure rather than release installation.</li>
+</ul>
+<h2 id="istio-and-kiali-example">Istio and Kiali example<a class="headerlink" href="#istio-and-kiali-example" title="Permanent link">&para;</a></h2>
+<p>The checked-in example
+<a href="https://github.com/bilberrysoftware/kod/blob/main/examples/istio-kiali/helmfile.yaml"><code>examples/istio-kiali/helmfile.yaml</code></a>
+packages Istio 1.32.2 (<code>base</code>, <code>istiod</code> and three <code>gateway</code> releases) plus Kiali
+2.36.1 using the official Istio
+(<code>https://blob.istio.io/istio-release/charts</code>) and Kiali
+(<code>https://kiali.org/helm-charts</code>) chart repositories. Release-specific values are
+under <a href="https://github.com/bilberrysoftware/kod/tree/main/chartfiles/istio"><code>chartfiles/istio/</code></a>
+and <a href="https://github.com/bilberrysoftware/kod/tree/main/chartfiles/kiali"><code>chartfiles/kiali/</code></a>;
+see <a href="https://github.com/bilberrysoftware/kod/blob/main/examples/istio-kiali/README.md"><code>examples/istio-kiali/README.md</code></a>
+for the layout and verification notes.</p>
+<table>
+<thead>
+<tr>
+<th>Order</th>
+<th>Release</th>
+<th>Namespace</th>
+<th>Chart version</th>
+<th>Service / purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>istio-base</code></td>
+<td><code>istio-system</code></td>
+<td><code>base</code> 1.32.2</td>
+<td>Installs the Istio CRDs</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>istiod</code></td>
+<td><code>istio-system</code></td>
+<td><code>istiod</code> 1.32.2</td>
+<td>Control plane and gateway injector</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>istio-egress-gateway</code></td>
+<td><code>istio-egress-gateway-system</code></td>
+<td><code>gateway</code> 1.32.2</td>
+<td>Egress gateway, <code>ClusterIP</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>istio-admin-ingress-gateway</code></td>
+<td><code>istio-admin-ingress-gateway-system</code></td>
+<td><code>gateway</code> 1.32.2</td>
+<td>Administrative ingress gateway, <code>LoadBalancer</code></td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>istio-app-ingress-gateway</code></td>
+<td><code>istio-app-ingress-gateway-system</code></td>
+<td><code>gateway</code> 1.32.2</td>
+<td>Application ingress gateway, <code>LoadBalancer</code></td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>kiali</code></td>
+<td><code>istio-system</code></td>
+<td><code>kiali-server</code> 2.36.1</td>
+<td>Kiali readiness only</td>
+</tr>
+</tbody>
+</table>
+<p>Each gateway release has a distinct selector/label pair from its own values file:
+<code>istio-egress-gateway</code>/<code>egressgateway</code>,
+<code>istio-admin-ingress-gateway</code>/<code>admin-ingressgateway</code> and
+<code>istio-app-ingress-gateway</code>/<code>app-ingressgateway</code>. The values files also pin the
+Istio <code>docker.io/istio</code> hub/tag and <code>proxyv2</code> image so discovery and offline
+packaging are reproducible. The <code>gateway</code> chart is packaged once and released
+three times; <code>istio-base</code> installs 15 Istio CRDs; <code>istiod</code> injects the local
+<code>proxyv2</code> image into the gateway pods. Kiali is deployed in <code>istio-system</code> for
+readiness only; no Istio <code>Gateway</code> or <code>VirtualService</code> resources are created.</p>
+<p>Namespace configuration is optional for this example; see
+<a href="../reference/examples/#namespace-configuration">Namespace configuration</a> for
+<code>kod-namespaces.yaml</code> generation, the checked-in example and ownership rules.
+Namespaces created only by the Helmfile <code>createNamespace: true</code> setting remain
+after <code>kod destroy</code>.</p>
+<p>To package and deploy the example:</p>
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>helm<span class="w"> </span>repo<span class="w"> </span>add<span class="w"> </span>istio<span class="w"> </span>https://blob.istio.io/istio-release/charts
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>helm<span class="w"> </span>repo<span class="w"> </span>add<span class="w"> </span>kiali<span class="w"> </span>https://kiali.org/helm-charts
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>kod<span class="w"> </span>package<span class="w"> </span>-c<span class="w"> </span>examples/istio-kiali/helmfile.yaml
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>kod<span class="w"> </span>deploy<span class="w"> </span>-p<span class="w"> </span>/tmp/kod-istio-kiali-&lt;version&gt;-linux-amd64.kodpkg<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="w">  </span>-r<span class="w"> </span>https://registry.example.com:5000<span class="w"> </span>-s<span class="w"> </span>kod-zot-pull<span class="w"> </span>--create-secret<span class="w"> </span>--cleanup
+</span></code></pre></div>
+<p>To include namespace configuration, pass <code>--namespaces kod-namespaces.yaml</code> when
+packaging; see <a href="../reference/examples/#namespace-configuration">Namespace configuration</a>
+and <a href="../reference/examples/#kod-destroy">kod destroy</a>.</p>
+<p>The package contains four unique charts, six releases and three archived images
+(<code>docker.io/istio/pilot:1.32.2</code>, <code>docker.io/istio/proxyv2:1.32.2</code> and
+<code>quay.io/kiali/kiali:v2.36.1</code> in the verified build; check the package metadata
+for your resolved digest values). <code>deploy.list</code> is strict-ordered as
+<code>istio-base</code>, <code>istiod</code>, <code>istio-egress-gateway</code>,
+<code>istio-admin-ingress-gateway</code>, <code>istio-app-ingress-gateway</code>, <code>kiali</code>; the shared
+<code>gateway</code> chart is not deployed as a dependency-only entry.</p>
+<p>Verified offline on a MicroK8s/Zot test environment (MicroK8s v1.35.6, Helm
+3.20.0, Helmfile 1.10.0): all six releases reached <code>deployed</code> in order, the
+istiod, three gateway and Kiali pods were Ready, gateway selectors and service
+types matched the table, and all pod images came from the local registry. The
+<code>.kodoci</code> and <code>.kodapp</code> deploy-only paths were also verified, including
+namespace configuration and teardown. The ingress <code>LoadBalancer</code> services remain
+<code>&lt;pending&gt;</code> for an external IP without MetalLB; test teardown retained the 15
+cluster-scoped Istio CRDs while removing the releases and Kod-owned namespaces.</p>
+<p>For repeatable automation, see
+<a href="https://github.com/bilberrysoftware/kod/blob/main/integration-tests/istio-kiali/README.md"><code>integration-tests/istio-kiali/README.md</code></a>.</p>
+<h2 id="next-steps">Next steps<a class="headerlink" href="#next-steps" title="Permanent link">&para;</a></h2>
+<p>You can now:-</p>
+<ul>
+<li>Read other <a href="../reference/examples/">Command Examples</a></li>
+<li>Read the <a href="https://github.com/bilberrysoftware/kod/blob/main/examples/istio-kiali/README.md">Istio and Kiali example notes</a></li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026-2027 kod Project Contributors
+    </div>
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"..","features":["navigation.instant","navigation.instant.prefetch","navigation.expand","navigation.path","navigation.indexes","navigation.sections","navigation.top","navigation.tracking","toc.follow","search.suggest","search.highlight"],"redirect":null,"search":"../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.ef37db6d.min.js"></script>
+      
+      
+    
+  </body>
+</html>

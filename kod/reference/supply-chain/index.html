@@ -1,0 +1,1456 @@
+
+
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Documentation for the Kubernetes Offline Deployment (kod) tool">
+      
+      
+      
+        <link rel="canonical" href="https://oss.bilberrysoftware.com/kod/reference/supply-chain/">
+      
+      
+      
+      
+        <link rel="prev" href="../output-commands/">
+      
+      
+        <link rel="next" href="../../devguide/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../images/favicon.png">
+      <meta name="generator" content="zensical-0.1.5">
+    
+    
+      
+        <title>Supply-chain integrity and signing - The Kubernetes Offline Deployment (kod) tool documentation</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.5cb9f1ba.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/modern/palette.b60ce83d.min.css">
+      
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,500,500i,700,700i%7CJetBrains+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="deep-purple" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="The Kubernetes Offline Deployment (kod) tool documentation" class="md-header__button md-logo" aria-label="The Kubernetes Offline Deployment (kod) tool documentation" data-md-component="logo">
+      
+  <img src="../../images/logo.png" alt="The Kubernetes Offline Deployment (kod) tool documentation">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            The Kubernetes Offline Deployment (kod) tool documentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Supply-chain integrity and signing
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="deep-purple" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="deep-purple" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Search</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+        <a href="https://github.com/bilberrysoftware/kod" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    bilberrysoftware/kod
+  </div>
+</a>
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="The Kubernetes Offline Deployment (kod) tool documentation" class="md-nav__button md-logo" aria-label="The Kubernetes Offline Deployment (kod) tool documentation" data-md-component="logo">
+      
+  <img src="../../images/logo.png" alt="The Kubernetes Offline Deployment (kod) tool documentation">
+
+    </a>
+    The Kubernetes Offline Deployment (kod) tool documentation
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/bilberrysoftware/kod" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    bilberrysoftware/kod
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_1" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../.." class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Getting Started
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_1" id="__nav_1_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_1_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_1">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Getting Started
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../about/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  About
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../install/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Installation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../quickstart/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Quick Start
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../helmfile/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  helmfile Support
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tools/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Offline tools bundle
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../zot-package/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Offline Zot registry package
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Reference
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_2">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Reference
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Command Examples
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../validated/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Validated Charts
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../zot/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Zot Commands
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../completion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Shell completion
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ci-mode/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Non-interactive CI mode
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../output-commands/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Output mutating commands only
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Supply-chain integrity and signing
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Supply-chain integrity and signing
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#signing-host-prerequisites" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Signing host prerequisites
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#signature-algorithms" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Signature algorithms
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#signing-keys-and-trust-anchors" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Signing keys and trust anchors
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#artifacts-and-verification-order" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Artifacts and verification order
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../devguide/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Developer's Guide
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Developer's Guide
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../devguide/planning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Feature planning
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../devguide/architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Architecture
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../devguide/kodapp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Populate and deploy roles
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../devguide/validation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Command input validation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../devguide/testing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Testing and CI
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../devguide/release/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Release process
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#signing-host-prerequisites" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Signing host prerequisites
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#signature-algorithms" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Signature algorithms
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#signing-keys-and-trust-anchors" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Signing keys and trust anchors
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#artifacts-and-verification-order" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Artifacts and verification order
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+  
+  
+
+
+<h1 id="supply-chain-integrity-and-signing">Supply-chain integrity and signing<a class="headerlink" href="#supply-chain-integrity-and-signing" title="Permanent link">&para;</a></h1>
+<p>Kod 0.5.0 adds fail-closed supply-chain integrity to package creation and use:</p>
+<ul>
+<li>SPDX 2.3 JSON SBOMs inside packages;</li>
+<li>an internal <code>kod-sumfile.json</code> covering every archive file except itself;</li>
+<li>an outer <code>&lt;archive&gt;.sha256</code> sidecar for <code>.kodpkg</code>, <code>.kodoci</code> and <code>.kodapp</code>;</li>
+<li>signed archive and SBOM statements using detached <code>&lt;archive&gt;.sig.json</code> and
+  <code>&lt;archive&gt;.sbom.sig.json</code> sidecars.</li>
+</ul>
+<p>There is no legacy or unsigned acceptance mode. Packages missing the sumfile,
+sidecars, signatures, SBOM or recorded signature algorithm fail verification.
+The old <code>--allow-legacy</code>/<code>KOD_ALLOW_LEGACY</code> and <code>--require-signatures</code> escape
+hatches are deliberately not provided.</p>
+<p><strong>Important compatibility notice:</strong> v0.3.0 and v0.4.0 packages created without
+the new integrity metadata cannot be read, deployed or destroyed by Kod 0.5.0.
+Users must re-package those archives with Kod 0.5.0 (or remain on the older Kod
+release for them); there is no compatibility exception or opt-in bypass.</p>
+<h2 id="signing-host-prerequisites">Signing host prerequisites<a class="headerlink" href="#signing-host-prerequisites" title="Permanent link">&para;</a></h2>
+<p>Signing uses the OpenSSL CLI and verifies its actual sign/verify capability
+before producing output. OpenSSL 3.5.5 or later is required for the default
+<code>p521+ml-dsa87</code> scheme (ML-DSA-87 uses <code>openssl pkeyutl -sign -rawin</code>; ECDSA
+uses <code>openssl dgst -sha512 -sign</code> or <code>-sha384 -sign</code>). Missing or unsupported
+OpenSSL fails before any package is written and lists the supported schemes.
+PR CI stays hermetic and does not download OpenSSL; on runners without OpenSSL
+3.5.5+ the OpenSSL-dependent signing tests are skipped, while local/release
+signing verification requires OpenSSL 3.5.5+ on PATH.</p>
+<p>Building Kod requires Go 1.27 or later because verification uses the standard
+library <code>crypto/mldsa</code> package. Verification is pure Go, offline and
+zero-subprocess, including <code>--output-commands-only</code> mode. Supported platforms
+follow Kod's release matrix (Linux amd64/arm64 and macOS arm64).</p>
+<p><strong>FIPS caveat:</strong> <code>crypto/mldsa</code> is unavailable when building with the FIPS
+140-3 Go Cryptographic Module v1.0.0. This is not a FIPS validation claim;
+sites requiring a validated module must assess the toolchain separately.</p>
+<h2 id="signature-algorithms">Signature algorithms<a class="headerlink" href="#signature-algorithms" title="Permanent link">&para;</a></h2>
+<p>The default signature algorithm is <code>p521+ml-dsa87</code> (ECDSA P-521/SHA-512 plus
+ML-DSA-87). Signing commands accept <code>--signature-algorithm</code> with one of:</p>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Signed algorithms</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>p521+ml-dsa87</code> (default)</td>
+<td><code>ecdsa-p521-sha512</code>, <code>ml-dsa-87</code></td>
+</tr>
+<tr>
+<td><code>p521</code></td>
+<td><code>ecdsa-p521-sha512</code></td>
+</tr>
+<tr>
+<td><code>p384</code></td>
+<td><code>ecdsa-p384-sha384</code></td>
+</tr>
+<tr>
+<td><code>p384+ml-dsa87</code></td>
+<td><code>ecdsa-p384-sha384</code>, <code>ml-dsa-87</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>p384</code> and <code>p384+ml-dsa87</code> are explicit non-default alternates for
+constrained-verifier scenarios and carry a lower classical security margin
+than the <code>p521+ml-dsa87</code> default. Only an explicit <code>--signature-algorithm</code>
+selection uses them, and trust anchors must declare the corresponding
+<code>acceptedAlgorithms</code> set.</p>
+<p>P-256, P-256+ML-DSA, RSA and all other values are rejected with the allowed
+list. The chosen identifier is recorded in <code>kod-package.yaml</code>,
+<code>kod-app.yaml</code>, <code>kod-tools.yaml</code>, <code>kod-zot.yaml</code>, the SBOM generation context,
+the signed statement and the signature envelope. Verifiers read the recorded
+algorithm and fail if it is unsupported or does not match the signed statement;
+they never downgrade to a weaker scheme.</p>
+<p>Signing commands are <code>kod package</code> (chart and Helmfile), <code>kod package-tools</code>,
+<code>kod package-zot</code> and <code>kod populate</code>. <code>kod oci pack</code> signs the outer <code>.kodoci</code>
+using the signature algorithm recorded in the input package.</p>
+<h2 id="signing-keys-and-trust-anchors">Signing keys and trust anchors<a class="headerlink" href="#signing-keys-and-trust-anchors" title="Permanent link">&para;</a></h2>
+<p>Private keys stay on the signing host outside archives and repositories. Kod
+accepts only unencrypted PKCS#8 PEM key files with mode <code>0600</code>, referenced by
+path environment variables (never key contents or passphrases in arguments or
+environment values):</p>
+<ul>
+<li><code>KOD_SIGNING_IDENTITY</code> — signer identity recorded in statements;</li>
+<li><code>KOD_SIGNING_KEY_P521_FILE</code> — P-521 private key for <code>p521+ml-dsa87</code> and <code>p521</code>;</li>
+<li><code>KOD_SIGNING_KEY_P384_FILE</code> — P-384 private key for <code>p384</code> and <code>p384+ml-dsa87</code>;</li>
+<li><code>KOD_SIGNING_KEY_MLDSA87_FILE</code> — ML-DSA-87 private key for hybrid schemes.</li>
+</ul>
+<p>Verification requires an external trust-anchor file supplied with the root
+persistent <code>--trust-anchor FILE</code> flag or <code>KOD_TRUST_ANCHOR_FILE</code>. There is no
+built-in anchor and no network/keyless fallback. A trust anchor is strict YAML:</p>
+<div class="language-yaml highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nt">format</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">kod-trust-anchor</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="nt">formatVersion</span><span class="p">:</span><span class="w"> </span><span class="s">"1"</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="nt">signers</span><span class="p">:</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">identity</span><span class="p">:</span><span class="w"> </span><span class="s">"Bilberry</span><span class="nv"> </span><span class="s">Software</span><span class="nv"> </span><span class="s">Ltd"</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">    </span><span class="nt">validFrom</span><span class="p">:</span><span class="w"> </span><span class="s">"2026-01-01T00:00:00Z"</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="w">    </span><span class="nt">validUntil</span><span class="p">:</span><span class="w"> </span><span class="s">"2028-01-01T00:00:00Z"</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="w">    </span><span class="nt">roles</span><span class="p">:</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">archive</span>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="w">        </span><span class="nt">acceptedAlgorithms</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"ecdsa-p521-sha512"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">"ml-dsa-87"</span><span class="p p-Indicator">]</span>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">sbom</span>
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="w">        </span><span class="nt">acceptedAlgorithms</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"ecdsa-p521-sha512"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">"ml-dsa-87"</span><span class="p p-Indicator">]</span>
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="w">    </span><span class="nt">keyIdP521</span><span class="p">:</span><span class="w"> </span><span class="s">"sha256:&lt;spki&gt;"</span>
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="w">    </span><span class="nt">publicKeyP521</span><span class="p">:</span><span class="w"> </span><span class="s">"-----BEGIN</span><span class="nv"> </span><span class="s">PUBLIC</span><span class="nv"> </span><span class="s">KEY-----\n..."</span>
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="w">    </span><span class="nt">keyIdP384</span><span class="p">:</span><span class="w"> </span><span class="s">"sha256:&lt;spki&gt;"</span>
+</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="w">    </span><span class="nt">publicKeyP384</span><span class="p">:</span><span class="w"> </span><span class="s">"-----BEGIN</span><span class="nv"> </span><span class="s">PUBLIC</span><span class="nv"> </span><span class="s">KEY-----\n..."</span>
+</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="w">    </span><span class="nt">keyIdMLDSA87</span><span class="p">:</span><span class="w"> </span><span class="s">"sha256:&lt;spki&gt;"</span>
+</span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a><span class="w">    </span><span class="nt">publicKeyMLDSA87</span><span class="p">:</span><span class="w"> </span><span class="s">"-----BEGIN</span><span class="nv"> </span><span class="s">PUBLIC</span><span class="nv"> </span><span class="s">KEY-----\n..."</span>
+</span></code></pre></div>
+<p>Key IDs are recomputed from SPKI DER and must match. Role <code>acceptedAlgorithms</code>
+must match the signed statement's <code>requiredAlgorithms</code> exactly; supported sets
+are <code>["ecdsa-p521-sha512","ml-dsa-87"]</code>, <code>["ecdsa-p521-sha512"]</code>,
+<code>["ecdsa-p384-sha384"]</code> and <code>["ecdsa-p384-sha384","ml-dsa-87"]</code>.</p>
+<p>Anchor validity is evaluated at verification time in UTC: expired or
+not-yet-valid anchors fail closed, and the statement creation time must lie
+inside the anchor validity window. The anchor bundle is operator-distributed
+trust-on-install; deployment tooling should pin its SHA-256 out of band. For
+key compromise, remove or replace the compromised anchor, re-sign/re-release
+affected packages under a new signer/key set, and distribute the new anchor to
+every verifier including air-gapped sites.</p>
+<h2 id="artifacts-and-verification-order">Artifacts and verification order<a class="headerlink" href="#artifacts-and-verification-order" title="Permanent link">&para;</a></h2>
+<p>For <code>.kodpkg</code> and <code>.kodapp</code> the archive contains <code>sbom/kod-&lt;name&gt;-&lt;version&gt;.spdx.json</code>
+and <code>kod-sumfile.json</code>. Beside the archive are <code>&lt;archive&gt;.sha256</code>,
+<code>&lt;archive&gt;.sig.json</code> and <code>&lt;archive&gt;.sbom.sig.json</code>. The archive signature covers
+the final archive bytes; the SBOM signature covers the exact embedded SBOM
+bytes; both must use the same signer identity, key set and algorithm.</p>
+<p>The sumfile lists every regular archive file except itself, including the SBOM,
+with SHA-256, size and type (<code>file</code>). Symlinks, directories, devices and other
+non-regular entries are rejected fail-closed in sumfile generation, archive
+inspection and verification. The SBOM root package checksum is
+a payload-tree hash excluding the SBOM, sumfile and signatures, avoiding
+circularity. SBOM files record payload hashes and components; unknown fields
+are <code>NOASSERTION</code> with explicit known-unknown comments.</p>
+<p>For <code>.kodoci</code>, the inner <code>.kodpkg</code> has its own SBOM and sumfile but no embedded
+standalone signature sidecars. The outer <code>.kodoci</code> archive adds <code>kod-sumfile.json</code>
+covering the OCI layout (<code>oci-layout</code>, <code>index.json</code>, blobs) and is signed with
+outer <code>.sha256</code>, <code>.sig.json</code> and <code>.sbom.sig.json</code> sidecars. The outer signature
+is authoritative. <code>kod oci unpack</code> verifies the outer wrapper, extracts the
+exact inner <code>.kodpkg</code> without sidecars and warns that the extracted inner
+package is not standalone verifiable or deployable under the fail-closed
+policy; use the <code>.kodoci</code> or re-sign the inner package from a trusted source.</p>
+<p><code>kod package-tools</code> and <code>kod package-zot</code> now also write <code>kod-sumfile.json</code>,
+outer <code>&lt;archive&gt;.sha256</code> and the archive signature using the same signed-archive formats.
+<code>unpack-tools</code>, <code>deploy-tools</code>, <code>unpack-zot</code> and <code>deploy-zot</code> verify all
+artefacts before extraction or <code>install.sh</code> execution; <code>kod verify -p</code> supports
+Kod-generated tools/Zot archives. Zot always requires Kod metadata and fails
+closed if missing. Generic external tools archives containing <code>install.sh</code> with
+no Kod metadata (generic external tools archives) warn and continue with safe
+extraction only, are never treated as Kod-signed, and are reported as not
+Kod-signed by <code>kod verify -p</code> (non-zero). An entirely unmarked <code>install.sh</code>
+archive could be a stripped Kod archive and is only warned about, not verified.
+Any Kod manifest/prefix/sumfile/SBOM/sidecar marker forces the strict Kod path
+with no downgrade. Packaging still supports the existing <code>--format</code>
+values; every Kod-generated tools/Zot archive carries the same metadata and
+verifies, with <code>.tar.xz</code> as the standard output.</p>
+<p><code>kod verify -p FILE</code> performs read-only verification and reports the algorithm,
+sidecar, archive signature, signer, sumfile and SBOM checks. It supports
+<code>.kodpkg</code>, <code>.kodoci</code>, <code>.kodapp</code> and Kod-generated tools/Zot archives. <code>kod deploy</code>,
+<code>kod destroy</code>, <code>kod unpack</code>, <code>kod populate</code>, <code>kod oci inspect</code>, <code>kod oci unpack</code>,
+<code>kod oci pack</code> and <code>kod oci push</code> verify inputs before mutation. With
+<code>--output-commands-only</code>, verification is pure-Go and read-only before any
+command is printed; no subprocess is executed and no staging or output is
+written on failure.</p>
+<p>If an already-extracted working directory is missing regular files listed by a
+verified sumfile, Kod may re-extract only those missing files and re-verify; it
+never overwrites a mismatching file and never repairs tampered files, the
+sumfile or signatures. Packaging materialises dependency symlinks into regular
+files before sealing the archive.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026-2027 kod Project Contributors
+    </div>
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["navigation.instant","navigation.instant.prefetch","navigation.expand","navigation.path","navigation.indexes","navigation.sections","navigation.top","navigation.tracking","toc.follow","search.suggest","search.highlight"],"redirect":null,"search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.ef37db6d.min.js"></script>
+      
+      
+    
+  </body>
+</html>

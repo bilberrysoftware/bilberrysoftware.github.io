@@ -1,0 +1,2078 @@
+
+
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Documentation for the Kubernetes Offline Deployment (kod) tool">
+      
+      
+      
+        <link rel="canonical" href="https://oss.bilberrysoftware.com/kod/devguide/validation/">
+      
+      
+      
+      
+        <link rel="prev" href="../kodapp/">
+      
+      
+        <link rel="next" href="../testing/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../images/favicon.png">
+      <meta name="generator" content="zensical-0.1.5">
+    
+    
+      
+        <title>Command input validation - The Kubernetes Offline Deployment (kod) tool documentation</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.5cb9f1ba.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/modern/palette.b60ce83d.min.css">
+      
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,500,500i,700,700i%7CJetBrains+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="deep-purple" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="The Kubernetes Offline Deployment (kod) tool documentation" class="md-header__button md-logo" aria-label="The Kubernetes Offline Deployment (kod) tool documentation" data-md-component="logo">
+      
+  <img src="../../images/logo.png" alt="The Kubernetes Offline Deployment (kod) tool documentation">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            The Kubernetes Offline Deployment (kod) tool documentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Command input validation
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="deep-purple" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="deep-purple" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Search</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+        <a href="https://github.com/bilberrysoftware/kod" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    bilberrysoftware/kod
+  </div>
+</a>
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="The Kubernetes Offline Deployment (kod) tool documentation" class="md-nav__button md-logo" aria-label="The Kubernetes Offline Deployment (kod) tool documentation" data-md-component="logo">
+      
+  <img src="../../images/logo.png" alt="The Kubernetes Offline Deployment (kod) tool documentation">
+
+    </a>
+    The Kubernetes Offline Deployment (kod) tool documentation
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/bilberrysoftware/kod" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    bilberrysoftware/kod
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_1" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../.." class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Getting Started
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_1" id="__nav_1_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_1_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_1">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Getting Started
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../about/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  About
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../install/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Installation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../quickstart/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Quick Start
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../helmfile/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  helmfile Support
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tools/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Offline tools bundle
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../zot-package/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Offline Zot registry package
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../reference/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Reference
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Reference
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/examples/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Command Examples
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/validated/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Validated Charts
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/zot/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Zot Commands
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/completion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Shell completion
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/ci-mode/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Non-interactive CI mode
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/output-commands/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Output mutating commands only
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/supply-chain/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Supply-chain integrity and signing
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Developer's Guide
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Developer's Guide
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../planning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Feature planning
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Architecture
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kodapp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Populate and deploy roles
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Command input validation
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Command input validation
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#command-input-inventory" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Command input inventory
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#target-platform-architecture-and-archive-naming" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Target platform, architecture and archive naming
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#helmfile-validation" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Helmfile validation
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#no-latest-tag-policy" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        No-latest-tag policy
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#container-digest-conflicts-on-copy" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Container digest conflicts on copy
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#multiple-container-versions-warning" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Multiple container versions warning
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#container-image-digest-verification" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Container image digest verification
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#unsupported-platform-images" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Unsupported platform images
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#runtime-preconditions-for-populate-and-deploy" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Runtime preconditions for populate and deploy
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ordering-and-side-effects" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Ordering and side effects
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../testing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Testing and CI
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../release/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Release process
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#command-input-inventory" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Command input inventory
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#target-platform-architecture-and-archive-naming" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Target platform, architecture and archive naming
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#helmfile-validation" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Helmfile validation
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#no-latest-tag-policy" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        No-latest-tag policy
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#container-digest-conflicts-on-copy" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Container digest conflicts on copy
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#multiple-container-versions-warning" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Multiple container versions warning
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#container-image-digest-verification" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Container image digest verification
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#unsupported-platform-images" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Unsupported platform images
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#runtime-preconditions-for-populate-and-deploy" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Runtime preconditions for populate and deploy
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ordering-and-side-effects" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Ordering and side effects
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+  
+  
+
+
+<h1 id="command-input-validation">Command input validation<a class="headerlink" href="#command-input-validation" title="Permanent link">&para;</a></h1>
+<p>Kod validates command inputs in a shared preflight layer before running external
+tools (<code>skopeo</code>, <code>helm</code> and, where noted, ORAS) or starting side effects such as
+copying images or writing archives.
+Validation failures print an actionable error and exit non-zero without leaving
+partial <code>.kodpkg</code>, <code>.kodoci</code> or <code>.kodapp</code> files.</p>
+<p>The shared helpers live in <code>cmd/validation.go</code>; command-specific checks run at the
+start of each command's <code>Run</code> function, before dependency checks, registry login,
+unpacking or archive creation. Existing valid commands and documented defaults are
+unchanged.</p>
+<h2 id="command-input-inventory">Command input inventory<a class="headerlink" href="#command-input-inventory" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Input</th>
+<th>Required</th>
+<th>Default</th>
+<th>Validation and sensible rules</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>package</code></td>
+<td><code>-c/--chart</code></td>
+<td>yes (value)</td>
+<td><code>.</code></td>
+<td>Local path must exist and be a directory, <code>.tgz</code> or <code>.tar.gz</code>; for remote <code>-r</code>, must be a chart name/path (not <code>.</code>) for <code>https://</code>/<code>http://</code> and must not contain traversal or unsupported characters</td>
+</tr>
+<tr>
+<td><code>package</code></td>
+<td><code>-r/--registry</code></td>
+<td>no</td>
+<td>(local chart)</td>
+<td>If present must start with <code>https://</code>, <code>http://</code> or <code>oci://</code>, have a host, include the chart path for <code>oci://</code>, and contain no credentials, query or fragment</td>
+</tr>
+<tr>
+<td><code>package</code></td>
+<td><code>-v/--chart-version</code></td>
+<td>no</td>
+<td>none</td>
+<td>If provided must be non-empty, without leading/trailing whitespace, whitespace, control characters, <code>/</code>, <code>\\</code>, leading <code>-</code> or <code>..</code>; local charts are also checked against <code>Chart.yaml</code></td>
+</tr>
+<tr>
+<td><code>package</code></td>
+<td><code>-f/--values</code></td>
+<td>no, repeatable</td>
+<td>none</td>
+<td>Every entry must be an existing regular file</td>
+</tr>
+<tr>
+<td><code>package</code></td>
+<td><code>--namespaces</code></td>
+<td>no</td>
+<td>none</td>
+<td>Existing regular file; parsed and validated strictly as <code>kod-namespaces</code> before packaging; original bytes are embedded unchanged</td>
+</tr>
+<tr>
+<td><code>package</code></td>
+<td><code>-H/--hide-registries</code></td>
+<td>no, repeatable</td>
+<td>none</td>
+<td>Every pattern must be non-empty, must not start with <code>https://</code>, <code>http://</code> or <code>oci://</code>, and must compile as a Go regular expression</td>
+</tr>
+<tr>
+<td><code>package</code></td>
+<td><code>--oci</code></td>
+<td>no</td>
+<td><code>false</code></td>
+<td>Bool; additionally requires <code>oras</code> &gt;= 1.5.0 in preflight before any package side effect</td>
+</tr>
+<tr>
+<td><code>package</code></td>
+<td><code>--allow-latest-tag</code></td>
+<td>no</td>
+<td><code>false</code></td>
+<td>Bool; allows explicit <code>latest</code> or absent-tag-resolving-to-latest images, keeping the tag as latest while resolving/using the selected platform manifest digest where the chart supports it; default rejects them; not renamed or removed</td>
+</tr>
+<tr>
+<td><code>package</code></td>
+<td><code>--resolve-latest-tag</code></td>
+<td>no</td>
+<td><code>false</code></td>
+<td>Bool; resolves each latest/absent/fallback latest image to a verified non-latest alias tag with the same selected platform manifest digest (longest tag, then lexicographic ascending); combinable with <code>--allow-latest-tag</code>; resolve-only fails if no alias exists; default rejects latest</td>
+</tr>
+<tr>
+<td><code>package</code></td>
+<td><code>--os</code></td>
+<td>no</td>
+<td>local CLI OS</td>
+<td>One target OS per invocation (<code>linux</code>, <code>windows</code>, <code>darwin</code>, etc.); <code>all</code> and invalid values are rejected; included in the <code>.kodpkg</code>/<code>.kodoci</code> filename suffix</td>
+</tr>
+<tr>
+<td><code>package</code></td>
+<td><code>--arch</code></td>
+<td>no</td>
+<td>local CLI arch</td>
+<td>One target architecture per invocation using the shared OCI accepted values/aliases; <code>all</code> and <code>multi</code> are rejected; included in the metadata <code>arch</code> and filename suffix</td>
+</tr>
+<tr>
+<td><code>package</code></td>
+<td><code>--wrong-arch-warn-only</code></td>
+<td>no</td>
+<td><code>false</code></td>
+<td>Bool; downgrades an unavailable/mismatched image target architecture from a failure to a warning and continues</td>
+</tr>
+<tr>
+<td><code>package</code></td>
+<td><code>--signature-algorithm</code></td>
+<td>no</td>
+<td><code>p521+ml-dsa87</code></td>
+<td>One of <code>p521+ml-dsa87</code>, <code>p521</code>, <code>p384</code>, <code>p384+ml-dsa87</code>; P-256, P-256+ML-DSA, RSA and unknown values are rejected with the allowed list; recorded in package metadata, SBOM and signed statement</td>
+</tr>
+<tr>
+<td><code>generate namespaces</code></td>
+<td><code>-n/--namespace</code></td>
+<td>no, repeatable</td>
+<td>none</td>
+<td>Valid Kubernetes namespace names; empty, invalid and duplicate names rejected; entries preserve argument order</td>
+</tr>
+<tr>
+<td><code>generate namespaces</code></td>
+<td><code>--istio</code></td>
+<td>no</td>
+<td><code>false</code></td>
+<td>Adds <code>istio-injection: enabled</code> to every pre-filled entry; requires at least one <code>-n/--namespace</code></td>
+</tr>
+<tr>
+<td><code>generate namespaces</code></td>
+<td>output file</td>
+<td>n/a</td>
+<td><code>kod-namespaces.yaml</code> in current directory</td>
+<td>Refuses to overwrite an existing file</td>
+</tr>
+<tr>
+<td><code>oci pack</code></td>
+<td><code>-p/--package</code></td>
+<td>yes</td>
+<td>none</td>
+<td>Existing regular <code>.kodpkg</code> file</td>
+</tr>
+<tr>
+<td><code>oci pack</code></td>
+<td><code>-o/--output</code></td>
+<td>no</td>
+<td>beside input as <code>.kodoci</code></td>
+<td>If provided must end in <code>.kodoci</code> and must not be a directory; <code>-&lt;os&gt;-&lt;arch&gt;</code> is appended before the extension using the input filename OS (or local CLI OS) and selected arch</td>
+</tr>
+<tr>
+<td><code>oci pack</code></td>
+<td><code>--arch</code></td>
+<td>no</td>
+<td>inferred</td>
+<td>If provided must be non-empty and a supported architecture/alias; must agree with package top-level <code>arch</code> when present; <code>-&lt;os&gt;-&lt;arch&gt;</code> is applied to the generated <code>.kodoci</code> filename</td>
+</tr>
+<tr>
+<td><code>oci unpack</code></td>
+<td><code>-p/--package</code></td>
+<td>yes</td>
+<td>none</td>
+<td>Existing regular <code>.kodoci</code> file</td>
+</tr>
+<tr>
+<td><code>oci unpack</code></td>
+<td><code>-o/--output</code></td>
+<td>no</td>
+<td><code>.</code></td>
+<td>If it exists it must be a directory, not a file</td>
+</tr>
+<tr>
+<td><code>oci push</code></td>
+<td><code>-p/--package</code></td>
+<td>yes</td>
+<td>none</td>
+<td>Existing regular <code>.kodoci</code> file</td>
+</tr>
+<tr>
+<td><code>oci push</code></td>
+<td>destination argument</td>
+<td>yes, exactly one</td>
+<td>none</td>
+<td><code>registry/repo:tag</code> reference; tag required, digest not accepted, no scheme or credentials; validated by the shared OCI reference validator</td>
+</tr>
+<tr>
+<td><code>oci push</code></td>
+<td><code>--registry-config</code></td>
+<td>no</td>
+<td>none</td>
+<td>If provided must be an existing regular file</td>
+</tr>
+<tr>
+<td><code>oci push</code></td>
+<td><code>--insecure</code>, <code>--plain-http</code></td>
+<td>no</td>
+<td><code>false</code></td>
+<td>Booleans passed to ORAS after local wrapper validation</td>
+</tr>
+<tr>
+<td><code>oci pull</code></td>
+<td>source argument</td>
+<td>yes, exactly one</td>
+<td>none</td>
+<td><code>registry/repo[:tag|@sha256:digest]</code> reference; tag or digest required, no scheme or credentials</td>
+</tr>
+<tr>
+<td><code>oci pull</code></td>
+<td><code>-o/--output</code></td>
+<td>no</td>
+<td><code>kod-&lt;name&gt;-&lt;version&gt;-&lt;os&gt;-&lt;arch&gt;.kodoci</code></td>
+<td>If provided must end in <code>.kodoci</code>, must not exist, and must not be a directory; <code>-&lt;os&gt;-&lt;arch&gt;</code> is appended before the extension</td>
+</tr>
+<tr>
+<td><code>oci pull</code></td>
+<td><code>--registry-config</code></td>
+<td>no</td>
+<td>none</td>
+<td>Existing regular file if provided</td>
+</tr>
+<tr>
+<td><code>oci pull</code></td>
+<td><code>--insecure</code>, <code>--plain-http</code></td>
+<td>no</td>
+<td><code>false</code></td>
+<td>Booleans passed to ORAS</td>
+</tr>
+<tr>
+<td><code>oci inspect</code></td>
+<td><code>-p/--package</code></td>
+<td>yes</td>
+<td>none</td>
+<td>Existing regular <code>.kodoci</code> file; offline</td>
+</tr>
+<tr>
+<td><code>oci inspect</code></td>
+<td><code>--json</code></td>
+<td>no</td>
+<td><code>false</code></td>
+<td>Boolean output selector</td>
+</tr>
+<tr>
+<td><code>populate</code></td>
+<td><code>-p/--package</code></td>
+<td>yes</td>
+<td>none</td>
+<td>Existing regular <code>.kodpkg</code> or <code>.kodoci</code>; <code>.kodapp</code> is rejected as already populated</td>
+</tr>
+<tr>
+<td><code>populate</code></td>
+<td><code>-r/--registry</code></td>
+<td>yes</td>
+<td>none</td>
+<td>Host or <code>http://</code>/<code>https://</code> URL with optional port; no credentials, query, fragment or path</td>
+</tr>
+<tr>
+<td><code>populate</code></td>
+<td><code>-j/--project</code></td>
+<td>no</td>
+<td><code>kod/containers</code></td>
+<td>If provided must have valid non-empty path segments (no <code>.</code>/<code>..</code>), no whitespace/control characters or <code>\\?#@:</code></td>
+</tr>
+<tr>
+<td><code>populate</code></td>
+<td><code>-o/--output</code></td>
+<td>no</td>
+<td>beside input as <code>kod-&lt;name&gt;-&lt;version&gt;-&lt;os&gt;-&lt;arch&gt;.kodapp</code></td>
+<td>If provided must end in <code>.kodapp</code> and must not be a directory; <code>-&lt;os&gt;-&lt;arch&gt;</code> is appended before the extension using the input filename platform (or local CLI OS) and package <code>arch</code></td>
+</tr>
+<tr>
+<td><code>populate</code></td>
+<td><code>--no-digests</code></td>
+<td>no</td>
+<td><code>false</code></td>
+<td>Boolean recorded as <code>values.noDigests</code>; also disables digest-pinned exemption for latest tags</td>
+</tr>
+<tr>
+<td><code>populate</code></td>
+<td><code>--allow-latest-tag</code></td>
+<td>no</td>
+<td><code>false</code></td>
+<td>Bool; allows container tags that are <code>latest</code> or absent; default rejects them</td>
+</tr>
+<tr>
+<td><code>populate</code></td>
+<td><code>--signature-algorithm</code></td>
+<td>no</td>
+<td><code>p521+ml-dsa87</code></td>
+<td>Allowed set as for <code>package</code>; recorded in <code>kod-app.yaml</code>, SBOM and signed statement</td>
+</tr>
+<tr>
+<td><code>deploy</code></td>
+<td><code>-p/--package</code></td>
+<td>yes</td>
+<td>none</td>
+<td>Existing regular <code>.kodpkg</code>, <code>.kodoci</code> or <code>.kodapp</code> file</td>
+</tr>
+<tr>
+<td><code>deploy</code></td>
+<td><code>-d/--deployment</code></td>
+<td>yes</td>
+<td>none</td>
+<td>Valid Helm release name (lowercase DNS-1123 subdomain, maximum 53 characters)</td>
+</tr>
+<tr>
+<td><code>deploy</code></td>
+<td><code>-n/--namespace</code></td>
+<td>no</td>
+<td><code>default</code></td>
+<td>Valid DNS-1123 label, maximum 63 characters</td>
+</tr>
+<tr>
+<td><code>deploy</code></td>
+<td><code>-r/--registry</code></td>
+<td>yes for <code>.kodpkg</code>/<code>.kodoci</code>; optional for <code>.kodapp</code></td>
+<td>none</td>
+<td>If present, host or <code>http://</code>/<code>https://</code> URL with optional port, no credentials/query/fragment/path; for <code>.kodapp</code> must match recorded registry when supplied</td>
+</tr>
+<tr>
+<td><code>deploy</code></td>
+<td><code>-j/--project</code></td>
+<td>no</td>
+<td><code>kod/containers</code></td>
+<td>Valid project path; for <code>.kodapp</code> must match recorded project when supplied</td>
+</tr>
+<tr>
+<td><code>deploy</code></td>
+<td><code>-f/--values</code></td>
+<td>no, repeatable</td>
+<td>none</td>
+<td>Every entry must be an existing regular file</td>
+</tr>
+<tr>
+<td><code>deploy</code></td>
+<td><code>-s/--imagePullSecrets</code></td>
+<td>no, repeatable</td>
+<td>none</td>
+<td>Every entry must be a valid Kubernetes secret name (DNS-1123 subdomain)</td>
+</tr>
+<tr>
+<td><code>deploy</code></td>
+<td><code>--no-install</code>, <code>--cleanup</code>, <code>--insecure-no-verify</code>, <code>--wait</code>, <code>--create-secret</code>, <code>--no-digests</code></td>
+<td>no</td>
+<td><code>false</code></td>
+<td>Booleans; <code>--create-secret</code> uses the first <code>-s</code> name and warns if none is given; <code>--no-digests</code> conflicts with <code>.kodapp</code> values generated with digests</td>
+</tr>
+<tr>
+<td><code>deploy</code></td>
+<td><code>--allow-latest-tag</code></td>
+<td>no</td>
+<td><code>false</code></td>
+<td>Bool; allows latest-tag images in <code>.kodpkg</code>/<code>.kodoci</code> copies and <code>.kodapp</code> local overlays; default rejects them</td>
+</tr>
+<tr>
+<td><code>deploy</code></td>
+<td><code>--os</code></td>
+<td>no</td>
+<td>local CLI OS</td>
+<td>Deployment target OS to validate against the recorded package platform; mismatches fail clearly</td>
+</tr>
+<tr>
+<td><code>deploy</code></td>
+<td><code>--arch</code></td>
+<td>no</td>
+<td>local CLI arch</td>
+<td>Deployment target architecture to validate against package <code>arch</code> and any filename platform suffix; mismatches fail clearly</td>
+</tr>
+<tr>
+<td><code>destroy</code></td>
+<td><code>-p/--package</code></td>
+<td>yes</td>
+<td>none</td>
+<td>Existing regular <code>.kodpkg</code>, <code>.kodoci</code> or <code>.kodapp</code> file</td>
+</tr>
+<tr>
+<td><code>destroy</code></td>
+<td><code>-d/--deployment</code></td>
+<td>chart packages yes; Helmfile rejected</td>
+<td>none</td>
+<td>Valid Helm release name; rejected for Helmfile packages</td>
+</tr>
+<tr>
+<td><code>destroy</code></td>
+<td><code>-n/--namespace</code></td>
+<td>no</td>
+<td><code>default</code></td>
+<td>Valid Kubernetes namespace name; rejected when explicitly set for Helmfile packages</td>
+</tr>
+<tr>
+<td><code>destroy</code></td>
+<td><code>-f/--values</code></td>
+<td>no, repeatable</td>
+<td>none</td>
+<td>Existing regular Helmfile state-values override files</td>
+</tr>
+<tr>
+<td><code>unpack</code></td>
+<td><code>-p/--package</code></td>
+<td>yes</td>
+<td>none</td>
+<td>Existing regular <code>.kodpkg</code> or <code>.kodoci</code>; <code>.kodapp</code> is rejected with a deploy hint; input is verified before extraction</td>
+</tr>
+<tr>
+<td><code>verify</code></td>
+<td><code>-p/--package</code></td>
+<td>yes</td>
+<td>none</td>
+<td>Existing regular <code>.kodpkg</code>, <code>.kodoci</code>, <code>.kodapp</code> or Kod-generated tools/Zot archive; read-only fail-closed verification; generic external tools archives report not Kod-signed and exit non-zero</td>
+</tr>
+<tr>
+<td><code>version</code></td>
+<td>positional arguments</td>
+<td>none allowed</td>
+<td>n/a</td>
+<td>No flags; unexpected positional arguments are rejected by Cobra</td>
+</tr>
+</tbody>
+</table>
+<p>The root persistent <code>--trust-anchor FILE</code> (or <code>KOD_TRUST_ANCHOR_FILE</code>) is required
+for Kod package/archive verification. Signing commands (<code>package</code>, <code>package-tools</code>,
+<code>package-zot</code>, <code>populate</code>) require <code>KOD_SIGNING_IDENTITY</code> and the key path
+environment variables for the selected algorithm; key values/passphrases are
+never accepted in arguments or environment values. Package-consuming commands
+verify before mutation and <code>--output-commands-only</code> performs pure-Go read-only
+verification with zero subprocesses. <code>unpack-tools</code>/<code>deploy-tools</code> warn and
+continue only for completely unmarked generic external <code>install.sh</code> archives;
+<code>unpack-zot</code>/<code>deploy-zot</code> always require Kod metadata. There is no
+<code>--allow-legacy</code>, <code>KOD_ALLOW_LEGACY</code> or <code>--require-signatures</code> flag; see
+<a href="../../reference/supply-chain/">Supply-chain integrity and signing</a>.</p>
+<p><code>deploy</code> and <code>populate</code> do not have <code>--json</code>; the only current <code>--json</code> option is
+<code>oci inspect --json</code>. The <code>oci</code> parent command has subcommands only.</p>
+<h2 id="target-platform-architecture-and-archive-naming">Target platform, architecture and archive naming<a class="headerlink" href="#target-platform-architecture-and-archive-naming" title="Permanent link">&para;</a></h2>
+<p>Kod builds and deploys one target platform per invocation. <code>kod package</code> defaults
+to the local CLI <code>GOOS</code>/<code>GOARCH</code>; <code>--os</code> and <code>--arch</code> override the target for that
+invocation. <code>--arch=all</code> and <code>--arch=multi</code> are not supported: run Kod once for each
+target platform. <code>kod package --oci</code> propagates the selected <code>arch</code> into the
+<code>.kodoci</code> wrapper annotation and writes top-level <code>arch</code> consistently into
+<code>kod-package.yaml</code>, <code>kod-package-local.yaml</code> and <code>kod-app.yaml</code>.</p>
+<p>Every generated <code>.kodpkg</code>, <code>.kodoci</code> and <code>.kodapp</code> filename appends <code>-&lt;os&gt;-&lt;arch&gt;</code>
+before the extension, retaining existing prefixes such as <code>kod-</code>:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>kod-demo-1.0.0-linux-amd64.kodpkg
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>kod-demo-1.0.0-linux-amd64.kodoci
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>kod-demo-1.0.0-linux-amd64.kodapp
+</span></code></pre></div>
+<p>Explicit <code>-o</code> paths in <code>populate</code>, <code>oci pack</code> and <code>oci pull</code> retain their base name
+and receive the same platform suffix rather than duplicating an existing suffix.
+<code>kod populate</code> derives the platform from the input package filename suffix (or the
+local CLI OS when absent) and the package's top-level <code>arch</code>; the <code>.kodapp</code> metadata
+and local overlay keep that same <code>arch</code>. Packages and app archives carry the
+platform suffix in their filename.</p>
+<p><code>kod deploy</code> defaults its target platform to the local CLI platform; <code>--os</code>/<code>--arch</code>
+select another deployment target. Before copying containers or running Helm, Kod
+validates the <code>.kodpkg</code>/<code>.kodoci</code>/<code>.kodapp</code> top-level <code>arch</code> and any platform
+recorded in the archive/package filename against that target and rejects
+mismatches with a clear error. No emulation is attempted and a single-target
+package must not be assumed to contain other platform variants.</p>
+<p>During <code>kod package</code>, <code>skopeo inspect</code>/<code>copy</code> use the selected target platform
+overrides. If an image reports a different OS/architecture or its manifest has no
+matching platform, packaging fails by default and names the image and target
+platform. <code>--wrong-arch-warn-only</code> downgrades that specific failure to a warning and
+continues, for charts that conditionally reference images for other architectures.</p>
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="c1"># Package once per target platform (example explicit target)</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>kod<span class="w"> </span>package<span class="w"> </span>-c<span class="w"> </span>./charts/demo<span class="w"> </span>--os<span class="w"> </span>linux<span class="w"> </span>--arch<span class="w"> </span>arm64
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>kod<span class="w"> </span>package<span class="w"> </span>-c<span class="w"> </span>./charts/demo<span class="w"> </span>--oci
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="c1"># Cross-arch populate/deploy (filenames carry -linux-arm64)</span>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>kod<span class="w"> </span>populate<span class="w"> </span>-p<span class="w"> </span>./kod-demo-1.0.0-linux-arm64.kodpkg<span class="w"> </span>-r<span class="w"> </span>https://registry.example:5000
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>kod<span class="w"> </span>deploy<span class="w"> </span>-p<span class="w"> </span>./kod-demo-1.0.0-linux-arm64.kodapp<span class="w"> </span>-n<span class="w"> </span>demo<span class="w"> </span>-d<span class="w"> </span>demo<span class="w"> </span>--os<span class="w"> </span>linux<span class="w"> </span>--arch<span class="w"> </span>arm64
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="c1"># Package despite an image unavailable for the requested architecture</span>
+</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>kod<span class="w"> </span>package<span class="w"> </span>-c<span class="w"> </span>./charts/demo<span class="w"> </span>--arch<span class="w"> </span>arm64<span class="w"> </span>--wrong-arch-warn-only
+</span></code></pre></div>
+<p>The <code>.kodoci</code> wrapper is a single-target OCI wrapper around the exact <code>.kodpkg</code>;
+<code>kod oci pack --arch</code> keeps its shared architecture validation and does not add
+<code>--arch=all</code> or multi-variant packaging.</p>
+<h2 id="helmfile-validation">Helmfile validation<a class="headerlink" href="#helmfile-validation" title="Permanent link">&para;</a></h2>
+<p>For a local Helmfile input (<code>kod package -c ./helmfile.yaml</code>), Kod first runs the reusable Helmfile CLI
+preflight (present on <code>PATH</code>, version 1.0.0 or later; no automatic download), then rejects
+<code>-r/--registry</code> and <code>--chart-version</code> before any chart download or copy. Helmfile input parsing validates
+repositories, unique release names, required chart references and supported values entries; unsupported
+dynamic constructs (<code>bases</code>, <code>environments</code>, <code>templates</code>, <code>hooks</code>) fail clearly. For a Helmfile package,
+explicit <code>-n/--namespace</code> and <code>-d/--deployment</code> are rejected during deploy before image copying or Helmfile
+sync. <code>package -f</code> and <code>deploy -f</code> are Helmfile state-values override files for Helmfile inputs, while
+<code>-f</code> remains per-chart Helm values for chart packages.</p>
+<p><code>kod-package.yaml</code> for <code>type: helmfile</code> requires a nested <code>deploy.list</code> with ordered entries containing
+<code>name</code>, <code>namespace</code>, <code>chart</code> and <code>version</code>. Validation before copying or <code>helmfile sync</code> (and on <code>.kodapp</code>
+extraction) rejects a missing/empty list, missing/duplicate/unknown release entries, namespace/chart/version
+mismatches, order mismatches against <code>helmfile.releases</code> (and the preserved Helmfile), dependency-only chart
+keys, and missing packaged chart or values files. Single-chart <code>type: helm</code> packages may omit <code>deploy.list</code>;
+if supplied it must contain exactly one matching entry. The preserved original Helmfile remains authoritative
+for <code>needs</code>/conditions and release order; deploy always uses the <code>helmfile</code> CLI with chart/value paths
+rewritten for offline use and never scans <code>charts/</code> for installable releases.</p>
+<h2 id="no-latest-tag-policy">No-latest-tag policy<a class="headerlink" href="#no-latest-tag-policy" title="Permanent link">&para;</a></h2>
+<p><code>--allow-latest-tag</code> and <code>--resolve-latest-tag</code> are separate, combinable
+<code>kod package</code> flags. They are used as follows:-</p>
+<ul>
+<li>Neither flag: latest/absent/fallback latest rejected.</li>
+<li><code>--allow-latest-tag</code> alone: keep <code>latest</code>, always resolve the selected platform
+manifest digest and use it where a digest path exists; do not search aliases.</li>
+<li><code>--resolve-latest-tag</code> alone: require a verified non-latest alias tag pointing
+at the same selected manifest digest and use it (never <code>latest</code>); fail with
+advice if none exists.</li>
+<li>Both flags: use aliases where present and leave images
+without aliases as <code>latest</code> under allow. Both flags always resolve the digest;
+only populate/deploy <code>--no-digests</code> suppresses digest rendering, and alias tags
+still render.</li>
+</ul>
+<p>Alias lookup uses <code>skopeo list-tags</code> plus per-candidate platform manifest digest
+resolution; only verified platform-mismatch/missing-manifest candidates are
+skipped as non-matches, while listing/transport/inspect errors fail clearly.
+Preferred alias is the longest verified tag, with lexicographically ascending
+tie-break. Provenance (<code>requestedTag</code>, <code>aliasTag</code>, <code>aliasCandidates</code>,
+<code>latestResolution</code>) is recorded in package metadata, hints and local overlay and
+covered by the archive sumfile/SBOM/signatures. Populate/deploy <code>--allow-latest-tag</code>
+validation remains unchanged.</p>
+<p><code>package</code>, <code>populate</code> and <code>deploy</code> reject container images whose tag is <code>latest</code>
+(explicit or differing only by case) or whose tag is absent and resolves to
+<code>latest</code> during resolution. The error names the image and, where <code>skopeo inspect</code>
+RepoTags are available, suggests a pinned tag using the same
+<code>SelectContainerTagFromRepoTags</code>/<code>SelectContainerTagFromInspect</code> selection order
+from the image-detection work. Pass <code>--allow-latest-tag</code> on the command to override the default.</p>
+<p>References pinned by digest (a non-empty digest, with digests enabled in values)
+are not subject to the tag ban. When <code>--no-digests</code> removes the digest from
+deployment values, latest tags are rejected unless <code>--allow-latest-tag</code> is set.
+<code>populate</code> validates the package container list before any <code>skopeo copy</code>;
+<code>deploy</code> validates package containers for <code>.kodpkg</code>/<code>.kodoci</code> and the local
+overlay container references for <code>.kodapp</code> before Helm runs; <code>package</code> validates
+the resolved tag and suggested pinned tag before copying the image.</p>
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="c1"># Rejected by default when the chart resolves to latest</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>kod<span class="w"> </span>package<span class="w"> </span>-c<span class="w"> </span>./charts/demo
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="c1"># Explicit overrides for packaging, populating or deploying a latest-tag image</span>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>kod<span class="w"> </span>package<span class="w"> </span>-c<span class="w"> </span>./charts/demo<span class="w"> </span>--allow-latest-tag
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>kod<span class="w"> </span>package<span class="w"> </span>-c<span class="w"> </span>./charts/demo<span class="w"> </span>--resolve-latest-tag
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>kod<span class="w"> </span>package<span class="w"> </span>-c<span class="w"> </span>./charts/demo<span class="w"> </span>--resolve-latest-tag<span class="w"> </span>--allow-latest-tag
+</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>kod<span class="w"> </span>populate<span class="w"> </span>-p<span class="w"> </span>./kod-demo-1.0.0-linux-amd64.kodpkg<span class="w"> </span>-r<span class="w"> </span>https://registry.example:5000<span class="w"> </span>--allow-latest-tag
+</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>kod<span class="w"> </span>deploy<span class="w"> </span>-p<span class="w"> </span>./kod-demo-1.0.0-linux-amd64.kodapp<span class="w"> </span>-n<span class="w"> </span>demo<span class="w"> </span>-d<span class="w"> </span>demo<span class="w"> </span>--allow-latest-tag
+</span></code></pre></div>
+<p>The <code>.kodoci</code> wrapper commands (<code>oci pack</code>, <code>oci unpack</code>, <code>oci push</code>, <code>oci pull</code>,
+<code>oci inspect</code>) operate on an already-built package/wrapper and do not resolve or
+copy container images, so they remain outside this rule and do not register
+<code>--allow-latest-tag</code>. <code>kod unpack</code> and <code>kod version</code> are also outside it.</p>
+<h2 id="container-digest-conflicts-on-copy">Container digest conflicts on copy<a class="headerlink" href="#container-digest-conflicts-on-copy" title="Permanent link">&para;</a></h2>
+<p>Before copying a packaged container image into the target registry (<code>populate</code>
+and the <code>.kodpkg</code>/<code>.kodoci</code> <code>deploy</code> copy path), Kod inspects the destination
+reference (<code>skopeo inspect docker://&lt;registry&gt;/&lt;project&gt;/&lt;original-registry&gt;/&lt;repo&gt;:&lt;tag&gt;</code>).
+If the destination already exists with a different digest from the packaged
+source digest, Kod fails before invoking <code>skopeo copy</code>, naming both references and
+both digests; the existing destination image is not overwritten. Identical
+digests proceed normally, and a missing destination or missing digest data leaves
+the copy path unchanged. When both sides expose raw configs, Kod also compares
+the image config semantically (ignoring JSON key order and null-valued optional
+fields) so a destination that rewrote a manifest digest without changing image
+content is allowed.</p>
+<p><code>kod package</code> also checks an existing cached <code>docker-archive</code> container file when
+a digest is recorded for the image; conflicting archive content is rejected before
+it is reused. This rule is separate from <code>.kodoci</code> wrapper manifest/layer digest
+validation, which remains owned by the OCI wrapper/ORAS path. Kod does not prune
+registries or delete existing images.</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>Error: container image conflict: source "docker.io/example/app:1.0.0" has digest sha256:... but existing destination "registry.example/kod/containers/docker.io/example/app:1.0.0" has digest sha256:...; refusing to overwrite the existing image
+</span></code></pre></div>
+<h2 id="multiple-container-versions-warning">Multiple container versions warning<a class="headerlink" href="#multiple-container-versions-warning" title="Permanent link">&para;</a></h2>
+<p>During <code>kod package</code> image resolution, Kod groups the package's container images
+by registry/repository identity. If one repository appears with more than one
+distinct tag or digest, Kod prints a warning listing the shared repository and the
+differing versions/references, then continues with exit code 0. Repeated identical
+images (same tag and digest) and different repositories or registries do not
+produce a warning. Kod does not merge, rewrite or block packages because of the
+warning.</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>WARNING: multiple versions of container image repository "docker.io/library/busybox" were found: 1.37.0@sha256:..., 1.38.0@sha256:...; review whether a single version is intended
+</span></code></pre></div>
+<p>This warning applies to chart/package image resolution only. <code>kod populate</code> and
+<code>kod deploy</code> consume already-resolved package metadata, and the <code>kod oci</code> wrapper
+commands do not resolve container image versions, so they are outside this check.</p>
+<h2 id="container-image-digest-verification">Container image digest verification<a class="headerlink" href="#container-image-digest-verification" title="Permanent link">&para;</a></h2>
+<p>New packages record the selected target-platform manifest digest in the
+top-level container <code>digest</code> field, which is the digest used after <code>@</code> in image
+references. For a multi-architecture source, the source index/list digest is
+stored only in <code>digests.sourceIndexDigest</code>; nested fields are explicitly named
+<code>sourceManifestDigest</code>, <code>sourceConfigDigest</code>, <code>sourceLayerDigests</code>,
+<code>sourceDiffIDs</code>, <code>packagedManifestDigest</code>, <code>targetManifestDigest</code>,
+<code>targetConfigDigest</code> and <code>targetDiffIDs</code>. Layer or config digests are never
+placed in the top-level <code>digest</code> field.</p>
+<p>Kod fails before writing a package when source manifest/config metadata is
+missing or mismatched, or when the docker-archive manifest, config or layer
+bytes do not match the selected source image. During populate it verifies the
+archive before upload and verifies the destination manifest/config/diff IDs
+after upload; a target config may be reordered or omit null optional fields but
+its ordered rootfs diff IDs and remaining semantics must match. Before Helm or
+Helmfile installation, Kod verifies the target digest still matches the recorded
+target identity and fails before installation on mismatch. This applies to
+<code>.kodpkg</code>/<code>.kodoci</code> deploys and <code>.kodapp</code> records; <code>.kodapp</code> deployment requires
+<code>skopeo</code> and read-only registry inspection (no write credentials). Packages and
+<code>.kodapp</code> records without <code>digests</code> metadata (including v0.3.0 and v0.4.0
+records) are rejected under the v0.5.0 fail-closed policy; re-create them with
+Kod 0.5.0.</p>
+<h2 id="unsupported-platform-images">Unsupported platform images<a class="headerlink" href="#unsupported-platform-images" title="Permanent link">&para;</a></h2>
+<p>Container images with no manifest for the target OS/architecture fail packaging
+unless Kod can prove they are intentionally not applicable to this target.
+Kod renders packaged chart workloads and inspects pod scheduling constraints
+(<code>nodeSelector</code> and required <code>nodeAffinity</code>, including <code>kubernetes.io/os</code> and
+<code>beta.kubernetes.io/os</code>). If at least one rendered workload references the image
+and every such reference is constrained to another OS, Kod records the image in
+the package's <code>skippedContainers</code> list with a warning, marks matching hints as
+<code>skipped</code>, excludes it from required-archive checks and populate copies, and
+does not render local-registry overrides for it. If any workload reference is
+unconstrained or allows the target OS, packaging fails unless
+<code>--wrong-arch-warn-only</code> is supplied, which records the image as skipped.
+Detection matches rendered image references and scheduling constraints, never
+image names or keywords. Normal packaged containers must always have a resolved
+digest; other inspection or copy failures fail packaging. All Helm chart
+dependencies remain packaged because deploy-time values can enable them.</p>
+<h2 id="runtime-preconditions-for-populate-and-deploy">Runtime preconditions for populate and deploy<a class="headerlink" href="#runtime-preconditions-for-populate-and-deploy" title="Permanent link">&para;</a></h2>
+<p>Beyond input validation, Kod checks runtime preconditions before copying images or
+installing a chart:</p>
+<ul>
+<li><strong>Registry login:</strong> <code>populate</code> and <code>.kodpkg</code>/<code>.kodoci</code> <code>deploy</code> run
+  <code>skopeo login --get-login &lt;registry&gt;</code> before unpacking or copying. A missing or
+  expired login fails with the registry and a <code>skopeo login</code> hint; no image copy
+  is attempted.</li>
+<li><strong>Missing package images:</strong> before any copy, every container listed in
+  <code>kod-package.yaml</code> must have its packaged archive under <code>containers/</code>. A missing
+  archive fails with the image reference and expected path; <code>populate</code> and
+  <code>.kodpkg</code>/<code>.kodoci</code> <code>deploy</code> do not partially copy or invoke Helm. <code>.kodapp</code>
+  local overlay and metadata references are validated during extraction.</li>
+<li><strong>Target registry:</strong> <code>-r/--registry</code> is required for <code>populate</code> and for
+  <code>.kodpkg</code>/<code>.kodoci</code> <code>deploy</code>; preflight validation rejects a missing registry before
+  unpacking or copying. <code>.kodapp</code> deploy remains registry-optional because images
+  are already populated.</li>
+<li><strong>Namespace permission:</strong> when a deploy will install with Helm (not
+  <code>--no-install</code>), Kod runs <code>kubectl get namespace &lt;namespace&gt;</code> and, if it does not
+  exist, <code>kubectl auth can-i create namespaces</code>. If the namespace is missing and
+  the account cannot create it, deploy fails before unpack/copy/Helm with an
+  actionable message. If creation is allowed, Helm's existing <code>--create-namespace</code>
+  behaviour creates it. <code>--no-install</code> skips this cluster check.</li>
+</ul>
+<p>These checks fail non-zero without side effects (no partial registry copy or Helm
+attempt). <code>kod oci push</code>/<code>pull</code> retain their existing ORAS availability and
+registry error propagation; ORAS authentication failures are outside this
+precondition layer.</p>
+<h2 id="ordering-and-side-effects">Ordering and side effects<a class="headerlink" href="#ordering-and-side-effects" title="Permanent link">&para;</a></h2>
+<p>The preflight order is:</p>
+<ol>
+<li>Required value, extension, path, URL/reference, name and option validation.</li>
+<li>External tool availability (<code>skopeo</code>, <code>helm</code>, and <code>oras</code> for <code>--oci</code> / registry
+   <code>oci</code> operations).</li>
+<li>Local archive/wrapper validation and metadata reading (<code>kod-package.yaml</code>,
+   <code>.kodapp</code> metadata and local overlay).</li>
+<li>Side effects (registry login/copy, archive creation or Helm installation).</li>
+</ol>
+<p>A failure in step 1 returns before any <code>skopeo</code>, <code>helm</code>, ORAS push/pull command or
+archive write. In particular, an invalid <code>package --oci</code> invocation fails before
+any image copy or <code>.kodpkg</code>/<code>.kodoci</code> output, and OCI pack/push/pull validate the
+package path, output path, architecture, registry references and registry config
+before invoking ORAS. Shared OCI reference, architecture and registry-config
+validation is reused from the <code>internal</code> OCI code rather than reimplemented in the
+command layer.</p>
+<p>Table-driven tests for each command live in <code>cmd/validation_test.go</code>; the OCI input
+ordering test is in <code>internal/oci_test.go</code>.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026-2027 kod Project Contributors
+    </div>
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["navigation.instant","navigation.instant.prefetch","navigation.expand","navigation.path","navigation.indexes","navigation.sections","navigation.top","navigation.tracking","toc.follow","search.suggest","search.highlight"],"redirect":null,"search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.ef37db6d.min.js"></script>
+      
+      
+    
+  </body>
+</html>

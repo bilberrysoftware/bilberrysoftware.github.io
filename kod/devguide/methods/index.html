@@ -1,0 +1,1646 @@
+
+
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Documentation for the Kubernetes Offline Deployment (kod) tool">
+      
+      
+      
+        <link rel="canonical" href="https://oss.bilberrysoftware.com/kod/devguide/methods/">
+      
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../images/favicon.png">
+      <meta name="generator" content="zensical-0.1.5">
+    
+    
+      
+        <title>Methods - The Kubernetes Offline Deployment (kod) tool documentation</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.5cb9f1ba.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/modern/palette.b60ce83d.min.css">
+      
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,500,500i,700,700i%7CJetBrains+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="deep-purple" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="The Kubernetes Offline Deployment (kod) tool documentation" class="md-header__button md-logo" aria-label="The Kubernetes Offline Deployment (kod) tool documentation" data-md-component="logo">
+      
+  <img src="../../images/logo.png" alt="The Kubernetes Offline Deployment (kod) tool documentation">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            The Kubernetes Offline Deployment (kod) tool documentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Methods
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="deep-purple" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="deep-purple" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Search</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+        <a href="https://github.com/bilberrysoftware/kod" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    bilberrysoftware/kod
+  </div>
+</a>
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="The Kubernetes Offline Deployment (kod) tool documentation" class="md-nav__button md-logo" aria-label="The Kubernetes Offline Deployment (kod) tool documentation" data-md-component="logo">
+      
+  <img src="../../images/logo.png" alt="The Kubernetes Offline Deployment (kod) tool documentation">
+
+    </a>
+    The Kubernetes Offline Deployment (kod) tool documentation
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/bilberrysoftware/kod" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    bilberrysoftware/kod
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_1" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../.." class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Getting Started
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_1" id="__nav_1_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_1_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_1">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Getting Started
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../about/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  About
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../install/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Installation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../quickstart/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Quick Start
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../helmfile/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  helmfile Support
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tools/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Offline tools bundle
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../zot-package/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Offline Zot registry package
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../reference/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Reference
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Reference
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/examples/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Command Examples
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/validated/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Validated Charts
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/zot/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Zot Commands
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/completion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Shell completion
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/ci-mode/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Non-interactive CI mode
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/output-commands/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Output mutating commands only
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/supply-chain/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Supply-chain integrity and signing
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Developer's Guide
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Developer's Guide
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../planning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Feature planning
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Architecture
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kodapp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Populate and deploy roles
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../validation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Command input validation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../testing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Testing and CI
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../release/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Release process
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#helmfile-processing" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Helmfile processing
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#helm-chart-processing" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Helm chart processing
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#helm-hints-file" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Helm hints file
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#helm-values-file-overriding-at-packaging-time" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Helm values file overriding at packaging time
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Helm values file overriding at packaging time">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#commented-values-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Commented values files
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#helm-values-file-overriding-at-deployment-time" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Helm values file overriding at deployment time
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#helm-chart-dependency-processing" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Helm chart dependency processing
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#container-image-search" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Container image search
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#namespace-configuration-and-teardown" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Namespace configuration and teardown
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#container-image-version-matching" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Container image version matching
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#container-image-digest-verification" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Container image digest verification
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#container-detection-regression-baseline" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Container detection regression baseline
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+  
+  
+
+
+<h1 id="methods">Methods<a class="headerlink" href="#methods" title="Permanent link">&para;</a></h1>
+<p>This page describes the internal workings of kod.</p>
+<h2 id="helmfile-processing">Helmfile processing<a class="headerlink" href="#helmfile-processing" title="Permanent link">&para;</a></h2>
+<p>Kod supports one local Helmfile per package (<code>kod package -c ./helmfile.yaml</code>). The external
+Helmfile CLI 1.0.0 or later is required on <code>PATH</code> (checked before side effects; never downloaded).
+The original Helmfile is preserved and releases are recorded in <code>kod-package.yaml</code> under <code>helmfile</code>
+in order, with release names, namespaces, <code>createNamespace</code>, packaged chart keys/versions and
+materialised release values. Each unique chart is processed through the same Helm/subchart detection
+pipeline, with release values merged into image detection without copying them into the chart folder, images
+packaged once and local-registry overrides generated per chart.
+Helmfile packages also carry a nested <code>deploy.list</code> in <code>kod-package.yaml</code>: the strict-ordered explicit
+installable allow-list derived from the Helmfile's own releases. Each entry records <code>name</code>, <code>namespace</code>,
+<code>chart</code> (packaged chart key) and <code>version</code>; it maps one-to-one to <code>helmfile.releases</code> in preserved Helmfile
+order. Bundled chart dependencies remain available to Helm and their images are packaged, but they are not
+added to <code>helmfile.charts</code>, <code>helmfile.releases</code> or <code>deploy.list</code> unless explicitly referenced as Helmfile
+releases. <code>deploy.list</code> is required for <code>type: helmfile</code> and optional/omitted for single-chart <code>type: helm</code>
+packages (if supplied it must match the single package chart). The preserved original Helmfile remains
+authoritative for release order and <code>needs</code>/conditions; at deploy Kod derives an offline state from it by
+rewriting only chart/value paths, then runs <code>helmfile sync</code> with <code>--concurrency 1</code> and repository/dependency
+refresh disabled. Release names and namespaces come from the Helmfile; explicit <code>-d</code> and <code>-n</code> are rejected
+for Helmfile packages, and <code>deploy -f</code> is passed as a Helmfile state-values override file (also used by
+<code>package -f</code>). <code>kod populate</code> copies the packaged charts, Helmfile assets, materialised release values,
+generated per-chart values and any <code>kod-namespaces.yaml</code> into a <code>.kodapp</code> for deploy-only use; <code>.kodoci</code>
+wrappers preserve the inner <code>.kodpkg</code>. <code>kod destroy</code> rebuilds the offline Helmfile state and runs
+<code>helmfile destroy</code> before deleting only namespaces carrying the package and instance ownership labels.</p>
+<h2 id="helm-chart-processing">Helm chart processing<a class="headerlink" href="#helm-chart-processing" title="Permanent link">&para;</a></h2>
+<p>If you create a package from a Helm Chart, we start by looking at the root helm chart. We copy its source - which
+could be a remote URL or local folder - to a local temporary folder and unpack it for processing. This allows us to
+introspect the Chart.yaml and values.yaml for subchart dependencies and container image references, respectively.</p>
+<p>Currently only the values.yaml file is used to determine container image references. This may change in future
+as we may choose to run helm template to discover content. See 'container image search' below for information
+on how we search for container images.</p>
+<p>Note: kod obeys your system's <code>TMPDIR</code> or <code>TEMP</code> OS-dependent temporary folder environment variable for this,
+so if you want to use a different location, override the appropriate variable before launching kod.</p>
+<h2 id="helm-hints-file">Helm hints file<a class="headerlink" href="#helm-hints-file" title="Permanent link">&para;</a></h2>
+<p>A hints file is generated by <code>kod package</code> that summarises the package chart and all of the values file elements
+that will need to be replaced during a deployment. We do this at package time rather than deploy to ensure the behaviour
+is consistent at <code>kod deploy</code> time, and so container discovery can be evaluated before any deployment.</p>
+<p>These hints files are generated by kod from automatic discovery. Where kod cannot detect a
+container image correctly, you can also add a chart-local <code>kod-hints.yaml</code> file (see
+<a href="https://github.com/bilberrysoftware/kod/blob/main/chartfiles/README.md"><code>chartfiles/README.md</code></a> for the schema). It can declare <code>images</code>
+using the same hint structure and optional <code>ignoreImages</code> entries to exclude images explicitly
+(for example operator images that do not need full support). Custom hints are merged with the
+automatic discovery results without replacing them, and the source custom hints file is copied
+into the package as <code>charts/CHARTNAME-CHARTVER-hints-00x.yaml</code>.</p>
+<p>When a chart is packaged, the generated <code>CHARTNAME-CHARTVER-hints.yaml</code> always includes the
+custom hints so <code>kod deploy</code> does not need a separate hints file.</p>
+<h2 id="helm-values-file-overriding-at-packaging-time">Helm values file overriding at packaging time<a class="headerlink" href="#helm-values-file-overriding-at-packaging-time" title="Permanent link">&para;</a></h2>
+<p>It's quite common for organisations to fetch external container images and scan them, and then want to perform
+offline deployments using these approved images. To avoid the need for you to edit the Helm chart's values.yaml,
+we allow you to provide one or more values files at packaging time using the <code>-f MYVALUES.yaml</code> flag. Just repeat this
+flag multiple times for multiple values files. These will be associated with the chart and will inform
+the container discovery and download process. They are also stored for deployment time under 
+<code>MYPACKAGEFOLDER/charts/MYCHART-values-00x.yaml</code> where x is a monotonic integer count reflecting the order you 
+provided the values flags to the kod command.</p>
+<p>Note that this behaviour means you don't need a Hints file if kod can detect the image references in the chart
+but you don't want to use the default chart versions. Just use the <code>-f</code> flag instead.</p>
+<h3 id="commented-values-files">Commented values files<a class="headerlink" href="#commented-values-files" title="Permanent link">&para;</a></h3>
+<p>If image references cannot be discovered automatically and you do not want a separate
+<code>kod-hints.yaml</code>, put the image declarations in commented-out YAML blocks in a values file and
+pass it with <code>kod package -f</code>. Kod scans the commented YAML blocks with the same Option 1/2/3
+detection rules and merges the resulting hints into the package:</p>
+<div class="language-yaml highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1"># app:</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="c1">#   commentedImage:</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="c1">#     registry: ghcr.io</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="c1">#     repository: example/from-comments</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="c1">#     tag: "4.5.6"</span>
+</span></code></pre></div>
+<h2 id="helm-values-file-overriding-at-deployment-time">Helm values file overriding at deployment time<a class="headerlink" href="#helm-values-file-overriding-at-deployment-time" title="Permanent link">&para;</a></h2>
+<p>The following values files are used when running <code>kod deploy</code>:-</p>
+<ul>
+<li>First, we apply any package-time overrides you provided via <code>kod package -f</code>, if any. These are named <code>MYPACKAGEFOLDER/charts/MYCHART-values-00x.yaml</code></li>
+<li>Next, we apply the kod generated <code>MYPACKAGEFOLDER/charts/CHART-values.yaml</code> file, which is generated when the containers are copied to your local registry by <code>kod deploy</code></li>
+<li>This must be second in case you overrode the source container image reference values using <code>kod package -f</code>, E.g. to point to an internal approved source container registry</li>
+<li>Next, we apply any overrides you just provided to <code>kod deploy -f</code>, if any.</li>
+</ul>
+<p>The above behaviour allows you to differentiate your deployments with different runtime settings so you don't need
+a package per deployment, but with the convenience that any standard custom settings can be provided at package time,
+and the container image references are always overridden to wherever <code>kod deploy -r REGISTRY -j PROJECTFOLDER</code> 
+specified they should be copied.</p>
+<h2 id="helm-chart-dependency-processing">Helm chart dependency processing<a class="headerlink" href="#helm-chart-dependency-processing" title="Permanent link">&para;</a></h2>
+<p>The default <code>cd MYCHARTFOLDER; helm dependency update</code> command populates <code>MYCHARTFOLDERS/charts</code> with the version
+of the dependency in Chart.yaml's <code>depencencies</code> element. This is automatically done when creating a package
+from an OCI repository's OCI URL - kod doesn't interfere with this behaviour.</p>
+<p>In case multiple chart dependencies refer to the same chart version, we relocate these chart folders from
+<code>MYPACKAGE/charts/CHARTNAME/charts/DEPENDENCYNAME</code> to <code>MYPACKAGE/charts/DEPENDENCYNAME-DEPENDENCYVERSION</code>
+and leave a symbolic link behind. This ensures we don't fetch the same chart version multiple times.
+It does mean, however, you may end up with multiple versions of dependencies. This is down to your chart
+maintainer to fix. You can use <code>kod unpack</code> and modify the symlinks yourself before a deployment if you wish to,
+for example, point all uses of a helm chart to the same version.</p>
+<p>The exact version in the relocated folder name comes from the bundled dependency's <code>Chart.yaml</code>, so
+wildcard constraints such as <code>1.35.*</code> are resolved to the actual bundled version (for example <code>1.35.1</code>).
+The original source folder path is retained as a relative symlink so Helm still finds the subchart. When a
+dependency declares an <code>alias</code>, the alias is used for the parent values and hints mapping prefix while the
+relocated folder continues to use the chart name and exact version.</p>
+<p>If the root chart declares a root-level <code>global.imagePullSecrets</code>, dependency-level
+<code>DEPENDENCY.global.imagePullSecrets</code> hints are removed during flattening because the root value is inherited
+by subcharts. A non-empty root <code>global.imageRegistry</code> is propagated as an override to dependency images and
+hints.</p>
+<h2 id="container-image-search">Container image search<a class="headerlink" href="#container-image-search" title="Permanent link">&para;</a></h2>
+<p>We search for container images in the following ways:-</p>
+<ul>
+<li>Look for defaults from <code>helm create</code>:-</li>
+<li>i.e. a top level element in <code>values.yaml</code> called <code>image</code><ul>
+<li>Only if it has a required <code>repository</code> field and optional registry, tag, and digest fields</li>
+</ul>
+</li>
+<li>Multiple-container patterns based on <code>helm create</code>:-</li>
+<li>i.e. search for any property in <code>values.yaml</code> at all depths that matches a regular expression of <code>.*[iImage$</code><ul>
+<li>Only if it has a required <code>repository</code> field and optional registry, tag, and digest fields</li>
+</ul>
+</li>
+<li>Global registry and component-name patterns:-</li>
+<li>A top-level <code>imageRegistry</code> plus <code>imageRepository</code> or <code>imageNamespace</code>, with component <code>image.name</code>, <code>image.tag</code> and <code>image.digest</code> values (for example cert-manager)</li>
+<li>The Strimzi convention of top-level <code>defaultImageRegistry</code>, <code>defaultImageRepository</code> and <code>defaultImageTag</code>, with component <code>image.name</code> values</li>
+<li>A non-empty <code>global.imageRegistry</code> is applied as an override to the discovered component registries</li>
+<li>Short image names composed with <code>hub</code>/<code>tag</code> values (including <code>global.hub</code>/<code>global.tag</code> and
+  <code>global.proxy.image</code>/<code>global.proxy_init.image</code>); <code>_internal_defaults_do_not_set</code> defaults
+  wrappers are flattened before detection so generated overrides target the normal values tree</li>
+<li>Legacy <code>imageName</code>/<code>imageTag</code> component sections:-</li>
+<li>A values map containing <code>imageName</code> is treated as a container image reference</li>
+<li><code>imageTag</code> overrides the tag, defaulting to the chart <code>appVersion</code> when empty</li>
+<li>An optional <code>initContainerImageTag</code> adds a second hint using the same <code>imageName</code>, defaulting to <code>imageTag</code> then <code>appVersion</code></li>
+<li>Snake_case <code>image_name</code>/<code>image_version</code> (or <code>image_tag</code>) component sections and
+  <code>image_pull_secrets</code> arrays (for example Kiali)</li>
+<li>We then continue to package with a warning, rather than failing outright, so you can fix yourself later with a values.yaml file</li>
+</ul>
+<p>Image pull secret hints are discovered at top-level <code>imagePullSecrets</code>, <code>global.imagePullSecrets</code>, <code>deployment.imagePullSecrets</code>, inside image component sections, and in <code>imageName</code> component sections such as <code>redisOperator.imagePullSecrets</code>.
+When a chart template renders an image pull secret array as <code>- name: {{ . }}</code> while ranging over secret
+names, Kod records a string-list override; charts that expect Kubernetes object entries keep the object-list form.</p>
+<h2 id="namespace-configuration-and-teardown">Namespace configuration and teardown<a class="headerlink" href="#namespace-configuration-and-teardown" title="Permanent link">&para;</a></h2>
+<p>Kod supports an opt-in <code>kod-namespaces.yaml</code> file generated by
+<code>kod generate namespaces</code>. The file has strict <code>format: kod-namespaces</code>,
+<code>formatVersion: "1"</code> and a non-empty <code>namespaces</code> list. Each entry has a valid
+Kubernetes namespace <code>name</code> and optional string <code>labels</code> and <code>annotations</code>
+maps. Reserved ownership keys (<code>app.kubernetes.io/managed-by</code>,
+<code>app.kubernetes.io/name</code>, <code>app.kubernetes.io/instance</code> labels and annotations
+under <code>kod.bilberrysoftware.com/</code>) cannot be declared by users.</p>
+<p><code>kod package --namespaces FILE</code> validates the file before packaging and embeds
+the original bytes unchanged as <code>kod-namespaces.yaml</code> at the package root for
+chart and Helmfile packages; <code>.kodoci</code> wrappers preserve the inner package and
+<code>kod populate</code> copies the file into <code>.kodapp</code> archives. Without <code>--namespaces</code>
+packages are unchanged and contain no namespace file.</p>
+<p><code>kod deploy</code> processes the file after unpacking and validating the package but
+before container copying or Helm/Helmfile execution (and before Helmfile hooks).
+For each entry in file order, a missing namespace is created with direct
+<code>kubectl</code> calls and receives its user labels and annotations followed by Kod
+ownership metadata: labels <code>app.kubernetes.io/managed-by: kod</code>,
+<code>app.kubernetes.io/name: &lt;package name&gt;</code>, <code>app.kubernetes.io/instance: &lt;deployment identity&gt;</code> and annotation
+<code>kod.bilberrysoftware.com/package-version: &lt;package version&gt;</code>. Deployment
+identity is <code>-d/--deployment</code> for chart packages and the package name for
+Helmfile packages. Existing namespaces are left completely unchanged.
+<code>--no-install</code> and <code>kod populate</code> never create or change cluster namespaces.</p>
+<p><code>kod destroy</code> tears down releases first (<code>helm uninstall</code> for charts,
+<code>helmfile destroy</code> with the rebuilt offline state and <code>--skip-deps --skip-refresh</code> for Helmfiles) and aborts before namespace deletion if release
+removal fails; a missing chart release is treated as already removed. It then
+queries namespaces using the full ownership label selector for the package and
+deployment identity and deletes only those matches. It never falls back to the
+current <code>kod-namespaces.yaml</code> list, so pre-existing or unlabelled namespaces
+survive teardown.</p>
+<h2 id="container-image-version-matching">Container image version matching<a class="headerlink" href="#container-image-version-matching" title="Permanent link">&para;</a></h2>
+<p>We apply the following logic when looking for container versions:-</p>
+<ul>
+<li>We look for a <code>tag</code> element, as described in container image search</li>
+<li>We look for <code>CONTAINERNAME:TAG</code> in the <code>repository</code> element, as described in container image search</li>
+<li>If <code>tag</code> is missing/empty and the image section has a sibling <code>release</code> field (for example OPA Gatekeeper), <code>release</code> is used as the tag path and tag value</li>
+<li>We fallback to the Chart.yaml's <code>appVersion</code> element</li>
+<li>Legacy fallback may try the <code>latest</code> tag and then the <code>master</code> tag, but a resolved/explicit <code>latest</code> tag is rejected by default unless <code>--allow-latest-tag</code> or <code>--resolve-latest-tag</code> is supplied (the flags are separate and combinable; see validation.md); images lacking the target platform also fail unless <code>--wrong-arch-warn-only</code> is supplied</li>
+<li>When <code>skopeo inspect</code> returns a <code>RepoTags</code> list, we select the requested version if present, otherwise <code>latest</code>, otherwise the first listed (most recent) tag, and re-inspect that tag for its digest before running <code>skopeo copy</code></li>
+<li>All Helm chart dependencies remain packaged, including condition-disabled subcharts, because deploy-time values can enable them</li>
+<li>When an image has no target-platform manifest, Kod renders packaged chart workloads and inspects their pod scheduling constraints (<code>nodeSelector</code>/<code>nodeAffinity</code> such as <code>kubernetes.io/os: windows</code>); if every workload reference for the image is constrained to another OS, it is recorded in <code>skippedContainers</code> and its hint is marked <code>skipped</code> without requiring a flag. Otherwise packaging fails unless <code>--wrong-arch-warn-only</code> is supplied, which records the image as skipped</li>
+<li>Skipped images are excluded from required archives, populate copies and local-registry value overrides, and normal packaged containers never have an empty digest</li>
+<li>Other container inspection or copy failures fail package creation so a normal packaged container never has an empty digest</li>
+</ul>
+<p>Note that we use <code>skopeo inspect</code> to verify each tag first rather than blindly following it to download the image.</p>
+<h2 id="container-image-digest-verification">Container image digest verification<a class="headerlink" href="#container-image-digest-verification" title="Permanent link">&para;</a></h2>
+<p>For new packages, the top-level container <code>digest</code> is the image reference digest
+used after <code>@</code> in image references: an OCI/Docker manifest digest that a tag
+resolves to. For a multi-architecture source, this is the <strong>selected target
+platform manifest digest</strong>, not the top-level source index/list digest. The
+source index digest is recorded separately as <code>digests.sourceIndexDigest</code> for
+provenance only and is never rendered into workload image references.</p>
+<p>An optional <code>digests</code> block on a packaged container records:</p>
+<ul>
+<li><code>sourceIndexDigest</code> (provenance only, when the source was an index/list)</li>
+<li><code>sourceManifestDigest</code>, <code>sourceConfigDigest</code>, <code>sourceLayerDigests</code> and
+  <code>sourceDiffIDs</code></li>
+<li><code>packagedManifestDigest</code> (the docker-archive manifest digest)</li>
+<li>after populate, <code>targetManifestDigest</code>, <code>targetConfigDigest</code> and
+  <code>targetDiffIDs</code></li>
+</ul>
+<p>At package time Kod resolves the selected platform manifest and raw config,
+copies it to a docker archive, and verifies the archive manifest, config and
+layer bytes against the source manifest/config and uncompressed rootfs diff IDs
+before writing the package. At populate time Kod verifies the archive before
+upload, then inspects the actual destination manifest/config and verifies the
+target rootfs diff IDs and platform and semantic config (ignoring JSON key order
+and null-valued optional fields) before recording the target digest. Before
+Helm or Helmfile installation, Kod verifies the target digest still matches the
+recorded target identity. <code>.kodapp</code> records also require <code>skopeo</code> and read-only
+registry inspection before Helm or Helmfile installation. Records without a
+<code>digests</code> block (including v0.3.0 and v0.4.0 records) are rejected under the
+v0.5.0 fail-closed policy; re-create them with Kod 0.5.0.
+<code>--no-digests</code> only suppresses digest rendering in generated values;
+verification remains active. The format version remains <code>1</code>.</p>
+<p>Unsupported-platform detection is generic and does not match image names or
+keywords. It matches rendered workload container image references and evaluates
+their scheduling constraints; an unconstrained workload reference or one that
+allows the target OS keeps the normal failure/<code>--wrong-arch-warn-only</code> path.</p>
+<h2 id="container-detection-regression-baseline">Container detection regression baseline<a class="headerlink" href="#container-detection-regression-baseline" title="Permanent link">&para;</a></h2>
+<p>Every chart listed as validated for packaging (see the main table in <a href="../../reference/validated/">validated.md</a> and <a href="../../reference/examples/">examples</a>)
+has a compact synthetic fixture under <code>internal/testdata/baseline/&lt;chart&gt;/</code> and is covered
+by the hermetic <code>internal/imagesearch_baseline_test.go</code>. The fixtures are original Kod-authored
+test data (no vendored upstream chart files or licence text); see
+<a href="https://github.com/bilberrysoftware/kod/blob/main/internal/testdata/baseline/README.md"><code>internal/testdata/baseline/README.md</code></a>
+for provenance. Real upstream chart data is checked by the opt-in integration test
+<code>internal/imagesearch_realcharts_integration_test.go</code>, which downloads pinned chart archives
+into temporary directories, verifies pinned SHA-256 checksums and skips cleanly when Helm or
+network access is unavailable (<code>go test -tags=integration -count=1 ./internal -run TestRealChartContainerDetectionBaselineIntegration</code>).</p>
+<p>The existing detection routines in <code>internal/imagesearch.go</code> are called by
+<code>internal/importhelm.go</code> in this order:</p>
+<ul>
+<li><strong>Option 1</strong> — <code>FindContainerImagesByImageChildValues</code> for the top-level <code>image:</code> block's
+  <code>registry</code>, <code>repository</code>, <code>tag</code> and <code>digest</code> children.</li>
+<li><strong>Option 2</strong> — <code>FindContainerImagesByImageTagSearch</code> recursively searches for values keys
+  matching <code>.*[iI]mage$</code> (for example <code>image</code>, <code>grafana.image</code>, <code>server.image</code>, component
+  <code>image</code> blocks and nested <code>imagePullSecrets</code>).</li>
+<li><strong>Option 3</strong> — <code>FindContainerImagesByGlobalRegistryAndComponentName</code> and
+  <code>FindContainerImageByComponentNameSearchGivenPath</code> for a top-level <code>imageRegistry</code> plus
+  <code>imageRepository</code> or <code>imageNamespace</code>, and component <code>image.name</code>, <code>image.tag</code> and
+  <code>image.digest</code> values.</li>
+</ul>
+<p>Bundled subcharts are processed with the same Option 1/Option 2 pipeline and their hints are
+flattened into the root hints file.</p>
+<table>
+<thead>
+<tr>
+<th>Chart</th>
+<th>Fixture version</th>
+<th>Detection path(s) exercised</th>
+<th>Baseline test (<code>internal/imagesearch_baseline_test.go</code>)</th>
+<th>Expected aggregate images / hints</th>
+<th>Required <code>package -f</code> values file</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>kube-prometheus-stack</td>
+<td>84.4.0</td>
+<td>Option 2 at root (<code>*.image</code> blocks); bundled grafana, kube-state-metrics, prometheus-node-exporter and prometheus-windows-exporter subcharts use Option 1 and Option 2</td>
+<td><code>TestContainerDetectionBaselineFullPipeline/kube-prometheus-stack</code> and <code>TestContainerDetectionBaselineMethodMapping/kube-prometheus-stack</code></td>
+<td>6 images / 6 hints</td>
+<td><code>chartfiles/kube-prometheus-stack/values.yaml</code></td>
+<td><code>kod package -r oci://ghcr.io/prometheus-community/charts/kube-prometheus-stack -f chartfiles/kube-prometheus-stack/values.yaml</code> (<a href="../../reference/examples/#kube-prometheus-stack">details</a>)</td>
+</tr>
+<tr>
+<td>argo-cd</td>
+<td>9.5.2</td>
+<td>Option 2 at root (global, dex, redis, server and extensions <code>image</code> blocks); bundled redis-ha subchart uses Option 1 and Option 2</td>
+<td><code>TestContainerDetectionBaselineFullPipeline/argo-cd</code> and <code>TestContainerDetectionBaselineMethodMapping/argo-cd</code></td>
+<td>4 images / 4 hints</td>
+<td>None</td>
+<td><code>kod package -r oci://ghcr.io/argoproj/argo-helm/argo-cd</code> (<a href="../../reference/examples/#argo-cd">details</a>)</td>
+</tr>
+<tr>
+<td>cert-manager</td>
+<td>v1.22.0</td>
+<td>Option 3 at root (<code>imageRegistry: quay.io</code>, <code>imageNamespace: jetstack</code>, component <code>image.name</code>/<code>tag</code>); bundled vault-issuer subchart uses the component-name convention</td>
+<td><code>TestContainerDetectionBaselineFullPipeline/cert-manager</code> and <code>TestContainerDetectionBaselineMethodMapping/cert-manager</code></td>
+<td>3 images / 3 hints</td>
+<td><code>chartfiles/cert-manager/values.yaml</code></td>
+<td><code>kod package -r https://charts.jetstack.io -c cert-manager -f chartfiles/cert-manager/values.yaml</code> (<a href="../../reference/examples/#cert-manager">details</a>)</td>
+</tr>
+<tr>
+<td>postgres (Postgresql standalone)</td>
+<td>0.1.1</td>
+<td>Option 1 and Option 2 at root (<code>image.repository</code> without a tag; tag defaults to <code>Chart.appVersion</code>)</td>
+<td><code>TestContainerDetectionBaselineFullPipeline/postgres</code> and <code>TestContainerDetectionBaselineMethodMapping/postgres</code></td>
+<td>1 image / 1 hint</td>
+<td>None</td>
+<td><code>kod package -r https://raw.githubusercontent.com/hansehe/postgres-helm/master/helm/charts/postgres -c postgres</code> (<a href="../../reference/examples/#postgres-standalone">details</a>)</td>
+</tr>
+<tr>
+<td>prometheus</td>
+<td>29.4.0</td>
+<td>Option 2 at root (<code>server.image</code> and <code>configmapReload.prometheus.image</code>); bundled alertmanager, kube-state-metrics, prometheus-node-exporter and prometheus-pushgateway subcharts use Option 1 and Option 2 (including blank <code>registry: ""</code> with registry in <code>repository</code>)</td>
+<td><code>TestContainerDetectionBaselineFullPipeline/prometheus</code> and <code>TestContainerDetectionBaselineMethodMapping/prometheus</code></td>
+<td>6 images / 6 hints</td>
+<td><code>chartfiles/prometheus/values.yaml</code></td>
+<td><code>kod package -r oci://ghcr.io/prometheus-community/charts/prometheus -f chartfiles/prometheus/values.yaml</code> (<a href="../../reference/examples/#prometheus">details</a>)</td>
+</tr>
+<tr>
+<td>cloudnative-pg (Postgres Operator)</td>
+<td>0.28.0</td>
+<td>Option 1 and Option 2 at root (<code>image.repository</code>; tag defaults to <code>Chart.appVersion</code>); bundled cluster subchart has no detected images</td>
+<td><code>TestContainerDetectionBaselineFullPipeline/cloudnative-pg</code> and <code>TestContainerDetectionBaselineMethodMapping/cloudnative-pg</code></td>
+<td>1 image / 1 hint</td>
+<td>None</td>
+<td><code>kod package -c https://github.com/cloudnative-pg/charts/releases/download/cloudnative-pg-v0.28.0/cloudnative-pg-0.28.0.tgz</code> (<a href="../../reference/examples/#postgres-operator">details</a>)</td>
+</tr>
+<tr>
+<td>eck-operator (Elastic Cloud Operator)</td>
+<td>3.6.0</td>
+<td>Option 1 and Option 2 at root (<code>image.repository</code>; <code>tag: null</code> defaults to <code>Chart.appVersion</code>); bundled eck-operator-crds subchart has no detected images</td>
+<td><code>TestContainerDetectionBaselineFullPipeline/eck-operator</code> and <code>TestContainerDetectionBaselineMethodMapping/eck-operator</code></td>
+<td>1 image / 1 hint (fixture without extra values)</td>
+<td><code>chartfiles/eck-operator/values.yaml</code> (optional; declares installed Elasticsearch image)</td>
+<td><code>kod package -r https://helm.elastic.co -c eck-operator --chart-version 3.6.0 -f chartfiles/eck-operator/values.yaml</code></td>
+</tr>
+<tr>
+<td>loki</td>
+<td>7.8.0</td>
+<td>Option 2 at root (component <code>image</code> blocks; <code>global.imageRegistry: null</code> leaves Option 3 negative); bundled grafana-agent-operator, minio and rollout-operator subcharts use Option 1 and Option 2</td>
+<td><code>TestContainerDetectionBaselineFullPipeline/loki</code> and <code>TestContainerDetectionBaselineMethodMapping/loki</code></td>
+<td>5 images / 5 hints</td>
+<td><code>chartfiles/loki/values.yaml</code> (chart default values are not a working configuration)</td>
+<td><code>kod package -r https://grafana.github.io/helm-charts -c loki --chart-version 7.8.0 -f chartfiles/loki/values.yaml</code> (<a href="../../reference/examples/#loki">details</a>)</td>
+</tr>
+<tr>
+<td>NiFiKop operator</td>
+<td>1.18.0</td>
+<td>Option 1 and Option 2 at root (<code>image.repository</code> and <code>image.tag</code>); Option 2 also discovers the nested <code>image.imagePullSecrets</code> map (<code>name</code> and <code>enabled</code> flag)</td>
+<td><code>TestContainerDetectionBaselineFullPipeline/nifikop</code> and <code>TestContainerDetectionBaselineMethodMapping/nifikop</code></td>
+<td>1 image / 1 hint</td>
+<td>None</td>
+<td><code>kod package -r oci://ghcr.io/konpyutaika/helm-charts -c nifikop</code> (<a href="../../reference/examples/#nifikop-operator">details</a>)</td>
+</tr>
+<tr>
+<td>kyverno (detection fixture)</td>
+<td>3.10.0</td>
+<td>Option 1 per-component <code>image</code> blocks with unset <code>registry</code> and a <code>defaultRegistry</code> fallback; nested <code>global.image.registry</code> override; explicit-registry <code>test.image</code></td>
+<td><code>TestKyvernoDefaultRegistryDetection</code> and <code>TestKyvernoNestedGlobalImageRegistryOverrideDetection</code></td>
+<td>2 images / 2 hints (synthetic fixture)</td>
+<td><code>chartfiles/kyverno/values.yaml</code></td>
+<td><code>kod package -c ./charts/kyverno --chart-version 3.10.0 -f chartfiles/kyverno/values.yaml</code> (local extracted chart with a chart-local <code>kod-hints.yaml</code>; the remote OCI package fails on disabled-subchart Bitnami images)</td>
+</tr>
+<tr>
+<td>strimzi-kafka-operator (detection fixture)</td>
+<td>1.4.0</td>
+<td>Option 3 <code>defaultImage*</code> with component <code>image.name</code>/<code>tag</code>; object-list <code>image.imagePullSecrets</code></td>
+<td><code>TestStrimziDefaultImageConventionDetection</code></td>
+<td>4 images / 4 hints (synthetic fixture)</td>
+<td><code>chartfiles/strimzi/values.yaml</code></td>
+<td><code>kod package -r oci://quay.io/strimzi-helm/strimzi-kafka-operator --chart-version 1.4.0 -f chartfiles/strimzi/values.yaml</code></td>
+</tr>
+</tbody>
+</table>
+<p>The replacement charts added in the 0.5.0 validation run (RabbitMQ 2.3.12, Loki 22.8.3, Gatekeeper 3.24.0, Kyverno 3.10.0, Strimzi 1.4.0 and Percona psmdb 1.24.0) have detection fixtures where the detection shape is new (Kyverno <code>defaultRegistry</code> and <code>global.image.registry</code>, Strimzi object-list <code>image.imagePullSecrets</code>, Gatekeeper <code>image.crdRepository</code>). Full baseline fixtures for the replacement charts themselves are follow-up work.</p>
+<p>The expected aggregate image sets include images discovered in bundled subcharts. Any change
+to container detection must keep these baseline tests green; new charts or new detection
+paths should add a row here and a matching fixture/test before changing shared logic.</p>
+<p>The current definition of 'deployed with kod' is that all containers were from the local registry and all jobs
+completed successfully and all other pods/containers remain in the running state. There is no functionality
+validation of the installed container instances because that is application specific.</p>
+<p>Once a chart works with kod, we shall use it and its latest version to revalidate kod on a regular basis. We'd only drop
+support for a chart if the author did something drastic that prevented us from continuing support, such as close sourcing
+version tags or other information necessary for validation.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026-2027 kod Project Contributors
+    </div>
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["navigation.instant","navigation.instant.prefetch","navigation.expand","navigation.path","navigation.indexes","navigation.sections","navigation.top","navigation.tracking","toc.follow","search.suggest","search.highlight"],"redirect":null,"search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.ef37db6d.min.js"></script>
+      
+      
+    
+  </body>
+</html>

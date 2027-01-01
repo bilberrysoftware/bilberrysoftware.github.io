@@ -1,0 +1,2546 @@
+
+
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Documentation for the Kubernetes Offline Deployment (kod) tool">
+      
+      
+      
+        <link rel="canonical" href="https://oss.bilberrysoftware.com/kod/devguide/planning/">
+      
+      
+      
+      
+        <link rel="prev" href="../">
+      
+      
+        <link rel="next" href="../architecture/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../images/favicon.png">
+      <meta name="generator" content="zensical-0.1.5">
+    
+    
+      
+        <title>Feature planning - The Kubernetes Offline Deployment (kod) tool documentation</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.5cb9f1ba.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/modern/palette.b60ce83d.min.css">
+      
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,500,500i,700,700i%7CJetBrains+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="deep-purple" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="The Kubernetes Offline Deployment (kod) tool documentation" class="md-header__button md-logo" aria-label="The Kubernetes Offline Deployment (kod) tool documentation" data-md-component="logo">
+      
+  <img src="../../images/logo.png" alt="The Kubernetes Offline Deployment (kod) tool documentation">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            The Kubernetes Offline Deployment (kod) tool documentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Feature planning
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="deep-purple" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="deep-purple" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Search</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+        <a href="https://github.com/bilberrysoftware/kod" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    bilberrysoftware/kod
+  </div>
+</a>
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="The Kubernetes Offline Deployment (kod) tool documentation" class="md-nav__button md-logo" aria-label="The Kubernetes Offline Deployment (kod) tool documentation" data-md-component="logo">
+      
+  <img src="../../images/logo.png" alt="The Kubernetes Offline Deployment (kod) tool documentation">
+
+    </a>
+    The Kubernetes Offline Deployment (kod) tool documentation
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/bilberrysoftware/kod" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    bilberrysoftware/kod
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_1" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../.." class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Getting Started
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_1" id="__nav_1_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_1_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_1">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Getting Started
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../about/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  About
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../install/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Installation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../quickstart/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Quick Start
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../helmfile/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  helmfile Support
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tools/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Offline tools bundle
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../zot-package/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Offline Zot registry package
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../reference/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Reference
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Reference
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/examples/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Command Examples
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/validated/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Validated Charts
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/zot/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Zot Commands
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/completion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Shell completion
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/ci-mode/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Non-interactive CI mode
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/output-commands/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Output mutating commands only
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/supply-chain/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Supply-chain integrity and signing
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Developer's Guide
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Developer's Guide
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Feature planning
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Feature planning
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#upcoming-releases" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Upcoming releases
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Upcoming releases">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#v060-release-ease-of-use-enhancements-and-oci-source-and-target-repository-support" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        v0.6.0 release - Ease of use enhancements, and OCI source and target repository support
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#v070-release-release-automation-and-testing" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        v0.7.0 release - Release automation and testing
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#v080-release-day-two-operations-supply-chain-trust-and-interoperability" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        v0.8.0 release - Day-two operations, supply-chain trust and interoperability
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#v090-release-ensure-v1-materials-are-ready-for-prime-time" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        v0.9.0 release - Ensure V1 materials are ready for prime time
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#v100-full-release" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        v1.0.0 full release
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#v110-release-help-chart-developers-to-harden-their-helm-charts" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        v1.1.0 release - Help chart developers to harden their helm charts
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#descoped" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Descoped
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#previous-releases" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Previous releases
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Previous releases">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#v010-aka-mvp-v10-alpha1-06-apr-2026-provides-limited-value-to-deploy-some-basic-helm-charts-without-dependencies" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        v0.1.0 (Aka MVP v1.0-alpha1) - 06 Apr 2026 - Provides limited value to deploy some basic helm charts without dependencies
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#v020-release" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        v0.2.0 release
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#v030-release-customisable-container-detection-kod-usage-checks-multiple-container-environment-support-ci-bdd-tests" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        v0.3.0 release - customisable container detection, kod usage checks, multiple container environment support, CI BDD tests
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#v040-release-more-complex-chart-installation-use-cases" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        v0.4.0 release - more complex chart installation use cases
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#v050-release-usability-and-compliance-improvements" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        v0.5.0 release - Usability and compliance improvements
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#other-dev-notes" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Other dev notes
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Architecture
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kodapp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Populate and deploy roles
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../validation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Command input validation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../testing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Testing and CI
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../release/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Release process
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#upcoming-releases" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Upcoming releases
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Upcoming releases">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#v060-release-ease-of-use-enhancements-and-oci-source-and-target-repository-support" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        v0.6.0 release - Ease of use enhancements, and OCI source and target repository support
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#v070-release-release-automation-and-testing" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        v0.7.0 release - Release automation and testing
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#v080-release-day-two-operations-supply-chain-trust-and-interoperability" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        v0.8.0 release - Day-two operations, supply-chain trust and interoperability
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#v090-release-ensure-v1-materials-are-ready-for-prime-time" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        v0.9.0 release - Ensure V1 materials are ready for prime time
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#v100-full-release" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        v1.0.0 full release
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#v110-release-help-chart-developers-to-harden-their-helm-charts" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        v1.1.0 release - Help chart developers to harden their helm charts
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#descoped" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Descoped
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#previous-releases" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Previous releases
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Previous releases">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#v010-aka-mvp-v10-alpha1-06-apr-2026-provides-limited-value-to-deploy-some-basic-helm-charts-without-dependencies" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        v0.1.0 (Aka MVP v1.0-alpha1) - 06 Apr 2026 - Provides limited value to deploy some basic helm charts without dependencies
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#v020-release" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        v0.2.0 release
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#v030-release-customisable-container-detection-kod-usage-checks-multiple-container-environment-support-ci-bdd-tests" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        v0.3.0 release - customisable container detection, kod usage checks, multiple container environment support, CI BDD tests
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#v040-release-more-complex-chart-installation-use-cases" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        v0.4.0 release - more complex chart installation use cases
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#v050-release-usability-and-compliance-improvements" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        v0.5.0 release - Usability and compliance improvements
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#other-dev-notes" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Other dev notes
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+  
+  
+
+
+<h1 id="feature-planning">Feature planning<a class="headerlink" href="#feature-planning" title="Permanent link">&para;</a></h1>
+<p>Below are our future plans... Please
+<a href="https://github.com/bilberrysoftware/kod/issues">Log an Issue on GitHub</a>
+if you have any strong opinions on our product direction.</p>
+<p>Please read the <a href="https://github.com/bilberrysoftware/kod/blob/main/contributing.md">Contributions Guide</a>
+and the
+<a href="https://github.com/bilberrysoftware/kod/blob/main/code_of_conduct.md">Code of Conduct</a>
+first.</p>
+<h2 id="upcoming-releases">Upcoming releases<a class="headerlink" href="#upcoming-releases" title="Permanent link">&para;</a></h2>
+<h3 id="v060-release-ease-of-use-enhancements-and-oci-source-and-target-repository-support">v0.6.0 release - Ease of use enhancements, and OCI source and target repository support<a class="headerlink" href="#v060-release-ease-of-use-enhancements-and-oci-source-and-target-repository-support" title="Permanent link">&para;</a></h3>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Some basic usability fixes<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Add colour terminal and emoji support to the output in the terminal</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Add --cleanup flag to package and deploy to clean up temporary folder after all operations (except unpack)</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Add --sanitise flag to remove the internal container registry names from the helm charts and hints files, and generate our own</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Add support for local .tgz helm chart archives for <code>package -c</code></li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Make <code>--resolve-latest-tag</code> enabled by default, but warn when we apply this rule to a container image (some helm chart publishers will keep using 'latest' so they don't have to modify the helm chart repo on each container release)</li>
+</ul>
+</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> kodinfo file support<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Support <code>package -c</code> pointing to an external (https, github repo) or local (file) .kodinfo file - provided by chart vendors or helmfile creators to provide hints and pointers to helm charts and additional values files so we don't have to do this in our project ourselves<ul>
+<li>Note: Maintain the old file-system based functionality so that we continue to support non-OCI registries or target environments</li>
+</ul>
+</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Add MYPACKAGE.kodinfo file creation advice webpage to docs site under Reference</li>
+</ul>
+</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> OCI artefact support<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Done on Mon 06 Apr 2026 - Add support for <code>oci://</code> URLs for helm chart archives via <code>package -c</code></li>
+<li>Note: Skopeo doesn't support remote OCI registries, so use ORAS instead. See <a href="https://oras.land/">https://oras.land/</a></li>
+<li>See <a href="https://zotregistry.dev/v2.0.0/articles/workflow/">https://zotregistry.dev/v2.0.0/articles/workflow/</a> for an example OCI artefact workflow</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Ensure the populate command (which is basically deploy with --no-install) targets OCI repositories not just dockerv1</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Store deployed/populated helm charts in a target OCI repository, if the registry supports OCI artefacts and/or helm chart storage. Note that helmfile chart refs do support oci:// style URLs, so we can rewrite these in a helmfiles state values override in our kodapp package on populate/deploy.<ul>
+<li>Note that this will reduce the size of a kodapp file, as we can refer to the helm charts in the deployed OCI repository as well as the container images as is currently supported</li>
+</ul>
+</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Done on 29 Dec 2026 - Store a kodpkg in the target OCI registry directly (I.e. <code>populate --no-unpack</code>)</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Ensure <code>package -c</code> supports a https or OCI URL to a kodinfo OCI artefact archive<ul>
+<li>Implies that we first add support for storing a kodinfo file as an OCI artefact</li>
+</ul>
+</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Switch <code>kod package --oci</code> to the default instead of legacy docker container use - use docker as fallback only, and warn when doing so. Introduce a --no-docker-fallback flag too to prevent this legacy support. (Helms users enforce OCI compliance in their workflows)</li>
+</ul>
+</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Helm enhancements<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Check to see if helm needs to be logged in when fetching packages, or errors due to this on <code>kod package</code></li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Consider adding -o option on populate/deploy to specify where in the container/artefact registry to save helm artefacts to (implies adding support for storing helm files in an OCI artefact store and deploying from there, simplifying our .kodapp container)</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Allow the specification of a version when packaging charts from a remote URL, rather than using the latest available</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Test a --helm4 mode that uses helm v4, and see which helm charts (if any) support this</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Test all the additional untested "popular on artifact hub" helm charts mentioned on the validated.md page summary table</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Check that --wait is supported and works as expected, with appropriate output log messages on progress</li>
+</ul>
+</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Helmfile enhancements<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Move to helmfile v1.1 directly, drop older version support - actually use the new v1.10.0: <a href="https://github.com/helmfile/helmfile/releases/tag/v1.10.0">https://github.com/helmfile/helmfile/releases/tag/v1.10.0</a></li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Support for v1 features - See statements on this functionality: <a href="https://github.com/helmfile/helmfile/raw/refs/heads/main/docs/proposals/towards-1.0.md">https://github.com/helmfile/helmfile/raw/refs/heads/main/docs/proposals/towards-1.0.md</a></li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Support both inline (actual values) and external values files (filename list) for use with helm charts in a helmfile</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Support sub helmfiles (the .helmfiles[] element in the root helmfile)</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Support --selector to restrict what a <code>kod package</code> processes when creating a kodpkg for a helmfile. Ensure the selector is reflected in the suffix of the resultant filename (so that running the same command with different selectors doesn't overwrite the original file)</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Support for dynamic helmfile templates - helmfile.yaml.gotmpl files</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Support release template metadata: <a href="https://helmfile.readthedocs.io/en/latest/writing-helmfile/#release-template-conventional-directory-structure">https://helmfile.readthedocs.io/en/latest/writing-helmfile/#release-template-conventional-directory-structure</a></li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Support the --helm4 flag too, as helmfile also supports helm4 so we need to test this</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Feature sweep for additional common helmfile features we should support in the package and populate and deploy commands</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Search online for publishers of maintained helmfile examples that we could use for testing, and document the ones we find and test on an additional table on the validated.md page. Link to this from the main helmfile page</li>
+</ul>
+</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Further external tools support<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Add support for artifactory URLs for helm chart archives via <code>--rt</code> flag and the <code>jf rt dl</code> command, if jf is installed<ul>
+<li>Also need to update the package-tools command to include --rt and the jfrog cli (Don't include it by default though)</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<h3 id="v070-release-release-automation-and-testing">v0.7.0 release - Release automation and testing<a class="headerlink" href="#v070-release-release-automation-and-testing" title="Permanent link">&para;</a></h3>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> GitHub Actions improvements<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Ensure build badges are included in the top of the GitHub README.md file - as per Linux Foundation style norms</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Calculate code coverage (and add appropriate badge to the README.md file) - note that this will likely be low as we're a CLI that requires external components to fully test</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Done 29 Dec 2026 - Create GitHub Actions build and CI linting check support</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Build kod for alternative platforms and update GitHub Actions workflows and kod release artifacts accordingly<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> kod linux amd64 binary</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> kod linux arm64 (Raspberry pi and Apple Silicon) binary</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Remove goreleaser YAML if we're no longer using it</li>
+</ul>
+</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Done on Mon 06 Apr 2026 - via GoReleaser and GitHub Actions - Add support for GoLang builds onto multiple environments</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Done on Mon 06 Apr 2026 - via GitHub Actions instead - Push out a v1.0-rc1 release package using Concourse as a pipe cleaning exercise<ul>
+<li>Note: It's a manual step to tag a release, so just run Concourse tests after a commit to main but before a tagging to ensure all platforms pass before release</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> linux arm64 container helm chart checks<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Attempt to build linux arm64 kodpkg packages for existing tested helm charts, and see which ones support arm64 container variants already - document this on a docs/docs/reference/platforms.md page</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Test building of an arm64 package-tools package (on a Pi5 or similar), including installation of the tools</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Test building of an arm64 package-zot package (on a Pi5 or similar), including installation of the zot service and running it</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Test deploying to microk8s (or similar) on arm64 (on a Pi5 or similar)</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Recheck to ensure all the above still works on amd64 after any code changes are made</li>
+</ul>
+</li>
+</ul>
+<h3 id="v080-release-day-two-operations-supply-chain-trust-and-interoperability">v0.8.0 release - Day-two operations, supply-chain trust and interoperability<a class="headerlink" href="#v080-release-day-two-operations-supply-chain-trust-and-interoperability" title="Permanent link">&para;</a></h3>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Add first-class instance inventory and day-two commands<ul>
+<li>Record release name, namespace, package digest and values in use for each deployed instance</li>
+<li>Add <code>kod list</code> to list deployed instances and <code>kod remove &lt;instance&gt;</code> to remove a specific instance</li>
+<li>Build on the <code>.kodapp</code> populate/deploy record (v0.3.0)</li>
+</ul>
+</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Add configuration replay support (e.g. <code>--reuse-values</code>) using the recorded <code>.kodapp</code>/instance values</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Add in-tool signing and verification<ul>
+<li>Add <code>kod sign</code> and <code>kod verify</code> with Sigstore bundle support and cosign/notation interoperability</li>
+<li>Verify package and OCI manifest signatures, with a verify-before-deploy policy</li>
+</ul>
+</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Add a machine-readable output contract<ul>
+<li>Add <code>--output json</code></li>
+<li>Define stable exit codes and documented failure semantics for CI/CD automation</li>
+</ul>
+</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Add differential package support (<code>package --base &lt;pkg&gt;</code>) for media-only airgaps</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Validate Helm values against the chart's <code>values.schema.json</code> and warn on unknown keys</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Add multi-layer <code>.kodoci</code> support (design Option C) so chart, images and hints/values can be separate layers<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Check to see if this will reduce storage space used when <code>kod populate</code> is ran, because the same layers are already present for the container images</li>
+</ul>
+</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Consider optional host-side pre/post-deploy hooks in <code>kod-package.yaml</code>, with no in-cluster runtime, subject to evidence of demand<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> This could be a malware vector - we may not want to do this</li>
+</ul>
+</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Add a consumer-facing reusable GitHub Action and CI examples (<code>setup-kod</code>, <code>kod deploy</code>)</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Publish positioning and comparison documentation ("why not uber-packages" and "Kod vs existing airgap packagers") with fair Zarf counterpoints</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Create a 'kod-tooling' container image that includes kod and deployed package-tools tools, and publish publically to GHCR, to enable CI/CD automation using kod<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Consider if we need to use spf13/Viper for plugging in env vars or env files to kod invocations for CI/CD tool integration</li>
+</ul>
+</li>
+</ul>
+<h3 id="v090-release-ensure-v1-materials-are-ready-for-prime-time">v0.9.0 release - Ensure V1 materials are ready for prime time<a class="headerlink" href="#v090-release-ensure-v1-materials-are-ready-for-prime-time" title="Permanent link">&para;</a></h3>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Documentation work<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Add in community required files, security procedure, etc</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Ensure new Bilberry website is live, with a page about kod, and links to/from kod repo</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Simplify README.md to mostly point to website, show build status, and include copyright/contributing statements and file pointers</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Add an AGENTS.md file to the root of the GitHub repo for kod</li>
+</ul>
+</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> kod binary distribution<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> deb file creation support</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> RPM file creation support</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> arch linux package creation support</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> GitHub Actions changes to sign and sha256 the above and include in the release pipeline</li>
+</ul>
+</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Fully review the codebase and website to discover anything glaring I've missed...</li>
+</ul>
+<h3 id="v100-full-release">v1.0.0 full release<a class="headerlink" href="#v100-full-release" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Should hopefully just be a more solid build of v0.9.0, with automated publishing</li>
+<li>Fix any reported bugs or missed features</li>
+</ul>
+<h3 id="v110-release-help-chart-developers-to-harden-their-helm-charts">v1.1.0 release - Help chart developers to harden their helm charts<a class="headerlink" href="#v110-release-help-chart-developers-to-harden-their-helm-charts" title="Permanent link">&para;</a></h3>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Add support for <code>kod package --harden</code> for helm charts (and helmfiles using helm charts)<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Inspect all deployment,job,statefulset templates' ContainerSpec and PodSpec elements and harden them with best practice after downloading the chart files<ul>
+<li>This does require modifying the source template, so any sources being from OCI repositories will no longer match their source SHA256 sum, so note this in the SBOM as a modification</li>
+</ul>
+</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> In particular apply SE Linux and user/group and capabilities restrictions that often trip up deployers of helm charts</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Detect any deliberate use of the root user and fail fast as modern k8s clusters will simply reject this</li>
+</ul>
+</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Add <code>kod chart --harden</code> standalone command to help chart developers so this before kod gets near their chart files<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Add a --in-place flag to modify the templates in place rather than create a mirrored directory structure (useful if they're on a Git Repo so modifying files doesn't matter for them)</li>
+</ul>
+</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Refactoring and re-use for --harden<ul>
+<li>Alter this functionality so it abstracts norms into a template helper for ContainerSpec and PodSpec for best practice default values, and refer to these from the individual templates</li>
+</ul>
+</li>
+</ul>
+<h3 id="descoped">Descoped<a class="headerlink" href="#descoped" title="Permanent link">&para;</a></h3>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Refresh command with new version of helm charts</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Helper to install skopeo if it doesn't already exist when executing the package command (sudo apt-get update; sudo apt-get -y install skopeo)</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Consider adding support for curl/wget instead of <code>jf rt dl</code> where that CLI is not available for <code>kod package --rt</code></li>
+</ul>
+<h2 id="previous-releases">Previous releases<a class="headerlink" href="#previous-releases" title="Permanent link">&para;</a></h2>
+<h3 id="v010-aka-mvp-v10-alpha1-06-apr-2026-provides-limited-value-to-deploy-some-basic-helm-charts-without-dependencies">v0.1.0 (Aka MVP v1.0-alpha1) - 06 Apr 2026 - Provides limited value to deploy some basic helm charts without dependencies<a class="headerlink" href="#v010-aka-mvp-v10-alpha1-06-apr-2026-provides-limited-value-to-deploy-some-basic-helm-charts-without-dependencies" title="Permanent link">&para;</a></h3>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Invoke kod command pointing at a Helm chart (local folder for now)</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Write a summary description document in a temp folder (lock file)</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Package temp folder as a tar.xz archive (.kodpkg extension) (And re-use a previous temp folder)</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Read a helm chart and determine the direct images required by examining the deployment variables<ul class="task-list">
+<li>Note: Using the Bitnami chart repo as a guide to common approaches. See <a href="https://github.com/bitnami/charts/tree/main/bitnami">https://github.com/bitnami/charts/tree/main/bitnami</a></li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Single image is easy - convention on helm create is image {repository, tag}</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Next is image {registry, repository, tag, digest}</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Support Chart.appVersion when tag isn't specified</li>
+</ul>
+</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Invoke Skopeo to fetch and package the container images, keeping their original SHA hash<ul class="task-list">
+<li>See <a href="https://github.com/containers/skopeo/blob/main/README.md">https://github.com/containers/skopeo/blob/main/README.md</a></li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Add support to default back to 'latest' if it fails</li>
+</ul>
+</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Test against a variety of known helm charts - 5 working so far out of 13 tested<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Kafka strimzi operator (OCI only - cannot test yet)<ul>
+<li>helm install my-strimzi-cluster-operator oci://quay.io/strimzi-helm/strimzi-kafka-operator</li>
+</ul>
+</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Bitnami Redis - WORKS</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Redis operator<ul>
+<li>helm repo add ot-helm <a href="https://ot-container-kit.github.io/helm-charts/">https://ot-container-kit.github.io/helm-charts/</a></li>
+<li>helm install redis-operator ot-helm/redis-operator --namespace ot-operators --set featureGates.GenerateConfigInInitContainer=true</li>
+<li>redisOperator.imageName (includes registry), imageTag (blank, defaults to Chart.AppVersion)</li>
+</ul>
+</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Nifi Kop operator - WORKS<ul>
+<li><a href="https://konpyutaika.github.io/nifikop/docs/2_deploy_nifikop/2_customizable_install_with_helm">https://konpyutaika.github.io/nifikop/docs/2_deploy_nifikop/2_customizable_install_with_helm</a></li>
+<li>standard image repository and tag</li>
+</ul>
+</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> cloudnative-pg operator - WORKS</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> elastic kubernetes operator<ul>
+<li>Strange one: image: "{{ .Values.image.repository }}{{- if .Values.config.ubiOnly -}}-ubi{{- end -}}{{- if .Values.image.fips -}}-fips{{- end -}}:{{ default .Chart.AppVersion .Values.image.tag }}"</li>
+<li>Defaults tag to Chart.appVersion - was not defaulted because tag was 'null' string - FIXED</li>
+<li>Also has image.fips=false by default</li>
+</ul>
+</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Bitnami MongoDB - WORKS</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Most popular on artefact hub. See <a href="https://artifacthub.io/stats">https://artifacthub.io/stats</a> on right hand side<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> kube-prometheus-stack<ul>
+<li>oci://ghcr.io/prometheus-community/charts/kube-prometheus-stack</li>
+<li><a href="https://prometheus-community.github.io/helm-charts">https://prometheus-community.github.io/helm-charts</a> with chart kube-prometheus-stack</li>
+<li><a href="https://artifacthub.io/packages/helm/prometheus-community/kube-prometheus-stack">https://artifacthub.io/packages/helm/prometheus-community/kube-prometheus-stack</a></li>
+<li>uses global.imageRegistry</li>
+<li>?.alertManagerSpec.image {registry, repository, tag, sha}</li>
+<li>?.(prometheusOperator).image {registry, repository, tag, sha}</li>
+<li>?.patch.image {registry, repository, tag, sha}</li>
+</ul>
+</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> argo-cd<ul>
+<li><a href="https://github.com/argoproj/argo-helm/tree/main/charts/argo-cd">https://github.com/argoproj/argo-helm/tree/main/charts/argo-cd</a></li>
+<li>Uses global.image {repository (includes registry), tag}</li>
+<li>Also controller.image, dex.image, dex.initImage, redis.image, redis.exporter.image, redis-ha as left too</li>
+<li>redisSecretInit.image (both empty by default)</li>
+<li>server.image, server.extensions.image</li>
+</ul>
+</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> cert-manager<ul>
+<li><a href="https://charts.jetstack.io/cert-manager">https://charts.jetstack.io/cert-manager</a></li>
+<li>Uses imageRegistry and imageNamespace</li>
+<li>Also deprecated image.name image.repository and image.tag (which is commented out and non discoverable)</li>
+<li>tag defaults to Chart.appVersion</li>
+</ul>
+</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> postgresql (This is Bitnami Postgresql) - WORKS</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> redis (This is Bitnami Redis)</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> loki<ul class="task-list">
+<li><a href="https://github.com/grafana-community/helm-charts/tree/main/charts/loki">https://github.com/grafana-community/helm-charts/tree/main/charts/loki</a></li>
+<li>uses global.imageRegistry</li>
+<li>{loki,lokiTest,lokiCanary,gateway,write,read,backend,ingestor,distributor,querier}.image {registry, repository, tag, digest}</li>
+<li>gateway.metrics.image {repository (includes registry), tag}</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> tag and digest are 'null' and not an empty string - need to validate this<ul>
+<li>sometimes registry and repository are null too ((write,read,backend,ingestor,distributor,querier).image)</li>
+</ul>
+</li>
+<li>PROBABLY MORE, I GAVE UP!</li>
+</ul>
+</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> keycloak (This is Bitnami Keycloak)<ul>
+<li>NO TAGS - Looks abandoned or moved from docker.io</li>
+</ul>
+</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> prometheus<ul>
+<li>OCI artefact: oci://ghcr.io/prometheus-community/charts/prometheus</li>
+<li>Helm Repository: <a href="https://prometheus-community.github.io/helm-charts">https://prometheus-community.github.io/helm-charts</a> with chart prometheus</li>
+<li><a href="https://artifacthub.io/packages/helm/prometheus-community/prometheus">https://artifacthub.io/packages/helm/prometheus-community/prometheus</a></li>
+<li>server.image {repository (includes registry), tag (blank, defaults to Chart.appVersion), digest (blank)<ul>
+<li>Note: Also checks for server.image.distroless and appends '-distroless' if it's true</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Deploy a package (unpack to temp, invoke helm upgrade --install)<ul class="task-list">
+<li>Note: Do an installation via helm template so we can verify we can replace all the image: values used in container spec</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Add unpack command to create temp folder first</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Process archive and list containers</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Execute skopeo command to upload container image<ul>
+<li>Turns out Skopeo requires zot to use https only for authentication and integration</li>
+</ul>
+</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> zot testing: Set up TLS cert and add to Microk8s trusted cert list so installation works, and skopeo verifies TLS</li>
+</ul>
+</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Support -r flag for the local registry base to use during deployment<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Test against an Ubuntu Service installation of zot<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Install and verify that zot is running and accessible</li>
+<li>[SKIP] Add --insecure-no-verify command option for bypassing TLS server checks<ul>
+<li>Note that skopeo does this the other way around, so we should add --verify by default to skopeo</li>
+<li>Skopeo must run against a valid https server with a valid cert - no way around it</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Validate helm and kod installations are identical with the same values file (except image URL obvs)<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Bitnami Redis<ul>
+<li>Fails on requiring dependency in Chart.yaml</li>
+<li>Bitnami Common: registry=oci://registry-1.docker.io/bitnamicharts, tag=bitnami-common</li>
+</ul>
+</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Bitnami Postgresql<ul>
+<li>Same issue as above</li>
+</ul>
+</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Bitnami MongoDB<ul>
+<li>Same issue as above</li>
+</ul>
+</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Nifi Kop operator<ul>
+<li>Requires cert-manager<ul>
+<li>Error: unable to build kubernetes objects from release manifest: [resource mapping not found for name: "nifikop-webhook-cert" namespace: "default" from "": no matches for kind "Certificate" in version "cert-manager.io/v1"</li>
+<li>ensure CRDs are installed first, resource mapping not found for name: "selfsigned-issuer" namespace: "default" from "": no matches for kind "Issuer" in version "cert-manager.io/v1"</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> cloudnative-pg operator<ul>
+<li>Worked first time! Sun 06 Apr 2026 07:07</li>
+<li>Still using remote container image reference - need to rewrite that in the helm chart to the local value</li>
+</ul>
+</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Istio charts (Because I know these are standalone without dependencies)<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Download source of helm chart first - we cannot use remote chart references yet</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> istio-base<ul>
+<li>Worked first time! Sun 06 Apr 2026 07:20</li>
+<li>Still using remote container image reference - need to rewrite that in the helm chart to the local value</li>
+</ul>
+</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> istiod<ul>
+<li>Worked first time! Sun 06 Apr 2026 07:20</li>
+<li>Still using remote container image reference - need to rewrite that in the helm chart to the local value</li>
+</ul>
+</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> istio ingress gateway<ul>
+<li>Worked first time! Sun 06 Apr 2026 07:23</li>
+<li>Still using remote container image reference - need to rewrite that in the helm chart to the local value</li>
+</ul>
+</li>
+<li>Note: Istio won't actually find the correct container reference, as istiod dynamically injects it at runtime - We'll need to figure this out</li>
+<li>Note: Egress gateway needs --set or -f support</li>
+</ul>
+</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Turn these tests into scripts to be executed by a CD env (but that can be ran manually)</li>
+<li>Might be required to get some charts working at all</li>
+</ul>
+</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Support local container images by pointing references in YAML to new internal registry<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Package: Output hints file within charts folder next to its chart CHARTNAME-CHARTVER-hints.yaml</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Deploy: Generate values file with new deployment image names and location using hints file, to CHARTNAME-CHARTVER-values.yaml in chart folder</li>
+</ul>
+</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Basics for v1.0-alpha1 release<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Add basic documentation</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Ensure docs are built and pushed to the oss.bilberrysoftware.com/kod subsite<ul>
+<li>Created as 'kod-website' artefact in GitHub Actions workflow</li>
+</ul>
+</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Perform manual build and test of kod CLI ready to create Release bundle</li>
+</ul>
+</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Complete and push this version</li>
+</ul>
+<h3 id="v020-release">v0.2.0 release<a class="headerlink" href="#v020-release" title="Permanent link">&para;</a></h3>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Add in version CLI command support, and building of version into binary<ul class="task-list">
+<li>Use GoReleaser - <a href="https://goreleaser.com/getting-started/intro/">https://goreleaser.com/getting-started/intro/</a></li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Change to use Semantic Versioning to be compatible with GoReleaser and other GoLang CLI norms</li>
+</ul>
+</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Bug container copy on package ignores other containers in same folder - E.g. docker.io - due to 'exists' check on folder instead of file<ul>
+<li>Was actually an incorrect error message that only showed the top level folder name - fixed to show full path to container tar file</li>
+</ul>
+</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Support helm -f / --values file flag (one or more values files) at deployment time</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Invoke command on remote helm reference<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> -r registry flag (this indicates a remote helm chart will be used)</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> -c chart name flag</li>
+<li>Note: uses helm repo add/update/save to accomplish this</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> We may need to support the helm fetch flags for OCI repositories on the package command<ul>
+<li>Used cert-manager to test, but this package doesn't deploy due to CRDs not explicitly being added via values file</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Change all exec commands to show their final output on the screen if it fails</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Add a check for the helm command as this will be a prerequisite in this instance</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Add deploy support for helm --wait</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Ensure that the *nix TMPDIR=/some/other/folder options are being followed by os.TempDir() in GoLang - YES Obeyed</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Skopeo invocation enhancements<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Stream output of skopeo copy so the user can monitor progress of the downloads</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Check for Skopeo on path before executing package command (Note that skopeo is not available on windows)</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Add --retry-times 5 flag to skopeo copy commands for resilience</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Check to see if skopeo needs to be logged in to access any of the containers mentioned (and error if so)<ul>
+<li>Only doing this for deploy, as we may well have anonymous access to fetch container images on package</li>
+</ul>
+</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Fetch container info to determine digest, and save this to the container info in the package file<ul class="task-list">
+<li>via <code>skopeo inspect docker://someregistry/myimagename</code> or oci:// URL</li>
+<li>Add in SkopeoInspectResult YAML as a result type</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Works, but cannot load images without imagePullSecrets being supported, so need to do that now<ul>
+<li>Prefer global.imagePullSecrets over imagePullSecrets</li>
+<li>Added anyway: No-one is dumb enough to default this in a chart, surely?: Ensure we add to this, rather than replace it</li>
+<li>Mostly working, but still some references we're not picking up on:-<ul>
+<li>quay.io/prometheus/node-exporter:v1.10.2</li>
+<li>registry.k8s.io/kube-state-metrics/kube-state-metrics:v2.18.0</li>
+<li>quay.io/kiwigrid/k8s-sidecar:2.5.0</li>
+<li>docker.io/grafana/grafana:12.4.2</li>
+<li>Find out what elements these live in, and if we can reasonably detect them without a hints file<ul>
+<li>They're all sub chart dependencies!</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Further image detection improvements<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Add support for cert-manager imageRegistry and imageNamespace and COMPONENT/image.name<ul class="task-list">
+<li>Has old and new way. New way is imageRegistry/imageNamespace/{component}:image.name:{image.digest (NOT DEFINED IN VALUES.YAML) OR image.tag (NOT DEFINED IN VALUES.YAML) OR Chart.AppVersion}</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Package working</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Deploy working (Looks for ^ in hint to separate parts of Repository out among two global fields)<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Ensure sub-element search does process multiple element values (i.e. firstlevel.secondlevel.valuefield)</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Search entire tree for '.*[iI]mage' and sub elements (4 of top ten)<ul>
+<li>ArgoCD, kube-prometheus-stack</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Add subchart support<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Separate chart packaging into its own function</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Read dependency chart information<ul class="task-list">
+<li>Required for all Bitnami charts that use the bitnami-common dependency (Redis, MongoDB are known)</li>
+<li>Also needed for kube-prometheus-stack (Grafana et al)</li>
+<li>Read the Chart.lock file, if present, for precise version info</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Sim link MYKOD/charts/MYCHART/charts to MYKOD/charts so we don't double-download any helm chart<ul>
+<li>It looks like helm pull is already creating these sub folders when pulled from an OCI repo</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Call chart packaging function recursively</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Verify all charts and containers are downloaded, if it's possible to detect them<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> BUG package command is not fully populating any found containers from sub charts</li>
+</ul>
+</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Ensure we check to see if the same chart has already been downloaded<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> BUG: If oci helm chart unpack temporary folder exists, instead of not downloading and just processing the folder, it tries to redownload and fails<ul>
+<li>Still errors:-<ul>
+<li>go run main.go package -r oci://ghcr.io/konpyutaika/helm-charts -c nifikop
+    Using chart registry: oci://ghcr.io/konpyutaika/helm-charts
+    WARNING: You are using an OCI Registry (-r) URL with a chart path (-c). Normally, you just use the full OCI URL with the -r option. We've rewritten your OCI URL to: oci://ghcr.io/konpyutaika/helm-charts/nifikop
+    Executing /usr/sbin/helm pull oci://ghcr.io/konpyutaika/helm-charts/nifikop --untar --untardir /tmp/kod-package-c182428c8065d47728e8a5736dc5d5b5ddd207d660d2bc194bd6a81a5154ef58
+    Error executing OCI helm pull: exit status 1 details: []
+    exit status 1</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> BUG: Package of cert-manager fails - double download folder cert-manager/cert-manager<ul>
+<li>go run main.go package -r <a href="https://charts.jetstack.io">https://charts.jetstack.io</a> -c cert-manager -f chartfiles/cert-manager/values.yaml</li>
+<li>Was prefixing cert-manager twice. Moved to same logic as OCI repos</li>
+</ul>
+</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Need to verify nifikop deploy once cert-manager is installed (requires Issuer CRD)<ul class="task-list">
+<li>go run main.go package -r oci://ghcr.io/konpyutaika/helm-charts -c nifikop (Works first time)</li>
+<li>go run main.go deploy -p /tmp/kod-nifikop-1.17.0.kodpkg -s zot -d nifi -r $REGISTRY</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Needs image.imagePullSecrets set, and this wasn't detected on package creation</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> BUG: Figure out why it's not running - may needs its own default values file - Just missing its own runtime config</li>
+</ul>
+</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Ensure subsequent runs of package without removing temporary files always runs, and doesn't break hints files or other metadata files<ul>
+<li>Still errors:<ul>
+<li>go run main.go package -r oci://ghcr.io/prometheus-community/charts/kube-prometheus-stack
+    Using chart registry: oci://ghcr.io/prometheus-community/charts/kube-prometheus-stack
+    Executing /usr/sbin/helm pull oci://ghcr.io/prometheus-community/charts/kube-prometheus-stack --untar --untardir /tmp/kod-package-303c70341f8b052810911aa419b3459dc4b447043816ead6e27470374fffb9ae
+    Error executing OCI helm pull: exit status 1 details: []
+    exit status 1</li>
+</ul>
+</li>
+<li>Due to file already existing:-<ul>
+<li>/usr/sbin/helm pull oci://ghcr.io/prometheus-community/charts/kube-prometheus-stack --untar --untardir /tmp/kod-package-303c70341f8b052810911aa419b3459dc4b447043816ead6e27470374fffb9ae
+    Pulled: ghcr.io/prometheus-community/charts/kube-prometheus-stack:83.4.0
+    Digest: sha256:073a9207738d71cd36911847711b2a2b9aecc9e1e979b8e9bb164ca937ae6cf9
+    Error: failed to untar: a file or directory with the name /tmp/kod-package-303c70341f8b052810911aa419b3459dc4b447043816ead6e27470374fffb9ae/kube-prometheus-stack already exists</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> BUG: Container list creation for unique containers still produces duplicates<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Write Cucumber test harness for this</li>
+</ul>
+</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> BUG: When the skopeo inspect corrects the image tag, this isn't reflected in the saved image tar name, causing the container to not be found on installation</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> BUG: Only generating hints file for main chart and windows exporter during package</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Image location override values file for main chart does not yet override subchart values during deploy<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Check that duplicate values in root hints file (grafana.image) isn't an issue on deploy<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Seems to be fine, but log a bug to fix this at some point</li>
+</ul>
+</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Yes: Ensure deploy handles hints files with parents with long multi-element paths (should do...)</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> BUG: packagedImage tag value appears to be being used in values instead of actual downloaded tag - likely due to container fetch fallback rules not being reflected in HintsFile (correctly)</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> BUG: Something in kube-prometheus-stack is causing hint to not be found for:-<ul class="task-list">
+<li>image: registry.k8s.io/kube-state-metrics/kube-state-metrics:v2.18.0</li>
+<li>image: quay.io/prometheus/node-exporter:v1.11.1</li>
+<li>Note: This now works, but the default values file results in a broken installation! See <a href="https://oneuptime.com/blog/post/2026-02-09-kube-prometheus-stack-grafana/view">https://oneuptime.com/blog/post/2026-02-09-kube-prometheus-stack-grafana/view</a></li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> BUG: container map always has source data, but hints now has target data, and so versions are not found</li>
+</ul>
+</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> BUG: When version and digest are both present (all the time now that package populates it), the URL is invalid for fetching<ul>
+<li>I think you need either the digest or the tag, not both</li>
+<li>We need to ideally default to digest, assuming they are the correct digest values</li>
+<li>Change made, but didn't affect kube-prometheus-stack prometheus-node-exporter pod as that chart does not handle both tag and digest being present<ul>
+<li>We'll have to create a hints file for kube-prometheus-stack that removes the prometheus-node-exporter.image.tag value (set to "")</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> BUG: Missing container image on disc causes deploy to always fail - should WARN and refer to compliance warnings file</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Change temp folder to kod-deploy for deploy and kod-package for package so they don't overlap when testing on the same machine<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Double check that kod package doesn't put '-package-' in the final package filename</li>
+</ul>
+</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Check through deploy and helm invocation to see how it finds the helm chart reference locally if cached<ul>
+<li>Uses a lockfile - we need to write that</li>
+<li>Update lockfile (rename to Chart.lock.orig), and generate our own with the new OCI chart URLs</li>
+<li>No need as we're using symlinks to link to the correct version</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Add archiving and unarchiving progress reports using <code>archives</code> module (Otherwise it feels like the CLI has hung)<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Added mechanism to Unarchive, need to test (based on fi.Size() - which may be raw or archived size... TBD)<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Verify that Unarchive always printing out its progress isn't confusing. (Also used for unpacking chart tgzs during package)</li>
+<li>Unpacking takes a while to start before progress of 0% is shown</li>
+<li>Progress jumps from 0% to 100% with no intermediate progress points</li>
+<li>ABANDONED - absolutely eats CPU cycles. This is referenced in tar file handling in the repo. May be better to use tar xf when simply unpacking<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> DONE Consider using raw <code>tar xf FILENAME</code> to unpack... See if we can get a progress output too.</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Add equivalent to Archiving of the final kodpkg file</li>
+</ul>
+</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> BUG: Output of long commands with \n in them such as helm upgrade --install doesn't prepend emoji on every line</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Allow packaging with -f option to override default values, especially image paths to a local container registry<ul class="task-list">
+<li>Note that this is useful where you're already copying container images from public repos to private repos, as you'll want to package those versions up, and will likely already have the values override file to specify the right container images</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> NOT NEEDED YET - Consider using this with helm template to parse final output to find all container image references<ul>
+<li>How to reverse engineer this back into properties that can be overridden?</li>
+</ul>
+</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Include these as CHARTNAME-CHARTVERSION-001-values.yaml and 002, 003 etc within the package<ul>
+<li>This is particularly useful for providing default, well known, configuration to data layer helm charts (Kafka, Nifi, elasticsearch, MongoDB et al)</li>
+<li>Kept as separate files to aid in debugging and security verification of kod</li>
+</ul>
+</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Update deploy to use these values files</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Test with cert-manager as it needs crds.enabled=true for the startupapicheck to work on helm install - make this our first built-in</li>
+</ul>
+</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Add deploy --create-secret to populate the imagePullSecret in the relevant namespace (if skopeo logged in, create from the ~/.docker/config.json)<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> create this in parallel with the helm deploy, so that the user doesn't have to create the namespace manually before helm install, and so you don't have to wait for helm install --wait (as containers will fail until the NS exists)</li>
+</ul>
+</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Helm enhancements<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Add package -c support for Helm TGZ URLs without a repo. E.g. <a href="https://github.com/cloudnative-pg/charts/releases/download/cloudnative-pg-v0.28.0/cloudnative-pg-0.28.0.tgz">https://github.com/cloudnative-pg/charts/releases/download/cloudnative-pg-v0.28.0/cloudnative-pg-0.28.0.tgz</a></li>
+</ul>
+</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Add more top ten chart support<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Standalone postgres instance<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Default docker host to docker.io when its blank (required by postgres chart)<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> docker.io missing from container uploaded to container registry, and in deployment URL<ul>
+<li>values file tagpath is blank - image.""</li>
+<li>note: versionOverride instead of tag/version (Is ok because it defaults to Chart.AppVersion)</li>
+</ul>
+</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> imagePullSecrets at top level not detected - if empty, is an []interface{} not a []string</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Retest kube-prometheus-stack - Fails as node-exporter uses both tag and digest if provided, and our digests don't match the original source yet<ul class="task-list">
+<li>go run main.go package -r oci://ghcr.io/prometheus-community/charts/kube-prometheus-stack -f chartfiles/kube-prometheus-stack/values.yaml</li>
+<li>go run main.go deploy -p $TMPDIR/kod-kube-prometheus-stack-83.6.0.kodpkg -n monitoring -d kps -s zot --create-secret --no-digests -r $REGISTRY</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> BUG: Package doesn't pick up global.imagePullSecrets: [] anymore and doesn't inject it into the hints file</li>
+<li>BUG: Doesn't like version number and SHA in ref - but only because the sha doesn't match the one in the repo</li>
+<li>Back-off pulling image "$REGISTRY/kod/containers/quay.io/prometheus/node-exporter:v1.11.1@sha256:0f422f62c15f154af8d8572b23d623aebfb10cec73a5c654d18f911f3f9df241"</li>
+<li>Likely due to this:-<ul class="task-list">
+<li>Processing container with repository prometheus/node-exporter and tag v1.11.1
+  WARNING Hint has an invalid container tag. Setting to this available container tag. Reg: quay.io Repo: prometheus/node-exporter Tag: 1.11.1 -&gt; v1.11.1
+  WARNING Hint has an invalid container tag. Setting to this available container tag. Reg: quay.io Repo: prometheus/node-exporter Tag: 1.11.1 -&gt; v1.11.1
+  Executing /usr/bin/skopeo copy docker-archive:/tmp/kod-kube-prometheus-stack-83.6.0/containers/quay.io/prometheus/node-exporter/v1.11.1.tar docker://$REGISTRY/kod/containers/quay.io/prometheus/node-exporter:v1.11.1 --retry-times 5</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Packaging: kube-prometheus-stack: Requires the sha256 consistency fix before we can fix this</li>
+<li>Now with --preserve-digests we get this:-<ul>
+<li>Executing /usr/bin/skopeo inspect docker://docker.io/library/busybox:1.37.0
+  Executing /usr/bin/skopeo copy docker://docker.io/library/busybox@sha256:1487d0af5f52b4ba31c7e465126ee2123fe3f2305d638e7827681e7cf6c83d5e docker-archive:/tmp/kod-package-kube-prometheus-stack-83.6.0/containers/docker.io/library/busybox/1.37.0.tar --retry-times 5 --preserve-digests
+  🚢 Getting image source signatures
+  🚢 Copying blob sha256:481282afbc4304ffee4792258ea114f09e423a4a082335b30695b50310394f47
+  🚢 Copying config sha256:925ff61909aebae4bcc9bc04bb96a8bd15cd2271f13159fe95ce4338824531dd
+  🚢 Writing manifest to image destination
+  FATA[0003] copying system image from manifest list: writing manifest: Unsupported manifest type, need a Docker schema 2 manifest
+  Error running skopeo copy: exit status 1 details: Getting image source signatures
+  Copying blob sha256:481282afbc4304ffee4792258ea114f09e423a4a082335b30695b50310394f47
+  Copying config sha256:925ff61909aebae4bcc9bc04bb96a8bd15cd2271f13159fe95ce4338824531dd
+  Writing manifest to image destination
+  Trying backup approach of using tag 'latest' (Needed for many Bitnami container images)
+  Executing /usr/bin/skopeo copy docker://docker.io/library/busybox:latest docker-archive:/tmp/kod-package-kube-prometheus-stack-83.6.0/containers/docker.io/library/busybox/1.37.0.tar --retry-times 5 --preserve-digests
+  🚢 Getting image source signatures
+  🚢 Copying blob sha256:481282afbc4304ffee4792258ea114f09e423a4a082335b30695b50310394f47
+  🚢 Copying config sha256:925ff61909aebae4bcc9bc04bb96a8bd15cd2271f13159fe95ce4338824531dd
+  🚢 Writing manifest to image destination
+  FATA[0003] copying system image from manifest list: writing manifest: Unsupported manifest type, need a Docker schema 2 manifest
+  Error running skopeo copy using latest tag: exit status 1 details: Getting image source signatures</li>
+</ul>
+</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Workaround: Add a --nodigests flag to deploy for now, and don't do --preserve-digests?</li>
+<li>Works but node-exporter is complaining (likely due to prometheus missing?):-<ul class="task-list">
+<li>Error: failed to generate container "1a0fe2a06fccbcd901655a4c0f1e8c4bb047a7ed819181a59319604b34dede66" spec: failed to generate spec: path "/" is mounted on "/" but it is not a shared or slave mount</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> This issue is documented as a node-exporter defaults problem. Have created a values files in chartfiles/kube-prometheus-stack/values.yaml and applied this on packaging to work around the issue</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Retest argo-cd<ul class="task-list">
+<li>go run main.go package -r oci://ghcr.io/argoproj/argo-helm/argo-cd</li>
+<li>go run main.go deploy -p $TMPDIR/kod-argo-cd-9.5.2.kodpkg -n cd -d myargo -s zot --create-secret -r $REGISTRY</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> NIGGLE: If v1.2.3 not found, remove v rather than add another in tag for version guessing: docker://ecr-public.aws.com/docker/library/haproxy:vv3.3.7</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> BUG: Package doesn't pick up global.imagePullSecrets: [] anymore and doesn't inject it into the hints file</li>
+</ul>
+</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Retest traefik - Fails on imagePullSecrets detection<ul>
+<li>go run main.go package -r oci://ghcr.io/traefik/helm/traefik</li>
+<li>go run main.go deploy -p $TMPDIR/kod-traefik-39.0.8.kodpkg -n traefik -d myt -s zot --create-secret -r $REGISTRY</li>
+<li>LATER: Packaging: Traefik: Requires deployment.imagePullSecrets support</li>
+</ul>
+</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Retest redis OT Operator - Fails on both image and imagePullSecrets detection<ul>
+<li>go run main.go package -r <a href="https://ot-container-kit.github.io/helm-charts/">https://ot-container-kit.github.io/helm-charts/</a> -c redis-operator</li>
+<li>go run main.go deploy -p $TMPDIR/kod-redis-operator-0.24.0.kodpkg -n redis-operator -d myro -s zot --create-secret -r $REGISTRY</li>
+<li>LATER: Packaging: OT Redis Operator: Requires redisOperator.{imageName,imageTag (default: Chart.AppVersion),initContainerImageTag,imagePullSecrets:[]}</li>
+</ul>
+</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Retest loki - Fails as the Chart's values.yaml doesn't produce a complete default configuration<ul class="task-list">
+<li>go run main.go package -r oci://ghcr.io/grafana-community/helm-charts/loki</li>
+<li>go run main.go deploy -p $TMPDIR/kod-loki-13.1.2.kodpkg -n loki -d myl -s zot --create-secret -r $REGISTRY</li>
+<li>LATER: Packaging: loki: NIGGLE: Uses null instead of "" for global.imageRegistry (but each container has their own anyway)</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> BUG: imagePullSecrets at top level was not detected</li>
+<li>Because it has a global but this is NOT where imagePullSecrets sits!</li>
+<li>LATER: Packaging: loki: Create values file for default basic installation</li>
+<li>Error: execution error at (loki/templates/monolithic/statefulset.yaml:48:8): Please define loki.storage.bucketNames.chunks</li>
+</ul>
+</li>
+<li>LATER: Retest keycloak (if non-Bitnami and non-OLM can be found)</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Retest prometheus standalone - Deploys but node-exporter fails - needs a -f setting?<ul class="task-list">
+<li>go run main.go package -r oci://ghcr.io/prometheus-community/charts/prometheus -f chartfiles/prometheus/values.yaml</li>
+<li>go run main.go deploy -p $TMPDIR/kod-prometheus-29.2.1.kodpkg -n prometheus -d myprom -s zot --create-secret --no-digests -r $REGISTRY</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Deploy doesn't work due to below issue, but also that 3 containers have tags and digests, and digests don't match yet</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Packaging: prometheus: node-exporter error on run - needs extra -f settings on deploy:-<ul>
+<li>Error: failed to generate container "8266f716bd9cbc5f48d393eae5a7c675b4b5ff0aeb1f52b5f044868e320b18d7" spec: failed to generate spec: path "/" is mounted on "/" but it is not a shared or slave mount</li>
+</ul>
+</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> BUG: Packaging has two registry URLs for one container:-</li>
+<li>Executing /usr/bin/skopeo inspect docker://docker.io/quay.io/prometheus/pushgateway:v1.11.2
+    FATA[0001] Error parsing image name "docker://docker.io/quay.io/prometheus/pushgateway:v1.11.2": reading manifest v1.11.2 in docker.io/quay.io/prometheus/pushgateway: requested access to the resource is denied
+    Error inspecting skopeo image: /tmp/kod-package-prometheus-29.2.1/containers/docker.io/quay.io/prometheus/pushgateway/v1.11.2.tar at url: docker://docker.io/quay.io/prometheus/pushgateway:v1.11.2 error: exit status 1 details:</li>
+<li>Likely because it's registry is blank and we didn't check if registry path was blank instead!<ul>
+<li>WARNING: no version tag found for container. Defaulting to 'Chart.appVersion' for quay.io/prometheus/pushgateway
+  Found container image: '/quay.io/prometheus/pushgateway:v1.11.2@' at path 'image'
+  Searching for any element named '.*[iI]mage'...
+  WARNING: no version tag found for container. Defaulting to 'Chart.appVersion' for quay.io/prometheus/pushgateway</li>
+</ul>
+</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Added a more sophisticated domain name check at start of ctr.Repository if ctr.Registry == "" to prevent double domaining when there is no separate registry element<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> BUG: LEADING SLASH IF NO REGISTRY THERE: - Found container image: '<code>/</code>quay.io/prometheus/pushgateway:v1.11.2@' at path 'image'</li>
+<li>Caused by the possibility that registry=="" and repository STILL has a registry domain at the start of it - workaround added to imagesearch.go</li>
+<li>values file for prometheus still has this in for prometheus-pushgateway:-<ul>
+<li>image:
+  registry: ""
+  repository: quay.io/prometheus/pushgateway
+  tag: v1.11.2</li>
+</ul>
+</li>
+<li>hint packagedimage.registry is blank, and repository still has quay.io in it - we've not reworked it in the hint!!!</li>
+<li>Found container image: '/quay.io/prometheus/pushgateway:v1.11.2@' at path 'image'</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Retest personal list charts</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Retest kafka-operator<ul>
+<li>go run main.go package -r oci://quay.io/strimzi-helm/strimzi-kafka-operator</li>
+<li>go run main.go deploy -p $TMPDIR/kod-strimzi-kafka-operator-???.kodpkg -n kafka-operator -d myko -s zot --create-secret -r $REGISTRY</li>
+<li>Failed: Doesn't detect any containers</li>
+</ul>
+</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Retest ECK operator<ul>
+<li>go run main.go package -r <a href="https://helm.elastic.co">https://helm.elastic.co</a> -c eck-operator</li>
+<li>go run main.go deploy -p /tmp/kod-eck-operator-3.3.2.kodpkg -n elastic-operator -d myeo -s zot --create-secret -r $REGISTRY</li>
+<li>Works and deploys operator successfully, but does not package child container images (E.g. elastic search itself)</li>
+<li>LATER: Packaging: Detect container image references for eck-operator installed images (E.g. elastic search itself)</li>
+</ul>
+</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> LATER: Retest RabbitMQ Operator (if non-Bitnami can be found)</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Retest OPA Gatekeeper<ul>
+<li>go run main.go package -r <a href="https://open-policy-agent.github.io/gatekeeper/charts">https://open-policy-agent.github.io/gatekeeper/charts</a> -c gatekeeper</li>
+<li>go run main.go deploy -p /tmp/kod-gatekeeper-3.22.2.kodpkg -n gatekeeper-system -d mygk -s zot --create-secret -r $REGISTRY</li>
+<li>LATER: Packaging: Doesn't package OPA gatekeeper correctly - doesn't detect primary image tag version</li>
+<li>image: \n "": v3.22.2</li>
+</ul>
+</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Retest Kyverno<ul>
+<li>go run main.go package -r <a href="https://kyverno.github.io/kyverno/">https://kyverno.github.io/kyverno/</a> -c kyverno</li>
+<li>go run main.go deploy -p /tmp/kod-kyverno-3.8.0.kodpkg -n kyverno-system -d myk -s zot --create-secret -r $REGISTRY</li>
+<li>LATER: Error deploying: Error: template: kyverno/templates/config/_helpers.tpl:83:52: executing "kyverno.config.imagePullSecret" at &lt;.registry&gt;: can't evaluate field registry in type string</li>
+<li>Looks like tagPath missing from some images</li>
+<li>Looks like some imagePullSecrets are detected wrong - trailing dots instead of element paths</li>
+</ul>
+</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> LATER: Retest MongoDB (if non-Bitnami can be found)</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> LATER: Improve error handling and logging</li>
+<li>Add in debug logging support alongside STDOUT info for humans</li>
+<li>Add better error handling to invocation of helm upgrade --install as it currently hangs even without --wait, E.g. if one pod doesn't come up right<ul>
+<li>We can now use a cancellable golang function to do this</li>
+</ul>
+</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> LATER: Consider replacing call to Unarchive for chart tgz in package so we can remove the archives module dependency entirely</li>
+<li>Will mean we drop Windows support, unless they have GNU tar installed (and xz libs)</li>
+<li>Alternatively, default to tar where it is available, and use the archives version as a backup alternative (extra file size overhead is minimal)</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Add examples to the help output of all kod commands. E.g. chart locally, chart on OCI url etc.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Apply Linux Foundation standards to repo - code of conduct, contributing, security reporting, etc.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Later when we use ORAS: BUG: Local deployed image sha256 digest doesn't match one downloaded from source repo - do we need to use the --preserve-digests tag in skopeo copy?</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Ensure deploying a chart from a folder with a subchart still works</li>
+<li>i.e. ensure helm dependency update is called to populate ./charts in the helm chart</li>
+<li>Tested with downloaded cert-manager as that's relatively small</li>
+<li>Still packages and deploys fine (with extra cert-manager values file)</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> How do we know we have succeeded?</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Postgres chart</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Cloudnative Postgres operator chart (NOT Bitnami version) - <a href="https://github.com/cloudnative-pg/charts">https://github.com/cloudnative-pg/charts</a></li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Cert-manager chart works (Remote chart, non-standard image location)<ul>
+<li>imageRegistry, imageNamespace and image.name, weirdly, OR image.repository to override ALL THREE</li>
+<li>go run main.go package -r <a href="https://charts.jetstack.io">https://charts.jetstack.io</a> -c cert-manager -f chartfiles/cert-manager/values.yaml</li>
+<li>go run main.go deploy -p $TMPDIR/kod-cert-manager-???.kodpkg -n cert-manager -d mycm -s zot --create-secret -r $REGISTRY</li>
+</ul>
+</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> SKIPPED: Nifikop operator works (Remote chart + OCI) <code>go run main.go deploy -n nifi-operator -p /tmp/kod-nifikop-1.16.0.kodpkg -r  https://REGISTRY:8080/ -d nifikop -f examples/charts/nifikop/basic-values.yaml</code></li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> kube-prometheus-stack chart works (*mage image refs, and chart dependencies, and sidecar containers in those dependencies)</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Update docs with helm charts that work</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Don't forget to include notable subcharts in that list, and perhaps invoke those that make sense on their own (E.g. Grafana)</li>
+<li>Note: BREAKING CHANGES</li>
+<li>Changed Hints file 'hints' element to 'images', as they're only container image hints. Added imagePullSecrets as another type of hint</li>
+</ul>
+<h3 id="v030-release-customisable-container-detection-kod-usage-checks-multiple-container-environment-support-ci-bdd-tests">v0.3.0 release - customisable container detection, kod usage checks, multiple container environment support, CI BDD tests<a class="headerlink" href="#v030-release-customisable-container-detection-kod-usage-checks-multiple-container-environment-support-ci-bdd-tests" title="Permanent link">&para;</a></h3>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Done 29 Dec 2026 — BUG: Remove duplicate values in root hints file on package<ul>
+<li>Deduplicated root hints while preserving distinct registry/repository/tag/digest entries</li>
+<li>E.g. grafana.image in kube-promethus-stack chart</li>
+<li>E.g. image in postgres chart</li>
+</ul>
+</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Done 29 Dec 2026 — <code>feat: support repeatable regex registry hiding</code> — Provide a repeatable <code>--hide-registries REGEX</code> option on package so that internal replicas of public container images don't end up named 'myinternalregistry.local/docker.io/MYNAME:TAG' and are instead named for their original location 'docker.io/MYNAME:TAG'<ul>
+<li>Accept regex patterns (e.g. <code>.*</code> hides all matched registries); repeat the flag to provide multiple regex entries</li>
+<li>Note that the image itself may still include this reference as a separate tag value</li>
+</ul>
+</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Done 29 Dec 2026 — Improve container detection support<ul class="task-list">
+<li>Baseline: the validated chart-to-method matrix and regression fixtures/tests are recorded in <a href="../methods/#container-detection-regression-baseline">methods.md</a> and <code>internal/imagesearch_baseline_test.go</code></li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Done 29 Dec 2026 — Another convention is global.imageRegistry (2 of top ten) (Will override other registry refs)</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Done 29 Dec 2026 — top level defaultImageRegistry/Repository/Tag: Strimzi Kafka Operator<ul>
+<li>defaultImageRegistry: quay.io
+  defaultImageRepository: strimzi
+  defaultImageTag: 0.51.0</li>
+<li>image.name, (blank image.registry,repository,tag) x13</li>
+<li>Just a variation on image.repository / global.imageRepository</li>
+</ul>
+</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Done 29 Dec 2026 — Allow specification of container images, and links to config elements, for things we cannot guess - kod-hints.yaml<ul>
+<li>Note: include this as CHART-CHARTVER-hints-00x.yaml in the output archive too</li>
+</ul>
+</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Done 29 Dec 2026 — Consider reading images required from the deployment YAML templates (helm template), and reverse parse their parameters (Complex)<ul>
+<li>Evaluated in the helm-template spike and rejected for 0.3.0: rendered output under-detects conditional/disabled images, differs from values-derived defaults and needs intact templates/Helm functions. Values-based detection remains the production path; no template parsing implementation was delivered for 0.3.0.</li>
+</ul>
+</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Done 29 Dec 2026 — Improve container version detection by checking <code>inspect</code> output RepoTags list for the version, or latest, or first listed (most recent) version before executing <code>skopeo copy</code></li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Done 29 Dec 2026 — Consider reading images required from a commented values file (so it can be used in package -f with no additional hints file specific to kod)</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Done 29 Dec 2026 — Add ability to specifically ignore container images via hints files (E.g. operators like kyverno and ECK where you don't need full image support)</li>
+</ul>
+</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Done 29 Dec 2026 — Top ten chart support improvements<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Done 29 Dec 2026 — Packaging: loki: NIGGLE: Uses null instead of "" for global.imageRegistry (but each container has their own anyway) — null handled safely; chart 7.8.0 packaged with <code>chartfiles/loki/values.yaml</code> (MinIO disabled in example values because upstream quay.io MinIO images were unavailable)</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Done 29 Dec 2026 — Packaging: Traefik: Requires deployment.imagePullSecrets support — chart 43.4.0 packaged with explicit image pin and pull-secret detection</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Done 29 Dec 2026 — Packaging: OT Redis Operator: Requires redisOperator.{imageName,imageTag (default: Chart.AppVersion),initContainerImageTag,imagePullSecrets:[]} — chart 0.28.1 packaged</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Done 29 Dec 2026 — Packaging: keycloak: Retest (if non-Bitnami and non-OLM can be found) — non-Bitnami codecentric/keycloakx 7.4.1 packaged</li>
+</ul>
+</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Done 29 Dec 2026 — Personal needs chart improvements<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Done 29 Dec 2026 — Packaging: eck-operator: Detect container image references installed images (E.g. elastic search itself) — ECK 3.6.0 package verified using commented <code>chartfiles/eck-operator/values.yaml</code> to declare the installed Elasticsearch image; automatic template detection was not implemented</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Done 29 Dec 2026 — Packaging: OPA gatekeeper: Doesn't package correctly - doesn't detect primary image tag version - image: \n "": v3.22.2 — <code>image.release</code> fallback implemented; chart 3.22.2 packaged</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Done 29 Dec 2026 — Packaging: NIFIKop operator: Ensure this works — chart 1.18.0 packaged and re-verified with nested imagePullSecrets hint</li>
+</ul>
+</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Done 29 Dec 2026 — General chart packaging improvements<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Done 29 Dec 2026 — Allow specification of chart version in package (especially useful for oci repos, and for our documentation to be version matched) — <code>--chart-version</code>/<code>-v</code></li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Done 29 Dec 2026 — Check if we should be using alias or name for subchart folder name processing (and sub values mapping) - See cloudnative-pg chart dependencies — alias used for values/hints mapping; name and exact version retained for relocated folders</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Done 29 Dec 2026 — Check to see if we have global.imagePullSecrets then can we remove DEPENDENCY.global.imagePullSecrets? — dependency global hints normalised when root declares global pull secrets<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Done 29 Dec 2026 — Same check for global.imageRegistry — non-empty root global.imageRegistry propagated as an override</li>
+</ul>
+</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Done 29 Dec 2026 — Handle wildcarded subchart versions. E.g. see Prometheus subchart as all are wildcarded - mv wildcarded folder (with content) to exact version (no content, with hints)</li>
+</ul>
+</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Done 29 Dec 2026 — Consider splitting deploy into populate and deploy commands so we have a separation of concerns between those who can write to the repo and deploy the package<ul>
+<li>Still make just executing deploy check if it needs to populate, if executed from a .kodpkg — <code>.kodpkg</code>/<code>.kodoci</code> deploy auto-populates; <code>.kodapp</code> is deploy-only</li>
+<li>Document the different personae of users / actors in invoking kod — see <a href="../kodapp/">kodapp.md</a></li>
+<li>Have populate command create a mypackage-myversion.kodapp file that describes where locally content resides, and that can be passed to a deployer and used in the deploy command — delivered in the populate/deploy work with platform-suffixed <code>.kodapp</code><ul>
+<li>By definition, this should include a helm values file with the necessary image elements overridden — <code>kod-values.yaml</code> included</li>
+<li>Should be another archive format, with an updated kod-package.yaml and a new kod-app.yaml and kod-values.yaml included — delivered as preserved <code>kod-package.yaml</code>, minimal <code>kod-app.yaml</code>, <code>kod-package-local.yaml</code> provenance overlay and <code>kod-values.yaml</code></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Done 29 Dec 2026 — Improve provenance on deploy/populate<ul>
+<li>Currently, we lose the link in our yaml files from original container refs to local copy of container refs, with values file being the only place they are stored</li>
+<li>We now emit kod-package-local.yaml with a containers overlay with local{registry,repository,tag,digest} fields, integrated into <code>.kodapp</code> by <code>kod populate</code> and validated by <code>kod deploy</code></li>
+<li>Separate file so that the sha256sum of this file is not modified</li>
+<li>Top-level <code>arch</code> added to kod-package.yaml, kod-package-local.yaml and kod-app.yaml, with <code>.kodoci</code> wrapper consistency</li>
+</ul>
+</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Done 29 Dec 2026 — Add in checks for all required/optional values for each command, and sensible values checks<ul>
+<li>Shared preflight validation across package, oci pack/unpack/push/pull/inspect, populate, deploy, unpack and version; input inventory documented in devguide/validation.md</li>
+</ul>
+</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Done 29 Dec 2026 — Enforce best practice. E.g. no 'latest' tag versions, and add --allow-latest-tag flag<ul>
+<li>Default rejection of explicit/implicit latest across package, populate and deploy, digest-pinned exemption, tag-selection/suggestion reuse and <code>--allow-latest-tag</code> override; <code>.kodoci</code> wrapper commands remain outside the rule</li>
+</ul>
+</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Done 29 Dec 2026 — Error if container image being copied matches an existing one but has a different Digest value<ul>
+<li>Pre-copy destination digest check in populate/deploy (and cached package archive check) names both references/digests, refuses overwrite and allows identical digests; <code>.kodoci</code> wrapper digest validation remains with the OCI/ORAS path</li>
+</ul>
+</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Done 29 Dec 2026 — Check for different versions of the same container image being used, and output a warning to CLI<ul>
+<li>Warns on package image resolution when one registry/repository has multiple distinct tags/digests; lists repository and versions, exits 0; ignores identical duplicates and different repositories; oci wrapper commands remain outside</li>
+</ul>
+</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Done 29 Dec 2026 — Allow specification of target architecture and platform (one target per invocation; no --arch=all)<ul>
+<li>Generated <code>.kodpkg</code>/<code>.kodoci</code>/<code>.kodapp</code> filenames append <code>-&lt;os&gt;-&lt;arch&gt;</code> before the extension; default OS/arch is the local CLI platform</li>
+<li><code>package</code> supports <code>--os</code> and <code>--arch</code> overrides, propagates <code>arch</code> into package/local/app metadata and <code>package --oci</code> wrapper creation, and selects the target image platform</li>
+<li><code>package</code> fails by default when an image lacks the target platform; <code>--wrong-arch-warn-only</code> downgrades that to a warning</li>
+<li><code>deploy</code> validates recorded <code>arch</code> and filename platform against the local or supplied target platform and rejects mismatches</li>
+</ul>
+</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Done 29 Dec 2026 — Ensure kod still fails fast<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Done 29 Dec 2026 — If not logged in on populate or deploy — skopeo login check before unpack/copy</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Done 29 Dec 2026 — If container images missing on deploy — package container archive preflight before copy/Helm</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Done 29 Dec 2026 — If no registry provided to populate or deploy — preflight validation before unpack/copy</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Done 29 Dec 2026 — If the namespace doesn't exist and we don't have permissions to create it — kubectl namespace/permission check before Helm; no Helm attempt on failure</li>
+</ul>
+</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Done 29 Dec 2026 — Write tests<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Done 29 Dec 2026 — Modularise other functionality as required — small shared validation/precondition helpers; no broad refactor</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Done 29 Dec 2026 — Create scenarios for all current functionality — Godog workflows for packaging, <code>.kodoci</code> inspect/unpack, provenance, platform and failure inputs</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Done 29 Dec 2026 — Ensure expected tests pass — hermetic PR CI workflow and coverage matrix in devguide/testing.md</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Done 29 Dec 2026 — Write tests for failure options (E.g. bad URL, bad folder, strange characters etc) and ensure they are handled — table-driven validation, tampered wrapper and Godog failure scenarios</li>
+</ul>
+</li>
+</ul>
+<h3 id="v040-release-more-complex-chart-installation-use-cases">v0.4.0 release - more complex chart installation use cases<a class="headerlink" href="#v040-release-more-complex-chart-installation-use-cases" title="Permanent link">&para;</a></h3>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Done 30 Dec 2026 — Add single helmfile support<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Done 30 Dec 2026 — Check for the external Helmfile CLI on PATH (tested minimum 1.0.0; checked before packaging/deploy and never downloaded)</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Done 30 Dec 2026 — Package a single local static Helmfile with charts, images, release values and the preserved original Helmfile</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Done 30 Dec 2026 — Multiple Helm charts and multiple namespaces support through <code>helmfile sync</code> and strict-ordered <code>deploy.list</code></li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Done 30 Dec 2026 — Same Helm chart installed multiple times in different namespaces/releases (Istio egress, administrative ingress and application ingress gateways in the example)</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Done 30 Dec 2026 — Helmfile state-values overrides file support: <code>-f/--values</code> for <code>package</code> and <code>deploy</code> (not an individual chart values override)</li>
+</ul>
+</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Done 30 Dec 2026 — Add chart dependency chart support for Helmfile<ul>
+<li>Nested <code>deploy.list</code> in <code>kod-package.yaml</code> lists only installable releases (name, namespace, chart, version); dependency subcharts remain packaged for Helm but are not in <code>helmfile.charts</code>, <code>helmfile.releases</code> or <code>deploy.list</code> unless explicitly referenced as releases</li>
+<li>Strict validation rejects missing/duplicate/unknown/out-of-order entries and path mismatches; the preserved original Helmfile remains authoritative for release order, <code>needs</code> and conditions; deploy invokes the <code>helmfile</code> CLI on an offline state with chart/value paths rewritten</li>
+</ul>
+</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Done 30 Dec 2026 — Create Istio and Kiali Helmfile example<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Done 30 Dec 2026 — Create Helmfile and per-release values under <code>examples/istio-kiali/</code>, <code>chartfiles/istio/</code> and <code>chartfiles/kiali/</code> (Istio 1.32.2 and Kiali 2.36.1; four unique charts, six releases)</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Done 30 Dec 2026 — Test <code>istio-base</code> (15 CRDs retained by Helm resource policy after teardown)</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Done 30 Dec 2026 — Test <code>istiod</code></li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Done 30 Dec 2026 — Test gateways: egress (<code>ClusterIP</code>), administrative ingress (<code>LoadBalancer</code>) and application ingress (<code>LoadBalancer</code>) in their own namespaces with distinct selector labels<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Done 30 Dec 2026 — Fixed target container detection and packaging: hub/tag scalar images, internal defaults wrapper flattening, release values merged into detection, Kiali snake_case images and pull-secret formats; synthetic fixtures plus pinned real-chart integration tests (no vendored upstream charts)</li>
+</ul>
+</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Done 30 Dec 2026 — Test Kiali readiness in <code>istio-system</code> without Gateway/VirtualService exposure</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Done 30 Dec 2026 — Test end to end offline on MicroK8s/Zot: all six releases deployed in order, pods Ready, local registry images, selectors and service types verified</li>
+</ul>
+</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Done 30 Dec 2026 — Add namespace configuration, generation, labelling and teardown<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Done 30 Dec 2026 — <code>kod generate namespaces</code> writes <code>kod-namespaces.yaml</code> with a commented sample or pre-filled <code>-n</code> entries and <code>--istio</code> (<code>istio-injection: enabled</code> label); refuses overwrite</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Done 30 Dec 2026 — Strict namespace schema validation rejects invalid names, duplicates, unknown fields, non-string values and reserved Kod ownership keys without rewriting input bytes</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Done 30 Dec 2026 — <code>kod package --namespaces FILE</code> embeds original bytes in chart/Helmfile <code>.kodpkg</code>; <code>.kodoci</code> preserves the inner package and <code>kod populate</code> copies the file into <code>.kodapp</code></li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Done 30 Dec 2026 — <code>kod deploy</code> creates and labels declared namespaces with user labels/annotations plus Kod ownership metadata before Helm/Helmfile; existing namespaces unchanged; <code>--no-install</code> and populate skip</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Done 30 Dec 2026 — <code>kod destroy</code> removes releases then only Kod-owned namespaces matching full ownership labels; pre-existing namespaces survive; chart and Helmfile paths including <code>.kodoci</code> and <code>.kodapp</code> verified</li>
+</ul>
+</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Done 30 Dec 2026 — Update Helmfile documentation how-to pages (Helmfile guide, Istio/Kiali walkthrough, namespace guidance, architecture, methods and examples)</li>
+</ul>
+<h3 id="v050-release-usability-and-compliance-improvements">v0.5.0 release - Usability and compliance improvements<a class="headerlink" href="#v050-release-usability-and-compliance-improvements" title="Permanent link">&para;</a></h3>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Verify container source digests through package, populate and deploy<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Research <code>skopeo inspect</code> and <code>skopeo copy</code> manifest, index, config and layer digest behaviour for single- and multi-architecture sources (<code>--raw</code>, <code>--override-os</code>/<code>--override-arch</code>, <code>--multi-arch</code>, <code>--preserve-digests</code>, <code>--digestfile</code>); record which source digest is authoritative</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Record and verify source manifest/index, config and layer digests when packaging a single-architecture <code>.kodpkg</code>/<code>.kodoci</code> from single- or multi-architecture images</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Verify the populated local registry target digest after upload, record the actual local digest, and verify it again before Helm or Helmfile deployment; fail on mismatch</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Verify the current package/populate output for the three smallest test charts (NiFiKop, cert-manager and standalone PostgreSQL) and re-verify after the digest fix</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Add Prometheus and kube-prometheus-stack as digest test charts (they show the wrong SHA digest issue); after the fix, validate whether they still need <code>--no-digests</code>, and update documentation and examples if not</li>
+</ul>
+</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Add <code>package-tools</code> support - To enable all offline external components to be packaged<ul class="task-list">
+<li>Note: Linux amd64, Linux arm64 (Raspberry Pi) and macOS arm64 supported</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Include skopeo, helm3, helmfile, kubectl, ORAS and of course kod itself</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Include a helper install.sh in the package</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Add <code>deploy-tools</code> support that unpacks and executes install.sh<ul>
+<li>Note: Would work with any tgz with an install.sh file in it<ul>
+<li>Add auto archive format detection support to deploy command to support this use case</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Add <code>unpack-tools</code> support to unpack but not install the archive</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Add --local flag to copy ones on the local system instead of downloading the latest from the interwebs<ul>
+<li>Or do the opposite by adding a --latest flag to download the latest only</li>
+</ul>
+</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Add --extras flag to include local-only extra tools</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Add macOS (arm64) and Linux arm64 support</li>
+</ul>
+</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Add package-zot to package up zot binaries and cli and an install.sh script - Linux Ubuntu amd64 only<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Pinned Zot v2.1.24 server and zli CLI with SHA-256 and ELF linux-amd64 verification</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Generated Zot server config template, systemd unit and install.sh</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> ECDSA P-521 certificate generation/reuse with SANs, custom cert paths and key permissions</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> deploy-zot/unpack-zot with safe Unix tar handling, explicit --upgrade and install.sh --uninstall/--purge</li>
+</ul>
+</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Add bash completion support - See <a href="https://cobra.dev/docs/how-to-guides/shell-completion/">https://cobra.dev/docs/how-to-guides/shell-completion/</a></li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Add --ci flag to not prompt with questions (E.g. skopeo login)</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Add --output-commands-only to deploy to only output the manual bash commands to carry out the necessary actions, and no other logged information, without carrying the commands out.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Generate SBOM files during package generation — SPDX 2.3 JSON embedded in <code>.kodpkg</code>, <code>.kodapp</code>, <code>package-tools</code> and <code>package-zot</code>; SBOM signature sidecar and recorded signature algorithm</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Output sha256 digest file alongside archive — <code>&lt;archive&gt;.sha256</code> for <code>.kodpkg</code>, <code>.kodoci</code>, <code>.kodapp</code> and Kod-generated tools/Zot archives</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Log sha256 hashes of components within a sumfile in the archive itself too, and check this on all command invocations — <code>kod-sumfile.json</code> fail-closed verification, partial missing-file repair, <code>.kodoci</code> outer sumfile and tools/Zot sumfiles<ul>
+<li>Can also be used to see if unpacking commands need re-running on partial unpack/deploy failures</li>
+<li>Fail on deploy if the sha doesn't match</li>
+</ul>
+</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Add sha256sum support to package-tools, deploy-tools, package-zot, deploy-zot too — sumfile, outer <code>.sha256</code>, archive/SBOM signatures and verify-before-use for tools/Zot; generic external tools archives warn-and-continue</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Use external Unix archive tools and remove Go archive modules — external <code>tar</code> staging/validation for <code>.kodapp</code>, charts, archive and tools/Zot verification and <code>--output-commands-only</code> read-only tar emit; removed <code>mholt/archives</code>, <code>ulikunitz/xz</code>, <code>mikelolasagasti/xz</code>; contributing rule added</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Add <code>--resolve-latest-tag</code> package option — separate, combinable with <code>--allow-latest-tag</code>; verified alias-tag lookup (longest tag, lexicographic tie-break), selected platform digest preserved, provenance recorded in hints/local overlay and covered by archive integrity</li>
+</ul>
+<h2 id="other-dev-notes">Other dev notes<a class="headerlink" href="#other-dev-notes" title="Permanent link">&para;</a></h2>
+<p>Some useful links:-</p>
+<ul>
+<li><a href="https://apps.timwhitlock.info/emoji/tables/unicode">Terminal compliant Emojis</a></li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026-2027 kod Project Contributors
+    </div>
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["navigation.instant","navigation.instant.prefetch","navigation.expand","navigation.path","navigation.indexes","navigation.sections","navigation.top","navigation.tracking","toc.follow","search.suggest","search.highlight"],"redirect":null,"search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.ef37db6d.min.js"></script>
+      
+      
+    
+  </body>
+</html>
